@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Perilaku dan Komunikasi Adaptif pada Keberagaman Pasien</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              50: '#F4F7F4',
+              100: '#EEF3EF',
+              200: '#DAE4DC',
+              300: '#B8CBBB',
+              500: '#7C9A82',
+              600: '#6B8E76',
+              700: '#52705B',
+              800: '#3D5444',
+            },
+            ink: '#111111',
+            muted: '#4A4F4B',
+            line: '#E2E6E1',
+            paper: '#F7F8F6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F7F8F6;
+      color: #111111;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .slide-enter {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CFD6CF; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9FB0A2; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden selection:bg-sage-200 selection:text-ink">
+
+  <!-- Progress Bar Tipis di Bagian Atas -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-line z-50">
+    <div id="progressBar" class="h-full bg-sage-600 transition-all duration-300 ease-out" style="width: 6.25%;"></div>
+  </div>
+
+  <!-- Header Navigasi & Pacing 2x50 Menit -->
+  <header class="sticky top-1 z-40 mx-auto w-full max-w-7xl px-4 sm:px-6 pt-3">
+    <div class="bg-white/95 backdrop-blur-md border border-line rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <!-- Kiri: Identitas Singkat & Sesi -->
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="sessionBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-800 border border-sage-200 whitespace-nowrap">
+          Sesi 1 (0–50')
+        </span>
+        <div class="hidden sm:block truncate text-xs text-muted font-medium">
+          Pendidikan Dokter Gigi · Semester 1
+        </div>
+        <span id="slideTimeBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-paper text-muted border border-line whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          3 menit
+        </span>
+      </div>
+
+      <!-- Kanan: Timer Pacing & Tombol Catatan Penyaji -->
+      <div class="flex items-center gap-2">
+        <!-- Indikator Sinkronisasi & Tombol Mode Presenter (Hanya tampil di Mode Presenter) -->
+        <div id="presenterSyncBadge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-sage-50 border border-sage-200 text-sage-800 whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
+          <span>Presenter Sync Aktif</span>
+        </div>
+
+        <!-- Timer Mundur Interaktif -->
+        <div class="flex items-center bg-paper border border-line rounded-xl px-2 py-1 gap-1.5">
+          <select id="timerPreset" aria-label="Pilih durasi timer" class="bg-transparent text-xs font-medium text-muted focus:outline-none cursor-pointer pr-1">
+            <option value="180">3' Role-play</option>
+            <option value="300">5' Diskusi</option>
+            <option value="480">8' Kasus</option>
+            <option value="600">10' Sesi</option>
+          </select>
+          <span id="headerTimerDisplay" class="font-mono text-xs font-bold text-ink px-1.5 py-0.5 bg-white rounded-md border border-line min-w-[46px] text-center">03:00</span>
+          <button id="timerToggleBtn" onclick="toggleHeaderTimer()" class="text-xs font-semibold px-2 py-1 rounded-lg bg-sage-600 text-white hover:bg-sage-700 transition cursor-pointer">
+            Mulai
+          </button>
+          <button onclick="resetHeaderTimer()" title="Reset Timer" class="text-xs px-1.5 py-1 rounded-lg text-muted hover:bg-line/60 transition cursor-pointer">
+            ↺
+          </button>
+        </div>
+
+        <!-- Tombol Catatan Penyaji (Disembunyikan di Mode Mahasiswa) -->
+        <button id="notesBtn" onclick="toggleNotes()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="hidden md:inline">Catatan Penyaji</span>
+          <kbd class="hidden lg:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sage-200 text-sage-700">N</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Area Utama Slide -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col">
+    <div id="slideViewport" class="flex-1 bg-white border border-line rounded-3xl shadow-sm p-6 sm:p-10 lg:p-12 flex flex-col justify-between min-h-[540px] relative overflow-hidden">
+      <!-- Konten slide dirender secara dinamis oleh JS -->
+    </div>
+  </main>
+
+  <!-- Footer Navigasi Slide -->
+  <footer class="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-5">
+    <div class="flex items-center justify-between gap-4 bg-white border border-line rounded-2xl px-4 py-2.5 shadow-sm">
+      <div class="flex items-center gap-2">
+        <button id="prevBtn" onclick="prevSlide()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+          ← <span class="hidden sm:inline">Sebelumnya</span>
+        </button>
+        <button id="nextBtn" onclick="nextSlide()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-ink text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+          <span class="hidden sm:inline">Selanjutnya</span> →
+        </button>
+      </div>
+
+      <!-- Indikator Nomor Slide & Ringkasan Waktu -->
+      <div class="flex items-center gap-3">
+        <select id="slideJump" onchange="goToSlide(parseInt(this.value))" aria-label="Lompat ke slide" class="text-xs font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[180px] sm:max-w-[260px] truncate">
+        </select>
+        <div class="text-xs sm:text-sm font-bold text-ink whitespace-nowrap">
+          <span id="currentSlideNum">1</span> <span class="text-muted font-normal">/ 16</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer / Panel Catatan Penyaji (Side Drawer, tidak menutupi footer) -->
+  <aside id="notesDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white border-l border-line shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-sage-50">
+      <div>
+        <h3 class="text-sm font-bold text-ink font-display">Catatan Penyaji (Panduan Dosen)</h3>
+        <p id="notesSlideLabel" class="text-xs text-sage-800 mt-0.5">Slide 1 · 3 menit</p>
+      </div>
+      <button onclick="toggleNotes()" class="p-2 rounded-xl text-muted hover:bg-sage-200/60 hover:text-ink transition cursor-pointer" aria-label="Tutup catatan penyaji">
+        ✕
+      </button>
+    </div>
+    <div class="p-6 overflow-y-auto flex-1 space-y-5">
+      <div class="bg-paper border border-line rounded-2xl p-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
+        <p id="notesContent" class="text-sm text-ink leading-relaxed"></p>
+      </div>
+      <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Tips Pacing & Alokasi Waktu</p>
+        <p id="notesPacing" class="text-xs text-muted leading-relaxed"></p>
+      </div>
+      <div class="border-t border-line pt-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Sinkronisasi Dua Jendela</p>
+        <p class="text-xs text-muted leading-relaxed mb-2">
+          Buka <code class="px-1 py-0.5 bg-paper border border-line rounded text-ink font-mono">index.html</code> untuk layar Mahasiswa (share screen Zoom), dan <code class="px-1 py-0.5 bg-paper border border-line rounded text-ink font-mono">index.html?role=presenter</code> di layar kedua/iPad.
+        </p>
+        <p id="syncStatusText" class="text-[11px] font-semibold text-sage-700">● Siap disinkronkan via BroadcastChannel</p>
+      </div>
+      <div class="border-t border-line pt-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Pintasan Keyboard</p>
+        <ul class="text-xs text-muted space-y-1.5">
+          <li><kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">→</kbd> Pindah slide sebelumnya / berikutnya</li>
+          <li><kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">N</kbd> Buka / tutup Catatan Penyaji</li>
+          <li><kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">Esc</kbd> Tutup panel Catatan Penyaji</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Overlay lembut untuk drawer di layar kecil -->
+  <div id="notesOverlay" onclick="toggleNotes()" class="fixed inset-0 bg-ink/20 backdrop-blur-[1px] z-40 hidden sm:hidden"></div>
+
+  <script>
+    // ==============================
+    // DATA 16 SLIDE & CATATAN PENYAJI
+    // ==============================
+    const slides = [
+      {
+        id: 1,
+        title: "Cover Presentasi",
+        session: "Sesi 1 (0–50')",
+        duration: "3 menit",
+        timeRange: "Menit 0–3",
+        notes: "Sapa mahasiswa dengan hangat. Jelaskan tujuan pertemuan 2×50 menit hari ini: membekali mereka dengan kepekaan keberagaman pasien dan keterampilan komunikasi adaptif sebelum nanti masuk ke praktik klinik.",
+        pacing: "Gunakan 3 menit pertama untuk pengantar singkat, perkenalan dosen/penyaji, dan kesepakatan bahwa kelas ini adalah ruang aman untuk berdiskusi."
+      },
+      {
+        id: 2,
+        title: "Capaian Pembelajaran",
+        session: "Sesi 1 (0–50')",
+        duration: "3 menit",
+        timeRange: "Menit 3–6",
+        notes: "Tekankan poin 3 (kompetensi inti yang dipraktikkan di klinik) dan poin 5 (refleksi bias). Penilaian sesi mencakup analisis kasus dan kejujuran refleksi.",
+        pacing: "Tunjukkan fokus pada poin 3 dan 5 dengan mengklik tombol sorotan agar mahasiswa tahu target utama sesi ini."
+      },
+      {
+        id: 3,
+        title: "Mengapa Ini Penting",
+        session: "Sesi 1 (0–50')",
+        duration: "6 menit",
+        timeRange: "Menit 6–12",
+        notes: "Kedokteran gigi adalah cabang dengan tingkat kecemasan pasien tertinggi. Gunakan pengalaman mahasiswa sebagai pasien gigi sebagai titik masuk.",
+        pacing: "Klik kartu statistik satu per satu sambil melempar pertanyaan cepat: 'Siapa di sini yang pernah merasa tegang saat mendengar suara bor gigi?'"
+      },
+      {
+        id: 4,
+        title: "Kerangka Konsep Keberagaman",
+        session: "Sesi 1 (0–50')",
+        duration: "8 menit",
+        timeRange: "Menit 12–20",
+        notes: "Dimensi saling beririsan (interseksionalitas). Tugas: melatih kepekaan mengenali dimensi yang aktif pada pasien.",
+        pacing: "Gunakan filter dimensi di atas tabel untuk mencontohkan irisan (misalnya Lansia + Bahasa daerah + Literasi kesehatan rendah)."
+      },
+      {
+        id: 5,
+        title: "6 Hambatan Komunikasi",
+        session: "Sesi 1 (0–50')",
+        duration: "6 menit",
+        timeRange: "Menit 20–26",
+        notes: "Hambatan sensorik khas kedokteran gigi: masker menutupi gerak bibir. Turunkan masker saat berbicara. Pasien dengan mulut terbuka tidak bisa menjawab verbal.",
+        pacing: "Ajak mahasiswa menebak contoh klinis di tiap kartu sebelum Anda mengklik untuk membuka detailnya."
+      },
+      {
+        id: 6,
+        title: "Prinsip Manajemen Perilaku",
+        session: "Sesi 1 (0–50')",
+        duration: "8 menit",
+        timeRange: "Menit 26–34",
+        notes: "Manajemen perilaku bukan 'mengontrol' pasien, melainkan menciptakan kondisi agar pasien berpartisipasi optimal.",
+        pacing: "Gunakan toggle perbandingan 'Pendekatan Kaku vs Adaptif' untuk memperjelas pergeseran pola pikir dari otoriter ke kolaboratif."
+      },
+      {
+        id: 7,
+        title: "Kerangka PRACTICE",
+        session: "Sesi 1 (0–50')",
+        duration: "10 menit",
+        timeRange: "Menit 34–44",
+        notes: "Slide inti. Jelaskan setiap elemen dengan contoh kalimat konkret. Kerangka fleksibel, bukan checklist kaku.",
+        pacing: "Berikan waktu lebih di sini (10 menit). Klik setiap huruf P-R-A-C-T-I-C-E secara berurutan dan minta 1–2 mahasiswa membacakan contoh kalimatnya."
+      },
+      {
+        id: 8,
+        title: "Komunikasi Lintas Budaya",
+        session: "Sesi 1 (0–50')",
+        duration: "6 menit",
+        timeRange: "Menit 44–50",
+        notes: "High-context: pasien mungkin tampak 'kooperatif' padahal tidak setuju. Tanyakan dengan cara berbeda: 'Apakah ada yang ingin Anda tanyakan?'",
+        pacing: "Penutup Sesi 1 (Menit 50). Pastikan mahasiswa memahami perbedaan cultural competence vs cultural humility sebelum masuk ke Sesi 2."
+      },
+      {
+        id: 9,
+        title: "Pasien dengan Disabilitas",
+        session: "Sesi 2 (50–100')",
+        duration: "8 menit",
+        timeRange: "Menit 50–58",
+        notes: "Kesalahan umum: berbicara kepada pendamping, bukan kepada pasien; atau bicara terlalu cepat pada pasien disabilitas intelektual.",
+        pacing: "Pembuka Sesi 2. Jelajahi setiap tab kategori disabilitas secara bergantian dan tekankan prinsip 'Ask first, don't assume'."
+      },
+      {
+        id: 10,
+        title: "Situasi Sulit & Role-Play",
+        session: "Sesi 2 (50–100')",
+        duration: "10 menit",
+        timeRange: "Menit 58–68",
+        notes: "Role-play: 1 pasien menolak diambil darah/membuka mulut sambil marah, 1 dokter gigi. 3 menit, lalu debrief.",
+        pacing: "Jalankan widget Timer Role-Play 3 menit langsung dari slide ini, lalu sisakan 4 menit untuk debrief pengalaman bersama."
+      },
+      {
+        id: 11,
+        title: "Studi Kasus 1: Bahasa & Budaya",
+        session: "Sesi 2 (50–100')",
+        duration: "8 menit",
+        timeRange: "Menit 68–76",
+        notes: "Diskusi kelompok 5 menit. Kunci: hambatan bahasa, usia, emosi, literasi, sistemik. Langkah pertama: Prepare — cari penerjemah. Cucu remaja bukan penerjemah ideal (privasi, akurasi, beban emosional).",
+        pacing: "Gunakan timer 5 menit di header untuk diskusi kelompok. Buka pertanyaan dan opsi respons secara bertahap setelah mahasiswa menyampaikan pendapat."
+      },
+      {
+        id: 12,
+        title: "Studi Kasus 2: Disabilitas & Stigma",
+        session: "Sesi 2 (50–100')",
+        duration: "8 menit",
+        timeRange: "Menit 76–84",
+        notes: "Label 'tidak kooperatif' adalah bias. Terapkan trauma-informed care: minta izin, jelaskan langkah, beri kendali, ciptakan rasa aman. Jangan bicara tentang pasien di depannya.",
+        pacing: "Fokuskan diskusi pada dampak pelabelan di rekam medis dan bagaimana mengubahnya menjadi catatan objektif yang berpusat pada pasien."
+      },
+      {
+        id: 13,
+        title: "Refleksi Diri & Bias",
+        session: "Sesi 2 (50–100')",
+        duration: "6 menit",
+        timeRange: "Menit 84–90",
+        notes: "Tulis satu bias yang disadari di kertas kecil (anonim), kumpulkan, tidak perlu dibacakan. Menyadari bias adalah langkah pertama, bukan tanda kelemahan. Cultural competence adalah proses seumur hidup.",
+        pacing: "Berikan keheningan 2–3 menit agar mahasiswa benar-benar menulis refleksi mereka (di kertas anonim atau kotak refleksi lokal di layar)."
+      },
+      {
+        id: 14,
+        title: "Rangkuman",
+        session: "Sesi 2 (50–100')",
+        duration: "4 menit",
+        timeRange: "Menit 90–94",
+        notes: "Tanyakan: 'Satu hal apa yang paling ingin Anda terapkan besok?' Kumpulkan jawaban via mentimeter/kertas.",
+        pacing: "Tinjau 4 pilar utama secara cepat; buka rincian 7 poin inti hanya jika ada pertanyaan klarifikasi dari mahasiswa."
+      },
+      {
+        id: 15,
+        title: "Penutup & Tugas",
+        session: "Sesi 2 (50–100')",
+        duration: "4 menit",
+        timeRange: "Menit 94–98",
+        notes: "Pastikan batas waktu pengumpulan tugas analisis kasus dan refleksi 1 halaman sudah jelas disampaikan kepada mahasiswa.",
+        pacing: "Bacakan kutipan penutup dengan tenang sebagai penegas pesan utama perkuliahan."
+      },
+      {
+        id: 16,
+        title: "Referensi",
+        session: "Sesi 2 (50–100')",
+        duration: "2 menit",
+        timeRange: "Menit 98–100",
+        notes: "Bacaan wajib: Tervalon & Murray-García (1998) untuk cultural humility; Wright (2016) untuk manajemen perilaku anak. Sesuaikan dengan silabus.",
+        pacing: "Sesi selesai di menit 100. Arahkan mahasiswa pada bacaan wajib untuk persiapan pertemuan berikutnya."
+      }
+    ];
+
+    // State global
+    const urlParams = new URLSearchParams(window.location.search);
+    const isPresenterMode = urlParams.get('role') === 'presenter';
+    const SYNC_CHANNEL_NAME = 'deck-sync';
+    const SYNC_STORAGE_KEY = 'deck_sync_state';
+    const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
+
+    let currentSlideIndex = 0;
+    let notesOpen = false;
+    let headerTimerSec = 180;
+    let headerTimerInterval = null;
+    let roleplayTimerSec = 180;
+    let roleplayTimerInterval = null;
+
+    // State interaktif per slide
+    let loFocusCore = false;
+    let selectedDiversityDim = "Semua";
+    let activeBarrierIdx = 0;
+    let behaviorMode = "adaptif"; // 'kaku' | 'adaptif'
+    let activePracticeLetter = "P";
+    let activeCultureTab = "high";
+    let activeDisabilityTab = "fisik";
+    let case1Revealed = false;
+    let case1Choice = null;
+    let case2Revealed = false;
+    let case2Choice = null;
+    let summaryExpanded = false;
+    let savedReflection = "";
+
+    // ==============================
+    // RENDER KONTEN TIAP SLIDE
+    // ==============================
+    function renderSlideContent(id) {
+      switch (id) {
+        case 1:
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-800 border border-sage-200">
+                  MATA KULIAH — SEMESTER 1
+                </span>
+                <span class="text-xs font-medium text-muted">Durasi: 2 × 50 Menit</span>
+              </div>
+
+              <div class="my-auto py-8 max-w-4xl">
+                <div class="w-14 h-1.5 bg-sage-600 rounded-full mb-6"></div>
+                <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-ink leading-[1.12] font-display">
+                  Manajemen Perilaku dan Komunikasi Adaptif
+                </h1>
+                <p class="mt-4 text-xl sm:text-2xl font-medium text-sage-700 font-display">
+                  pada Keberagaman Pasien
+                </p>
+                <p class="mt-6 text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
+                  Program Studi Pendidikan Dokter Gigi — Pendekatan berpusat pada pasien, empati klinis, dan kerangka <strong class="text-ink">PRACTICE</strong> untuk menghadapi keberagaman pasien di kursi gigi.
+                </p>
+              </div>
+
+              <div class="pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-muted">
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <span><strong class="text-ink">Dosen:</strong> [Nama Dosen]</span>
+                  <span><strong class="text-ink">Penyaji:</strong> [Nama Penyaji]</span>
+                  <span><strong class="text-ink">Tanggal:</strong> [Tanggal]</span>
+                </div>
+                <button onclick="nextSlide()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage-600 text-white font-semibold hover:bg-sage-700 transition cursor-pointer">
+                  Mulai Presentasi →
+                </button>
+              </div>
+            </div>
+          `;
+
+        case 2: {
+          const items = [
+            { n: 1, text: "Menjelaskan konsep keberagaman pasien dan dampaknya terhadap perilaku pasien di kursi gigi", core: false },
+            { n: 2, text: "Mengidentifikasi hambatan komunikasi dalam praktik kedokteran gigi (bahasa, budaya, kecemasan dental, disabilitas, usia, literasi kesehatan)", core: false },
+            { n: 3, text: "Menerapkan strategi komunikasi adaptif dan manajemen perilaku dasar sesuai konteks pasien", core: true, tag: "Kompetensi Inti Klinik" },
+            { n: 4, text: "Menganalisis studi kasus komunikasi lintas budaya dan disabilitas dalam praktik kedokteran gigi", core: false },
+            { n: 5, text: "Merefleksikan bias pribadi dan pengalaman awal dalam berinteraksi dengan pasien", core: true, tag: "Fokus Penilaian Refleksi" }
+          ];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 2 · Target Sesi</p>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display">Capaian Pembelajaran</h2>
+                    <p class="text-sm text-muted mt-1">Setelah sesi ini, mahasiswa mampu:</p>
+                  </div>
+                  <button onclick="loFocusCore = !loFocusCore; renderCurrentSlide();" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${loFocusCore ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-800 border-sage-200 hover:bg-sage-100'}">
+                    ${loFocusCore ? '✓ Menampilkan Fokus Inti (3 & 5)' : 'Sorot Poin Inti (3 & 5)'}
+                  </button>
+                </div>
+
+                <div class="space-y-3">
+                  ${items.map(item => {
+                    const dimmed = loFocusCore && !item.core;
+                    const highlighted = loFocusCore && item.core;
+                    return `
+                      <div class="flex items-start gap-4 p-4 rounded-2xl border transition-all duration-200 ${highlighted ? 'bg-sage-50 border-sage-500 shadow-sm' : dimmed ? 'bg-paper border-line opacity-45' : 'bg-white border-line hover:border-sage-300'}">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${item.core ? 'bg-sage-600 text-white' : 'bg-sage-100 text-sage-800'}">
+                          ${item.n}
+                        </div>
+                        <div class="flex-1 flex flex-wrap items-center justify-between gap-2">
+                          <p class="text-sm sm:text-base text-ink font-medium leading-snug">${item.text}</p>
+                          ${item.core ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sage-200/70 text-sage-800">${item.tag}</span>` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+              <div class="mt-6 text-xs text-muted flex items-center justify-between border-t border-line pt-4">
+                <span>Penilaian sesi mencakup analisis kasus dan kejujuran refleksi.</span>
+                ${isPresenterMode ? '<span class="font-medium text-sage-700">Tekan N untuk panduan dosen</span>' : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        case 3: {
+          const cards = [
+            { title: "1 dari 3", subtitle: "Pasien dewasa cemas berat", detail: "Sekitar 1 dari 3 pasien dewasa mengalami kecemasan dental berat. Ini membuat komunikasi empatik menjadi prasyarat klinis, bukan sekadar tambahan." },
+            { title: "Kontak dekat", subtitle: "Pemicu rasa tidak aman", detail: "Suara bor, jarum, dan posisi berbaring telentang memicu kerentanan tinggi serta rasa kehilangan kendali pada pasien." },
+            { title: "Keberagaman", subtitle: "Realitas ruang praktik", detail: "Pasien hadir dari ragam budaya, bahasa, agama, usia, disabilitas, dan tingkat literasi kesehatan yang berbeda." },
+            { title: "Risiko", subtitle: "Jika komunikasi gagal", detail: "Pasien menolak perawatan, tidak patuh instruksi pasca-tindakan, terjadi komplikasi medis, hingga trauma pengalaman dental." }
+          ];
+          const examples = [
+            "Anak dengan autisme yang sensitif terhadap suara dan cahaya",
+            "Lansia dengan demensia atau gangguan pendengaran",
+            "Pasien dengan disabilitas fisik yang memerlukan bantuan transfer ke kursi gigi",
+            "Pasien dengan fobia dental atau trauma pengalaman sebelumnya",
+            "Pasien dari daerah dengan bahasa berbeda dan literasi kesehatan rendah"
+          ];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 3 · Urgensi Klinis</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-5">Mengapa Ini Penting dalam Kedokteran Gigi?</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
+                  ${cards.map(c => `
+                    <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 hover:border-sage-500 transition flex flex-col justify-between">
+                      <div>
+                        <p class="text-2xl font-extrabold text-sage-700 font-display">${c.title}</p>
+                        <p class="text-xs font-semibold text-ink mt-1">${c.subtitle}</p>
+                      </div>
+                      <p class="text-xs text-muted mt-3 leading-relaxed">${c.detail}</p>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="bg-paper border border-line rounded-2xl p-5">
+                  <h3 class="text-sm font-bold text-ink mb-3 font-display">Keberagaman Pasien Gigi Mencakup:</h3>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    ${examples.map(ex => `
+                      <div class="flex items-start gap-2.5 bg-white border border-line rounded-xl px-3.5 py-2.5 text-sm text-ink">
+                        <span class="w-2 h-2 rounded-full bg-sage-500 mt-1.5 shrink-0"></span>
+                        <span>${ex}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Diskusi cepat: Ingat kembali pengalaman Anda sendiri sebagai pasien gigi — apa yang membuat Anda merasa aman atau tegang?
+              </div>
+            </div>
+          `;
+        }
+
+        case 4: {
+          const dims = [
+            { d: "Budaya & Etnis", ex: "Pandangan tentang sakit gigi, pantangan pasca-tindakan, tabu membuka mulut" },
+            { d: "Bahasa", ex: "Hanya berbahasa daerah; tidak paham istilah 'anestesi lokal', 'ekstraksi'" },
+            { d: "Agama & Kepercayaan", ex: "Puasa Ramadan (jadwal tindakan), pantangan bahan tertentu, ritual" },
+            { d: "Usia", ex: "Anak prasekolah, lansia dengan demensia, remaja sensitif penampilan" },
+            { d: "Disabilitas", ex: "Fisik (transfer kursi gigi), sensorik (tuli/tunanetra), intelektual (autisme)" },
+            { d: "Literasi Kesehatan", ex: "Tidak paham pentingnya menyikat gigi & instruksi pasca-ekstraksi" },
+            { d: "Status Sosial-Ekonomi", ex: "Menunda perawatan → kondisi memburuk; persepsi 'ke dokter gigi hanya kalau sakit'" },
+            { d: "Orientasi & Identitas", ex: "Preferensi dokter gigi sejenis/berbeda jenis; isu privasi & diskriminasi" }
+          ];
+          const filterList = ["Semua", ...dims.map(x => x.d)];
+          const filtered = selectedDiversityDim === "Semua" ? dims : dims.filter(x => x.d === selectedDiversityDim);
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 4 · Kerangka Konsep</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-4">Keberagaman Pasien di Kedokteran Gigi</h2>
+
+                <!-- Filter Chips -->
+                <div class="flex flex-wrap gap-1.5 mb-5">
+                  ${filterList.map(f => `
+                    <button onclick="selectedDiversityDim='${f}'; renderCurrentSlide();" class="px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${selectedDiversityDim === f ? 'bg-ink text-white border-ink' : 'bg-paper text-muted border-line hover:border-sage-400 hover:text-ink'}">
+                      ${f}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <!-- Tabel Responsif -->
+                <div class="border border-line rounded-2xl overflow-hidden bg-white">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-sage-50 border-b border-line text-xs uppercase tracking-wider text-sage-800 font-bold">
+                        <th class="px-5 py-3 w-1/3">Dimensi</th>
+                        <th class="px-5 py-3">Contoh dalam Praktik Kedokteran Gigi</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-line text-sm">
+                      ${filtered.map(row => `
+                        <tr class="hover:bg-sage-50/50 transition">
+                          <td class="px-5 py-3 font-semibold text-ink align-top">${row.d}</td>
+                          <td class="px-5 py-3 text-muted leading-relaxed">${row.ex}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Catatan: Dimensi keberagaman saling beririsan (<strong class="text-ink">interseksionalitas</strong>). Satu pasien dapat membawa beberapa dimensi sekaligus.
+              </div>
+            </div>
+          `;
+        }
+
+        case 5: {
+          const barriers = [
+            { n: "1", title: "Bahasa", desc: "Tidak paham istilah medis gigi, hanya berbahasa daerah, atau bahasa isyarat.", tip: "Gunakan bahasa sederhana, alat bantu visual, atau penerjemah profesional saat dibutuhkan." },
+            { n: "2", title: "Budaya", desc: "Norma kontak mata, jarak, sentuhan, tabu membuka mulut, pandangan tentang sakit.", tip: "Tanyakan preferensi pasien secara sopan dan hindari berasumsi dari penampilan luar." },
+            { n: "3", title: "Kognitif", desc: "Literasi kesehatan rendah, disabilitas intelektual, demensia, anak usia dini.", tip: "Gunakan kalimat pendek, satu instruksi dalam satu waktu, dan konfirmasi dengan teach-back." },
+            { n: "4", title: "Sensorik", desc: "Tuli (tidak dengar di balik masker), tunanetra, sulit bicara saat mulut terbuka.", tip: "Turunkan masker saat berbicara dengan pasien tuli dan sepakati isyarat tangan sebelum tindakan." },
+            { n: "5", title: "Emosional", desc: "Kecemasan dental, fobia jarum, rasa malu, trauma pengalaman dental sebelumnya.", tip: "Validasi rasa takut pasien, jelaskan sebelum menyentuh, dan beri kendali untuk berhenti sejenak." },
+            { n: "6", title: "Sistemik", desc: "Waktu terbatas, tidak ada penerjemah, kursi gigi tidak aksesibel, bias institusional.", tip: "Siapkan alur kerja yang ramah aksesibilitas dan dokumentasikan kebutuhan khusus pasien di rekam medis." }
+          ];
+          const active = barriers[activeBarrierIdx];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 5 · Identifikasi Masalah</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-5">6 Hambatan Komunikasi di Kursi Gigi</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
+                  ${barriers.map((b, idx) => `
+                    <button onclick="activeBarrierIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeBarrierIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider ${activeBarrierIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Hambatan ${b.n}</span>
+                        <span class="text-xs ${activeBarrierIdx === idx ? 'text-white' : 'text-muted'}">Klik</span>
+                      </div>
+                      <p class="text-base font-bold font-display">${b.title}</p>
+                      <p class="text-xs mt-1.5 leading-relaxed ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-muted'}">${b.desc}</p>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 flex items-start gap-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0">Solusi Cepat</span>
+                  <p class="text-sm text-ink leading-relaxed"><strong class="font-semibold">${active.title}:</strong> ${active.tip}</p>
+                </div>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Khas kedokteran gigi: masker menutupi gerak bibir, dan pasien dengan mulut terbuka tidak bisa menjawab secara verbal.
+              </div>
+            </div>
+          `;
+        }
+
+        case 6: {
+          const principles = [
+            { title: "Person-Centered Care", adaptif: "Pasien sebagai mitra; libatkan dalam keputusan (mis. pilih urutan perawatan).", kaku: "Dokter menentukan semua urutan tindakan tanpa berdiskusi." },
+            { title: "Empati & Validasi", adaptif: "'Saya mengerti ini tidak nyaman, kita akan lakukan perlahan.'", kaku: "'Tidak apa-apa kok, sebentar lagi selesai, jangan tegang.'" },
+            { title: "Komunikasi Terapeutik", adaptif: "Bangun rasa aman & kepercayaan sebelum menyentuh pasien.", kaku: "Langsung meminta pasien berbaring dan membuka mulut." },
+            { title: "Tell-Show-Do", adaptif: "Jelaskan → tunjukkan → lakukan. Teknik klasik untuk pasien cemas & anak.", kaku: "Langsung menyalakan alat di dalam mulut tanpa peringatan." },
+            { title: "De-escalation", adaptif: "Nada tenang, validasi, beri pilihan, jaga jarak aman.", kaku: "Meninggikan nada bicara agar pasien segera tenang." },
+            { title: "Trauma-Informed Care", adaptif: "Peka riwayat trauma; minta izin sebelum setiap tindakan.", kaku: "Mengabaikan reaksi takut pasien dan menganggapnya berlebihan." },
+            { title: "Shared Decision-Making", adaptif: "Libatkan pasien dalam pilihan perawatan (tambal vs cabut, jadwal, anestesi).", kaku: "Memberi satu opsi tunggal tanpa menjelaskan risikonya." },
+            { title: "Positive Reinforcement", adaptif: "'Terima kasih, Anda membuka mulut dengan sangat baik.'", kaku: "Hanya menegur ketika pasien tidak kooperatif." }
+          ];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 6 · Landasan Perilaku</p>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display">Prinsip Manajemen Perilaku Pasien</h2>
+                  </div>
+                  <div class="inline-flex bg-paper border border-line rounded-xl p-1">
+                    <button onclick="behaviorMode='adaptif'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${behaviorMode === 'adaptif' ? 'bg-sage-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">
+                      Pendekatan Adaptif
+                    </button>
+                    <button onclick="behaviorMode='kaku'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${behaviorMode === 'kaku' ? 'bg-ink text-white shadow-sm' : 'text-muted hover:text-ink'}">
+                      Pendekatan Kaku
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                  ${principles.map(p => `
+                    <div class="rounded-2xl border p-4 transition ${behaviorMode === 'adaptif' ? 'bg-white border-sage-200' : 'bg-paper border-line'}">
+                      <h3 class="text-sm font-bold text-ink font-display mb-2">${p.title}</h3>
+                      <p class="text-xs leading-relaxed ${behaviorMode === 'adaptif' ? 'text-sage-800' : 'text-muted italic'}">
+                        ${behaviorMode === 'adaptif' ? p.adaptif : 'Hindari: ' + p.kaku}
+                      </p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Prinsip utama: manajemen perilaku bukan “mengontrol” pasien, melainkan menciptakan kondisi agar pasien dapat berpartisipasi optimal.
+              </div>
+            </div>
+          `;
+        }
+
+        case 7: {
+          const practice = {
+            P: { word: "Prepare", desc: "Pelajari latar belakang pasien: rekam medis, bahasa, kebutuhan khusus, riwayat kecemasan.", ex: "Sebelum memanggil pasien, cek catatan alergi, kebutuhan kursi roda, atau riwayat fobia jarum.", trans: "Persiapan matang mencegah salah paham di 3 menit pertama." },
+            R: { word: "Respect", desc: "Hormati nilai, keyakinan, otonomi, dan preferensi pasien (mis. preferensi dokter gigi sejenis).", ex: "“Apakah Anda nyaman jika saya periksa dengan posisi kursi sedikit lebih tegak?”", trans: "Otonomi pasien membuat mereka merasa dihormati sebagai manusia." },
+            A: { word: "Ask", desc: "Tanyakan kebutuhan komunikasi pasien secara langsung dan terbuka.", ex: "“Apakah Anda lebih nyaman berbicara dalam bahasa daerah? Perlu saya bicara lebih lambat?”", trans: "Jangan menebak kebutuhan pasien — tanyakan." },
+            C: { word: "Clarify", desc: "Gunakan teknik teach-back untuk memastikan pemahaman instruksi.", ex: "“Coba jelaskan kembali apa yang perlu dilakukan di rumah setelah cabut gigi.”", trans: "Hindari pertanyaan tertutup 'Sudah jelas?' yang sering dijawab anggukan." },
+            T: { word: "Translate", desc: "Ubah istilah medis menjadi bahasa awam dan gunakan gambar bila perlu.", ex: "Ganti ‘ekstraksi’ → ‘cabut gigi’, ‘anestesi lokal’ → ‘obat bius setempat’.", trans: "Istilah sederhana meningkatkan kepatuhan pasien secara drastis." },
+            I: { word: "Include", desc: "Libatkan keluarga/pendamping sesuai keinginan pasien — minta izin pasien dulu.", ex: "“Apakah Anda ingin keluarga ikut mendengarkan rencana perawatan hari ini?”", trans: "Pasien tetap menjadi subjek utama percakapan." },
+            C2: { word: "Check", desc: "Periksa ulang kenyamanan dan kejelasan pasien sebelum memulai tindakan.", ex: "“Apakah ada yang belum jelas? Apakah Anda merasa nyaman dengan rencana ini?”", trans: "Validasi akhir membangun rasa aman sebelum alat digunakan." },
+            E: { word: "Empower", desc: "Berikan kendali kepada pasien selama prosedur berlangsung.", ex: "“Anda bisa mengangkat tangan kiri kapan pun ingin berhenti sebentar.”", trans: "Rasa kendali adalah obat paling ampuh untuk kecemasan dental." }
+          };
+          const keys = [
+            { k: "P", label: "P" }, { k: "R", label: "R" }, { k: "A", label: "A" }, { k: "C", label: "C" },
+            { k: "T", label: "T" }, { k: "I", label: "I" }, { k: "C2", label: "C" }, { k: "E", label: "E" }
+          ];
+          const cur = practice[activePracticeLetter];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 7 · Kerangka Inti</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-5">Strategi Komunikasi Adaptif: PRACTICE</h2>
+
+                <!-- Baris Huruf PRACTICE Interaktif -->
+                <div class="grid grid-cols-4 sm:grid-cols-8 gap-2 mb-6">
+                  ${keys.map(item => `
+                    <button onclick="activePracticeLetter='${item.k}'; renderCurrentSlide();" class="flex flex-col items-center justify-center py-3 rounded-2xl border font-display transition cursor-pointer ${activePracticeLetter === item.k ? 'bg-sage-600 text-white border-sage-600 shadow-sm scale-[1.03]' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                      <span class="text-2xl font-extrabold leading-none">${item.label}</span>
+                      <span class="text-[10px] font-medium mt-1 ${activePracticeLetter === item.k ? 'text-sage-100' : 'text-muted'}">${practice[item.k].word}</span>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <!-- Detail Huruf Terpilih -->
+                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 sm:p-8">
+                  <div class="flex flex-wrap items-center gap-3 mb-3">
+                    <span class="w-10 h-10 rounded-xl bg-sage-600 text-white font-display font-extrabold text-xl flex items-center justify-center">
+                      ${activePracticeLetter === 'C2' ? 'C' : activePracticeLetter}
+                    </span>
+                    <div>
+                      <h3 class="text-xl sm:text-2xl font-bold text-ink font-display">${cur.word}</h3>
+                      <p class="text-xs text-sage-800 font-medium">${cur.trans}</p>
+                    </div>
+                  </div>
+                  <p class="text-sm sm:text-base text-ink leading-relaxed mb-4">${cur.desc}</p>
+                  <div class="bg-white border border-sage-200 rounded-2xl p-4">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh Kalimat Konkret</p>
+                    <p class="text-sm sm:text-base text-ink font-medium">${cur.ex}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                PRACTICE adalah kerangka fleksibel — bukan checklist kaku yang harus diucapkan berurutan seperti robot.
+              </div>
+            </div>
+          `;
+        }
+
+        case 8: {
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 8 · Penutup Sesi 1</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-5">Komunikasi Lintas Budaya di Kedokteran Gigi</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+                  <div class="lg:col-span-3 space-y-2.5">
+                    ${[
+                      "High-context vs low-context: sebagian pasien tidak menolak langsung — menghindar atau diam. Jangan puas dengan anggukan.",
+                      "Non-verbal: kontak mata, jarak, sentuhan, ekspresi. Di beberapa budaya, kontak mata dengan orang lebih tua dianggap tidak sopan.",
+                      "Hindari etnosentrisme & stereotip — jangan berasumsi 'orang dari daerah X pasti begini'.",
+                      "Gunakan penerjemah profesional (bukan anak/keluarga) untuk keputusan klinis penting — mis. informed consent bedah.",
+                      "Hormati tabu & ritual — pantangan makanan pasca-tindakan, doa sebelum tindakan, jadwal puasa.",
+                      "Cultural humility: 'Saya tidak tahu segalanya tentang budaya Anda — tolong bantu saya memahami.'"
+                    ].map(pt => `
+                      <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-paper border border-line text-sm text-ink leading-relaxed">
+                        <span class="w-2 h-2 rounded-full bg-sage-600 mt-2 shrink-0"></span>
+                        <span>${pt}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <div class="lg:col-span-2 flex flex-col gap-3">
+                    <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div class="flex gap-1.5 mb-3">
+                          <button onclick="activeCultureTab='high'; renderCurrentSlide();" class="px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${activeCultureTab === 'high' ? 'bg-sage-600 text-white' : 'bg-white text-muted border border-sage-200'}">High-Context</button>
+                          <button onclick="activeCultureTab='low'; renderCurrentSlide();" class="px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${activeCultureTab === 'low' ? 'bg-sage-600 text-white' : 'bg-white text-muted border border-sage-200'}">Low-Context</button>
+                        </div>
+                        ${activeCultureTab === 'high' ? `
+                          <h3 class="text-base font-bold text-ink font-display mb-2">Komunikasi Tidak Langsung</h3>
+                          <p class="text-xs text-muted leading-relaxed">Pasien cenderung mengangguk demi kesopanan meski belum paham atau belum setuju. Gali dengan pertanyaan terbuka: <em class="text-ink font-medium">"Apakah ada hal yang mengkhawatirkan atau ingin Anda tanyakan?"</em></p>
+                        ` : `
+                          <h3 class="text-base font-bold text-ink font-display mb-2">Komunikasi Eksplisit</h3>
+                          <p class="text-xs text-muted leading-relaxed">Pasien menyampaikan penolakan atau pertanyaan secara langsung dan jelas. Tetap pastikan ruang aman agar keputusan benar-benar berdasarkan pemahaman medis yang akurat.</p>
+                        `}
+                      </div>
+                      <div class="mt-4 pt-3 border-t border-sage-200">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700">Kunci Utama</p>
+                        <p class="text-xs text-ink font-medium mt-1">Cultural humility adalah sikap belajar seumur hidup dari setiap pasien.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Akhir Sesi 1 (Menit ke-50) · Lanjut ke Sesi 2: Disabilitas, Situasi Sulit, dan Studi Kasus.
+              </div>
+            </div>
+          `;
+        }
+
+        case 9: {
+          const tabs = [
+            { id: "fisik", label: "Fisik", title: "Disabilitas Fisik", body: "Posisi sejajar; tanyakan bantuan transfer ke kursi gigi; jangan berasumsi; pastikan kursi aksesibel." },
+            { id: "tuli", label: "Sensorik: Tuli", title: "Disabilitas Sensorik — Tuli", body: "Tatap wajah, turunkan masker, bicara jelas, gunakan juru bahasa isyarat/tulisan; isyarat tangan 'buka mulut' / 'berhenti'." },
+            { id: "tunanetra", label: "Sensorik: Tunanetra", title: "Disabilitas Sensorik — Tunanetra", body: "Identifikasi diri, jelaskan tindakan secara verbal, minta izin sebelum menyentuh, jelaskan suara bor sebelum menyalakan." },
+            { id: "intelektual", label: "Intelektual", title: "Disabilitas Intelektual", body: "Bahasa sederhana, kalimat pendek, visual aids, easy-read, waktu lebih lama, tell-show-do dimodifikasi." },
+            { id: "mental", label: "Mental/Psikososial", title: "Disabilitas Mental/Psikososial", body: "Hindari stigma, bangun kepercayaan, libatkan support system, waspadai pemicu kecemasan." },
+            { id: "umum", label: "Prinsip Umum", title: "Prinsip Umum", body: "Ask first, don't assume — penyandang disabilitas adalah ahli atas kebutuhan mereka sendiri." }
+          ];
+          const cur = tabs.find(t => t.id === activeDisabilityTab);
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 9 · Awal Sesi 2 (Menit 50–58)</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-5">Komunikasi dengan Pasien Disabilitas</h2>
+
+                <div class="flex flex-wrap gap-2 mb-5">
+                  ${tabs.map(t => `
+                    <button onclick="activeDisabilityTab='${t.id}'; renderCurrentSlide();" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${activeDisabilityTab === t.id ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-muted border-line hover:border-sage-400 hover:text-ink'}">
+                      ${t.label}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 sm:p-8 mb-5">
+                  <h3 class="text-xl sm:text-2xl font-bold text-ink font-display mb-3">${cur.title}</h3>
+                  <p class="text-base sm:text-lg text-ink leading-relaxed">${cur.body}</p>
+                </div>
+
+                <div class="bg-paper border border-line rounded-2xl p-4 flex items-center gap-3">
+                  <span class="text-sage-700 font-bold text-sm">!</span>
+                  <p class="text-xs sm:text-sm text-muted"><strong class="text-ink">Kesalahan umum:</strong> berbicara kepada pendamping, bukan kepada pasien; atau bicara terlalu cepat pada pasien disabilitas intelektual.</p>
+                </div>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                “Ask first, don't assume” — selalu ajak pasien berbicara secara langsung terlebih dahulu.
+              </div>
+            </div>
+          `;
+        }
+
+        case 10: {
+          const steps = [
+            "Kenali pemicu — nyeri, takut jarum, suara bor, kebingungan, pelanggaran budaya, trauma sebelumnya.",
+            "De-escalation verbal — nada tenang, validasi ('Saya mengerti ini menakutkan'), beri pilihan, jaga jarak aman.",
+            "Libatkan pendamping sebagai cultural broker — minta izin pasien terlebih dahulu.",
+            "Sesuaikan lingkungan — privasi, kurangi stimulus (lampu, suara), beri selimut jika kedinginan.",
+            "Gunakan tell-show-do — jelaskan, tunjukkan alat di luar mulut, baru lakukan.",
+            "Dokumentasikan & rujuk — catat perilaku, pertimbangkan konsultasi psikiatri/layanan sosial.",
+            "Jangan berdebat — hindari konfrontasi; jika pasien menolak, hormati dan tawarkan jadwal ulang."
+          ];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 10 · De-Eskalasi & Simulasi</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-5">Manajemen Perilaku dalam Situasi Sulit</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+                  <div class="lg:col-span-3 space-y-2">
+                    ${steps.map((s, i) => `
+                      <div class="flex items-start gap-3 px-3.5 py-2.5 rounded-xl bg-paper border border-line text-sm text-ink">
+                        <span class="w-5 h-5 rounded-full bg-sage-200 text-sage-800 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                        <span>${s}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <!-- Widget Timer Role-Play 3 Menit -->
+                  <div class="lg:col-span-2 bg-sage-50 border border-sage-200 rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                      <span class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-200 text-sage-800 mb-3">Aktivitas Role-Play</span>
+                      <h3 class="text-lg font-bold text-ink font-display">Skenario 3 Menit</h3>
+                      <p class="text-xs text-muted mt-2 leading-relaxed">
+                        1 mahasiswa berperan sebagai <strong class="text-ink">pasien</strong> yang menolak membuka mulut sambil marah. 1 mahasiswa berperan sebagai <strong class="text-ink">dokter gigi</strong> yang melakukan de-eskalasi.
+                      </p>
+                    </div>
+                    <div class="my-6 text-center bg-white border border-sage-200 rounded-2xl py-4">
+                      <p id="roleplayTimerDisplay" class="font-mono text-4xl font-extrabold text-ink tracking-tight">${formatTime(roleplayTimerSec)}</p>
+                      <div class="flex items-center justify-center gap-2 mt-3">
+                        <button id="rpToggleBtn" onclick="toggleRoleplayTimer()" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-sage-600 text-white hover:bg-sage-700 transition cursor-pointer">Mulai 3'</button>
+                        <button onclick="resetRoleplayTimer()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-line text-muted hover:bg-paper transition cursor-pointer">Reset</button>
+                      </div>
+                    </div>
+                    <p class="text-[11px] text-muted text-center">Setelah selesai, lakukan debrief singkat di kelas.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Aturan emas saat situasi memanas: turunkan volume suara Anda, validasi emosi, dan jangan pernah berdebat.
+              </div>
+            </div>
+          `;
+        }
+
+        case 11:
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 11 · Diskusi Kelompok (5 Menit)</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-4">Studi Kasus 1: Hambatan Bahasa & Budaya</h2>
+
+                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5 mb-5">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Kasus</p>
+                  <p class="text-sm sm:text-base text-ink leading-relaxed">
+                    Seorang pasien lansia dari daerah dengan bahasa daerah sebagai bahasa ibu datang dengan keluhan sakit gigi berdenyut sejak seminggu. Ia hanya didampingi cucunya yang masih remaja. Pasien tampak cemas, menunduk, dan hanya menjawab singkat. Dokter gigi berbicara cepat dalam bahasa Indonesia dengan istilah <strong class="text-ink">'ekstraksi'</strong>, <strong class="text-ink">'anestesi lokal'</strong>, dan <strong class="text-ink">'pasca-operasi'</strong>. Pasien mengangguk tetapi tampak bingung.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                  <button onclick="case1Revealed = !case1Revealed; renderCurrentSlide();" class="px-4 py-2 rounded-xl text-xs font-semibold border border-sage-300 bg-white text-sage-800 hover:bg-sage-50 transition cursor-pointer">
+                    ${case1Revealed ? 'Sembunyikan Pertanyaan Diskusi' : 'Tampilkan Pertanyaan Diskusi'}
+                  </button>
+                  <span class="text-xs text-muted">Pilih langkah pertama yang paling tepat:</span>
+                  <button onclick="case1Choice='cucu'; renderCurrentSlide();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${case1Choice === 'cucu' ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line hover:border-sage-400'}">Gunakan cucu remaja</button>
+                  <button onclick="case1Choice='penerjemah'; renderCurrentSlide();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${case1Choice === 'penerjemah' ? 'bg-sage-600 text-white border-sage-600' : 'bg-paper text-ink border-line hover:border-sage-400'}">Prepare & cari penerjemah</button>
+                </div>
+
+                ${case1Revealed ? `
+                  <div class="bg-paper border border-line rounded-2xl p-4 mb-3 space-y-1.5 text-sm text-ink">
+                    <p>• Hambatan komunikasi apa saja yang muncul dalam kasus ini?</p>
+                    <p>• Apa langkah pertama yang seharusnya dilakukan sebelum tindakan?</p>
+                    <p>• Bagaimana memastikan pemahaman pasien tentang rencana ekstraksi dan instruksi pasca-tindakan?</p>
+                    <p>• Kapan penerjemah profesional diperlukan, dan mengapa cucu remaja bukan pilihan ideal?</p>
+                  </div>
+                ` : ''}
+
+                ${case1Choice ? `
+                  <div class="rounded-2xl p-4 text-xs sm:text-sm border ${case1Choice === 'penerjemah' ? 'bg-sage-50 border-sage-400 text-sage-900' : 'bg-amber-50 border-amber-300 text-amber-900'}">
+                    ${case1Choice === 'penerjemah'
+                      ? '<strong>Tepat:</strong> Langkah pertama adalah <em>Prepare</em> — menghentikan istilah medis rumit dan mencari penerjemah profesional/staf terlatih agar privasi dan akurasi informed consent terjaga.'
+                      : '<strong>Kurang ideal:</strong> Menggunakan cucu remaja berisiko mengganggu privasi pasien, menimbulkan ketidakakuratan istilah medis, serta memberi beban emosional pada anak.'}
+                  </div>
+                ` : ''}
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Kunci analisis: hambatan bahasa, usia, emosi, literasi, dan sistemik.
+              </div>
+            </div>
+          `;
+
+        case 12:
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 12 · Analisis Trauma-Informed Care</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-4">Studi Kasus 2: Pasien dengan Disabilitas & Stigma</h2>
+
+                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5 mb-5">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Kasus</p>
+                  <p class="text-sm sm:text-base text-ink leading-relaxed">
+                    Seorang pasien dengan disabilitas intelektual datang untuk kontrol rutin dan pembersihan karang gigi. Ia tampak gelisah, menutup mulut rapat, dan menolak duduk di kursi gigi. Pendampingnya mengatakan pasien takut karena pengalaman sebelumnya pernah dipaksa membuka mulut dan dipegang kepalanya dengan kuat. Tenaga kesehatan sebelumnya melabeli pasien <strong class="text-ink">'tidak kooperatif'</strong> dan mencatatnya di rekam medis.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                  <button onclick="case2Revealed = !case2Revealed; renderCurrentSlide();" class="px-4 py-2 rounded-xl text-xs font-semibold border border-sage-300 bg-white text-sage-800 hover:bg-sage-50 transition cursor-pointer">
+                    ${case2Revealed ? 'Sembunyikan Pertanyaan Diskusi' : 'Tampilkan Pertanyaan Diskusi'}
+                  </button>
+                  <span class="text-xs text-muted">Evaluasi label 'tidak kooperatif':</span>
+                  <button onclick="case2Choice='bias'; renderCurrentSlide();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${case2Choice === 'bias' ? 'bg-sage-600 text-white border-sage-600' : 'bg-paper text-ink border-line hover:border-sage-400'}">Merupakan bias & trauma</button>
+                  <button onclick="case2Choice='wajar'; renderCurrentSlide();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${case2Choice === 'wajar' ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line hover:border-sage-400'}">Catatan medis biasa</button>
+                </div>
+
+                ${case2Revealed ? `
+                  <div class="bg-paper border border-line rounded-2xl p-4 mb-3 space-y-1.5 text-sm text-ink">
+                    <p>• Apa yang salah dari pendekatan sebelumnya?</p>
+                    <p>• Bagaimana menerapkan trauma-informed care dalam kasus ini?</p>
+                    <p>• Bagaimana menyesuaikan komunikasi untuk pasien disabilitas intelektual di kursi gigi?</p>
+                    <p>• Bagaimana melibatkan pendamping secara etis?</p>
+                  </div>
+                ` : ''}
+
+                ${case2Choice ? `
+                  <div class="rounded-2xl p-4 text-xs sm:text-sm border ${case2Choice === 'bias' ? 'bg-sage-50 border-sage-400 text-sage-900' : 'bg-amber-50 border-amber-300 text-amber-900'}">
+                    ${case2Choice === 'bias'
+                      ? '<strong>Tepat:</strong> Label tersebut adalah bias. Terapkan <em>trauma-informed care</em>: minta izin, jelaskan langkah dengan kalimat pendek, beri kendali, dan jangan membicarakan pasien di depannya.'
+                      : '<strong>Perlu ditinjau ulang:</strong> Menulis label tanpa konteks memicu stigma baru. Catat secara objektif pemicu kecemasan dan strategi adaptasi yang membantu pasien merasa aman.'}
+                  </div>
+                ` : ''}
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Fokus: ciptakan rasa aman sebelum memulai prosedur pembersihan karang gigi.
+              </div>
+            </div>
+          `;
+
+        case 13:
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 13 · Kesadaran Diri</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-5">Refleksi Diri & Bias untuk Mahasiswa Semester 1</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                  <div class="space-y-3">
+                    <div class="bg-paper border border-line rounded-2xl p-5">
+                      <h3 class="text-sm font-bold text-ink font-display mb-3">Pertanyaan Refleksi:</h3>
+                      <ul class="space-y-2 text-sm text-ink">
+                        <li>• Pengalaman menjadi pasien gigi: apa yang membuat saya merasa aman atau tidak aman?</li>
+                        <li>• Bias apa yang saya miliki terhadap kelompok tertentu (disabilitas, lansia, anak, pasien dari daerah tertentu)?</li>
+                        <li>• Bagaimana bias saya memengaruhi cara saya berkomunikasi?</li>
+                        <li>• Kapan saya terakhir kali salah menilai perilaku seseorang?</li>
+                        <li>• Apa yang bisa saya lakukan berbeda mulai besok?</li>
+                      </ul>
+                    </div>
+                    <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
+                      <h3 class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Alat Bantu</h3>
+                      <p class="text-xs text-ink">Jurnal refleksi · Cultural competence self-assessment · Umpan balik dari teman sebaya & dosen · Diskusi kelompok & mentoring</p>
+                    </div>
+                  </div>
+
+                  <div class="bg-white border border-line rounded-2xl p-5 flex flex-col">
+                    <label for="reflectionInput" class="text-sm font-bold text-ink font-display mb-1">Catatan Refleksi Cepat (Lokal & Anonim)</label>
+                    <p class="text-xs text-muted mb-3">Tulisan ini hanya tersimpan sementara di layar browser Anda dan tidak dikirim ke mana pun.</p>
+                    <textarea id="reflectionInput" oninput="savedReflection = this.value;" placeholder="Tuliskan satu bias atau pengalaman yang ingin Anda refleksikan hari ini..." class="flex-1 min-h-[170px] w-full rounded-xl border border-line bg-paper p-3.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage-500 resize-none">${savedReflection}</textarea>
+                    <div class="mt-3 flex justify-end">
+                      <button onclick="savedReflection=''; document.getElementById('reflectionInput').value='';" class="text-xs font-medium text-muted hover:text-ink transition cursor-pointer">Bersihkan catatan</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Menyadari bias adalah langkah pertama, bukan tanda kelemahan. Cultural competence adalah proses seumur hidup.
+              </div>
+            </div>
+          `;
+
+        case 14: {
+          const points = [
+            "Keberagaman pasien di kedokteran gigi mencakup budaya, bahasa, agama, usia, disabilitas, literasi, dan status sosial-ekonomi — dan dimensi ini beririsan.",
+            "Hambatan komunikasi di kursi gigi dapat bersifat individual maupun sistemik — kecemasan dental adalah hambatan emosional yang khas.",
+            "Manajemen perilaku adaptif berlandaskan person-centered care, empati, tell-show-do, dan de-escalation.",
+            "Kerangka PRACTICE memandu komunikasi adaptif secara sistematis — dari Prepare hingga Empower.",
+            "Komunikasi lintas budaya membutuhkan cultural humility, bukan sekadar pengetahuan.",
+            "Pasien disabilitas adalah ahli kebutuhan mereka — ask first, don't assume.",
+            "Refleksi diri terhadap bias adalah kompetensi inti, bukan opsional."
+          ];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 14 · Intisari</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-5">Rangkuman</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                  <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
+                    <p class="text-xs font-bold text-sage-700 uppercase">Pilar 1</p>
+                    <p class="text-base font-bold text-ink font-display mt-1">Peka Keberagaman</p>
+                    <p class="text-xs text-muted mt-1">Dimensi budaya, bahasa, usia, dan disabilitas saling beririsan.</p>
+                  </div>
+                  <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
+                    <p class="text-xs font-bold text-sage-700 uppercase">Pilar 2</p>
+                    <p class="text-base font-bold text-ink font-display mt-1">Kerangka PRACTICE</p>
+                    <p class="text-xs text-muted mt-1">Panduan fleksibel dari Prepare hingga Empower.</p>
+                  </div>
+                  <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
+                    <p class="text-xs font-bold text-sage-700 uppercase">Pilar 3</p>
+                    <p class="text-base font-bold text-ink font-display mt-1">Ask First, Don't Assume</p>
+                    <p class="text-xs text-muted mt-1">Cultural humility & hormati otonomi pasien disabilitas.</p>
+                  </div>
+                  <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
+                    <p class="text-xs font-bold text-sage-700 uppercase">Pilar 4</p>
+                    <p class="text-base font-bold text-ink font-display mt-1">Refleksi Bias</p>
+                    <p class="text-xs text-muted mt-1">Kesadaran diri adalah kompetensi inti dokter gigi.</p>
+                  </div>
+                </div>
+
+                <button onclick="summaryExpanded = !summaryExpanded; renderCurrentSlide();" class="px-4 py-2 rounded-xl text-xs font-semibold border border-line bg-paper text-ink hover:bg-sage-50 transition cursor-pointer mb-3">
+                  ${summaryExpanded ? '▲ Sembunyikan 7 Poin Lengkap' : '▼ Tampilkan 7 Poin Lengkap'}
+                </button>
+
+                ${summaryExpanded ? `
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    ${points.map((pt, i) => `
+                      <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-line text-xs text-ink">
+                        <span class="w-5 h-5 rounded-full bg-sage-600 text-white font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+                        <span>${pt}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Pertanyaan penutup: Satu hal apa yang paling ingin Anda terapkan besok?
+              </div>
+            </div>
+          `;
+        }
+
+        case 15:
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 15 · Tindak Lanjut</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-6">Penutup & Tugas</h2>
+
+                <div class="space-y-3 mb-8 max-w-4xl">
+                  <div class="flex items-start gap-3 p-4 rounded-2xl bg-paper border border-line">
+                    <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <p class="text-sm sm:text-base text-ink leading-relaxed">Analisis satu kasus nyata (observasi, pengalaman pribadi sebagai pasien, atau berita) yang melibatkan hambatan komunikasi akibat keberagaman pasien di kedokteran gigi — gunakan kerangka <strong class="text-sage-800">PRACTICE</strong>.</p>
+                  </div>
+                  <div class="flex items-start gap-3 p-4 rounded-2xl bg-paper border border-line">
+                    <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <p class="text-sm sm:text-base text-ink leading-relaxed">Tulis refleksi 1 halaman tentang pengalaman Anda sebagai pasien gigi dan bias pribadi yang Anda sadari.</p>
+                  </div>
+                  <div class="flex items-start gap-3 p-4 rounded-2xl bg-paper border border-line">
+                    <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <p class="text-sm sm:text-base text-ink leading-relaxed">Baca referensi wajib (lihat slide berikut).</p>
+                  </div>
+                </div>
+
+                <!-- Kutipan Penutup dengan Kontras Tinggi -->
+                <div class="bg-ink text-white rounded-3xl p-7 sm:p-10 text-center">
+                  <p class="text-lg sm:text-2xl font-medium italic leading-relaxed font-display max-w-3xl mx-auto">
+                    “Komunikasi yang adaptif di kursi gigi bukan tentang berbicara lebih banyak, tetapi tentang membuat pasien merasa <span class="text-sage-300">aman, dipahami, dan dihormati</span>.”
+                  </p>
+                </div>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Terima kasih atas partisipasi aktif Anda hari ini.
+              </div>
+            </div>
+          `;
+
+        case 16: {
+          const refs = [
+            "Betancourt, J. R., et al. (2016). Cultural Competence in Health Care. Springer.",
+            "Campinha-Bacote, J. (2019). The Process of Cultural Competence in the Delivery of Healthcare Services. Transcultural C.A.R.E. Associates.",
+            "Kementerian Kesehatan RI. (2020). Pedoman Komunikasi Efektif dalam Pelayanan Kesehatan.",
+            "Leininger, M. (2002). Transcultural Nursing: Concepts, Theories, Research & Practice. McGraw-Hill.",
+            "Tervalon, M., & Murray-García, J. (1998). Cultural humility versus cultural competence. Journal of Health Care for the Poor and Underserved, 9(2), 117–125.",
+            "WHO. (2011). World Report on Disability. World Health Organization.",
+            "Wright, G. Z. (2016). Behavior Management in Dentistry for Children. Wiley-Blackwell."
+          ];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 16 · Daftar Pustaka</p>
+                <h2 class="text-2xl sm:text-4xl font-bold text-ink font-display mb-5">Referensi</h2>
+
+                <ul class="space-y-2.5 max-w-4xl">
+                  ${refs.map(r => `
+                    <li class="flex items-start gap-3 p-3 rounded-xl bg-paper border border-line text-sm text-ink leading-relaxed">
+                      <span class="w-1.5 h-1.5 rounded-full bg-sage-600 mt-2 shrink-0"></span>
+                      <span>${r}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+              <div class="mt-5 text-xs text-muted border-t border-line pt-4">
+                Bacaan wajib: Tervalon & Murray-García (1998) untuk cultural humility; Wright (2016) untuk manajemen perilaku anak.
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // ==============================
+    // NAVIGASI & SINKRONISASI DUA JENDELA
+    // ==============================
+    function broadcastState(payload) {
+      const msg = { ...payload, ts: Date.now() };
+      if (syncChannel) {
+        try { syncChannel.postMessage(msg); } catch (e) {}
+      }
+      try {
+        localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(msg));
+      } catch (e) {}
+    }
+
+    function applySyncState(msg) {
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'slide' && typeof msg.index === 'number' && msg.index !== currentSlideIndex) {
+        if (msg.index >= 0 && msg.index < slides.length) {
+          currentSlideIndex = msg.index;
+          renderCurrentSlide();
+          scrollToSlideTop();
+        }
+      }
+    }
+    function scrollToSlideTop() {
+      const viewport = document.getElementById('slideViewport');
+      if (viewport) {
+        viewport.scrollTop = 0;
+      }
+      const notesBody = document.querySelector('#notesDrawer .overflow-y-auto');
+      if (notesBody) {
+        notesBody.scrollTop = 0;
+      }
+      try {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function renderCurrentSlide() {
+      const s = slides[currentSlideIndex];
+      document.getElementById('slideViewport').innerHTML = renderSlideContent(s.id);
+      document.getElementById('currentSlideNum').textContent = s.id;
+      document.getElementById('sessionBadge').textContent = s.session;
+      document.getElementById('slideTimeBadge').innerHTML = `
+        <svg class="w-3.5 h-3.5 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        ${s.duration}
+      `;
+      document.getElementById('progressBar').style.width = `${(s.id / slides.length) * 100}%`;
+      document.getElementById('prevBtn').disabled = currentSlideIndex === 0;
+      document.getElementById('nextBtn').disabled = currentSlideIndex === slides.length - 1;
+      document.getElementById('slideJump').value = currentSlideIndex;
+
+      // Update Catatan Penyaji
+      document.getElementById('notesSlideLabel').textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
+      document.getElementById('notesContent').textContent = s.notes;
+      document.getElementById('notesPacing').textContent = `${s.timeRange} — ${s.pacing}`;
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < slides.length - 1) {
+        currentSlideIndex++;
+        renderCurrentSlide();
+        scrollToSlideTop();
+        broadcastState({ type: 'slide', index: currentSlideIndex });
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderCurrentSlide();
+        scrollToSlideTop();
+        broadcastState({ type: 'slide', index: currentSlideIndex });
+      }
+    }
+
+    function goToSlide(idx) {
+      if (idx >= 0 && idx < slides.length) {
+        currentSlideIndex = idx;
+        renderCurrentSlide();
+        scrollToSlideTop();
+        broadcastState({ type: 'slide', index: currentSlideIndex });
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderCurrentSlide();
+        broadcastState({ type: 'slide', index: currentSlideIndex });
+      }
+    }
+
+    function goToSlide(idx) {
+      if (idx >= 0 && idx < slides.length) {
+        currentSlideIndex = idx;
+        renderCurrentSlide();
+        broadcastState({ type: 'slide', index: currentSlideIndex });
+      }
+    }
+
+    // ==============================
+    // DRAWER CATATAN PENYAJI
+    // ==============================
+    function toggleNotes() {
+      if (!isPresenterMode) return;
+      notesOpen = !notesOpen;
+      const drawer = document.getElementById('notesDrawer');
+      const overlay = document.getElementById('notesOverlay');
+      if (notesOpen) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // ==============================
+    // TIMER HELPER & KONTROL
+    // ==============================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleHeaderTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (headerTimerInterval) {
+        clearInterval(headerTimerInterval);
+        headerTimerInterval = null;
+        btn.textContent = "Lanjut";
+      } else {
+        btn.textContent = "Jeda";
+        headerTimerInterval = setInterval(() => {
+          if (headerTimerSec > 0) {
+            headerTimerSec--;
+            document.getElementById('headerTimerDisplay').textContent = formatTime(headerTimerSec);
+          } else {
+            clearInterval(headerTimerInterval);
+            headerTimerInterval = null;
+            btn.textContent = "Selesai";
+          }
+        }, 1000);
+      }
+    }
+
+    function resetHeaderTimer() {
+      if (headerTimerInterval) {
+        clearInterval(headerTimerInterval);
+        headerTimerInterval = null;
+      }
+      headerTimerSec = parseInt(document.getElementById('timerPreset').value, 10);
+      document.getElementById('headerTimerDisplay').textContent = formatTime(headerTimerSec);
+      document.getElementById('timerToggleBtn').textContent = "Mulai";
+    }
+
+    function toggleRoleplayTimer() {
+      const btn = document.getElementById('rpToggleBtn');
+      if (!btn) return;
+      if (roleplayTimerInterval) {
+        clearInterval(roleplayTimerInterval);
+        roleplayTimerInterval = null;
+        btn.textContent = "Lanjut";
+      } else {
+        btn.textContent = "Jeda";
+        roleplayTimerInterval = setInterval(() => {
+          if (roleplayTimerSec > 0) {
+            roleplayTimerSec--;
+            const el = document.getElementById('roleplayTimerDisplay');
+            if (el) el.textContent = formatTime(roleplayTimerSec);
+          } else {
+            clearInterval(roleplayTimerInterval);
+            roleplayTimerInterval = null;
+            const b = document.getElementById('rpToggleBtn');
+            if (b) b.textContent = "Selesai!";
+          }
+        }, 1000);
+      }
+    }
+
+    function resetRoleplayTimer() {
+      if (roleplayTimerInterval) {
+        clearInterval(roleplayTimerInterval);
+        roleplayTimerInterval = null;
+      }
+      roleplayTimerSec = 180;
+      const el = document.getElementById('roleplayTimerDisplay');
+      const b = document.getElementById('rpToggleBtn');
+      if (el) el.textContent = formatTime(roleplayTimerSec);
+      if (b) b.textContent = "Mulai 3'";
+    }
+
+    // Event listener preset timer header
+    document.getElementById('timerPreset').addEventListener('change', resetHeaderTimer);
+
+    // Shortcut Keyboard
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (isPresenterMode && (e.key === 'n' || e.key === 'N')) toggleNotes();
+      if (isPresenterMode && e.key === 'Escape' && notesOpen) toggleNotes();
+    });
+
+    // Inisialisasi Mode Presenter vs Mahasiswa
+    if (isPresenterMode) {
+      const notesBtn = document.getElementById('notesBtn');
+      const syncBadge = document.getElementById('presenterSyncBadge');
+      if (notesBtn) { notesBtn.classList.remove('hidden'); notesBtn.classList.add('inline-flex'); }
+      if (syncBadge) { syncBadge.classList.remove('hidden'); syncBadge.classList.add('inline-flex'); }
+      // Langsung buka panel Catatan Penyaji di Mode Presenter
+      toggleNotes();
+    } else {
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesOverlay = document.getElementById('notesOverlay');
+      if (notesDrawer) notesDrawer.style.display = 'none';
+      if (notesOverlay) notesOverlay.style.display = 'none';
+    }
+
+    // Inisialisasi dropdown jump slide & render pertama
+    const jumpSelect = document.getElementById('slideJump');
+    slides.forEach((s, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `${s.id}. ${s.title} (${s.duration})`;
+      jumpSelect.appendChild(opt);
+    });
+    renderCurrentSlide();
+  </script>
+</body>
+</html>
