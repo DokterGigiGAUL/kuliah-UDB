@@ -477,9 +477,9 @@
                 
                 <div class="grid grid-cols-4 gap-3 mb-5">
                   ${tabs.map(t => `
-                    <button onclick="activeRealityTab='${t.id}'; renderCurrentSlide();" class="px-4 py-2 rounded-xl text-base font-semibold border transition cursor-pointer ${activeRealityTab === t.id ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-white border-line hover:border-sage-400 hover:text-ink'}">
+                    <button onclick="activeRealityTab='${t.id}'; renderCurrentSlide();" class="px-4 py-2 rounded-xl text-base font-semibold border transition cursor-pointer ${activeRealityTab === t.id ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400 hover:text-ink'}">
                       ${t.label}
-                      <p class="text-sm text-muted mt-1 text-white">${t.title}</p>
+                      <p class="text-sm text-muted mt-1 ${activeRealityTab === t.id ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400 hover:text-ink'}">${t.title}</p>
                     </button>
                   `).join('')}
                 </div>
