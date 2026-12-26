@@ -346,7 +346,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
         timeRange: "Menit 94–98",
         notes: "Pastikan batas waktu pengumpulan tugas analisis kasus dan refleksi 1 halaman sudah jelas disampaikan kepada mahasiswa.",
         pacing: "Bacakan kutipan penutup dengan tenang sebagai penegas pesan utama perkuliahan.",
-        narasi: `Izinkan saya memberi konteks mengapa topik ini sangat relevan untuk Anda sebagai calon dokter gigi. Kedokteran gigi adalah salah satu cabang kedokteran dengan tingkat kecemasan pasien tertinggi. Berbeda dari konsultasi umum di mana pasien bisa duduk dan berbicara dengan nyaman, di kursi gigi pasien berbaring, mulut terbuka, tidak bisa berbicara dengan jelas, dan mendengar suara bor yang menakutkan. Bayangkan bagaimana rasanya bagi pasien yang sudah cemas, lalu ditambah lagi tidak bisa memahami bahasa yang digunakan dokter gigi, atau merasa tidak nyaman karena dokter gigi berbeda jenis kelamin, atau tidak paham mengapa harus ada prosedur tertentu. Di sinilah komunikasi adaptif menjadi penyelamat. Sebagai mahasiswa semester satu, Anda mungkin belum pernah duduk di kursi gigi sebagai operator, tetapi Anda pasti pernah menjadi pasien. Coba ingat kembali pengalaman Anda sendiri — apa yang membuat Anda merasa aman atau tidak aman? Itulah titik awal kita. Keberagaman pasien bukan hambatan; ketidakmampuan kita beradaptasi adalah hambatan yang sesungguhnya.`
+        narasi: `Tugas ini dirancang untuk menghubungkan teori dengan pengalaman Anda. Untuk tugas pertama, Anda bisa menggunakan pengalaman Anda sendiri sebagai pasien gigi, atau observasi di klinik, atau berita tentang kasus komunikasi kesehatan. Gunakan kerangka PRACTICE sebagai panduan analisis. Untuk tugas kedua, tulis refleksi jujur — tidak perlu panjang, yang penting jujur. Kriteria penilaian: kedalaman analisis, penerapan kerangka PRACTICE, dan kejujuran refleksi. Tenggat waktu: [tanggal]. Ingat, tugas ini bukan sekadar formalitas — ini adalah latihan berpikir kritis yang akan Anda gunakan sepanjang karier. Saya tutup dengan pesan: komunikasi yang adaptif di kursi gigi bukan tentang berbicara lebih banyak, tetapi tentang membuat pasien merasa aman, dipahami, dan dihormati. Terima kasih, dan silakan jika ada pertanyaan.`
       },
       {
         id: 17,
@@ -393,6 +393,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
     let case2Revealed = false;
     let case2Choice = null;
     let summaryExpanded = false;
+    let activeSummaryPillar = null; // index pilar yang ter-highlight (0–3)
     let savedReflection = "";
 
     const diversityFilterList = [
@@ -1124,44 +1125,79 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
             </div>
           `;
 
-        case 15: {
+                case 15: {
           const points = [
-            "Keberagaman pasien di kedokteran gigi mencakup budaya, bahasa, agama, usia, disabilitas, literasi, dan status sosial-ekonomi — dan dimensi ini beririsan.",
+            "Keberagaman pasien di kedokteran gigi mencakup bahasa, agama, emosional, disabilitas, literasi kesehatan, dan kognitif — dan dimensi ini beririsan.",
             "Hambatan komunikasi di kursi gigi dapat bersifat individual maupun sistemik — kecemasan dental adalah hambatan emosional yang khas.",
-            "Manajemen perilaku adaptif berlandaskan person-centered care, empati, tell-show-do, dan de-escalation.",
+            "Manajemen perilaku adaptif dikedepankan sebelum pendekatan kaku.",
             "Kerangka PRACTICE memandu komunikasi adaptif secara sistematis — dari Prepare hingga Empower.",
             "Komunikasi lintas budaya membutuhkan cultural humility, bukan sekadar pengetahuan.",
             "Pasien disabilitas adalah ahli kebutuhan mereka — ask first, don't assume.",
             "Refleksi diri terhadap bias adalah kompetensi inti, bukan opsional."
           ];
+
+          const pillars = [
+            {
+              label: "Pilar 1",
+              title: "Peka Keberagaman",
+              desc: "Dimensi budaya, bahasa, usia, dan disabilitas saling beririsan.",
+              detail: "Keberagaman pasien tidak berdiri sendiri. Seorang pasien lansia dengan disabilitas pendengaran, literasi rendah, dan bahasa daerah menghadapi hambatan berlapis — inilah interseksionalitas."
+            },
+            {
+              label: "Pilar 2",
+              title: "Kerangka PRACTICE",
+              desc: "Panduan fleksibel dari Prepare hingga Empower.",
+              detail: "Prepare, Respect, Ask, Clarify, Translate, Include, Check, Empower. Bukan checklist kaku, melainkan kerangka berpikir yang Anda gunakan secara intuitif seiring pengalaman klinis."
+            },
+            {
+              label: "Pilar 3",
+              title: "Don't Assume",
+              desc: "Cultural humility & hormati otonomi pasien disabilitas.",
+              detail: "Ask first, don't assume. Penyandang disabilitas adalah ahli tentang kebutuhan mereka sendiri. Tanyakan preferensi komunikasi mereka, jangan menebak dari penampilan luar."
+            },
+            {
+              label: "Pilar 4",
+              title: "Refleksi Bias",
+              desc: "Kesadaran diri adalah kompetensi inti dokter gigi.",
+              detail: "Setiap orang memiliki bias. Yang membedakan tenaga kesehatan yang baik adalah kesadaran untuk menyadarinya dan melatih kepekaan sepanjang karier."
+            }
+          ];
+
+          const activePillar = activeSummaryPillar !== null ? pillars[activeSummaryPillar] : null;
+
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 15 · Intisari</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Rangkuman</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6">Rangkuman</h2>
 
-                <div class="grid grid-cols-4 gap-3 mb-6">
-                  <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
-                    <p class="text-xs font-bold text-sage-700 uppercase">Pilar 1</p>
-                    <p class="text-base font-bold text-ink font-display mt-1">Peka Keberagaman</p>
-                    <p class="text-xs text-muted mt-1">Dimensi budaya, bahasa, usia, dan disabilitas saling beririsan.</p>
-                  </div>
-                  <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
-                    <p class="text-xs font-bold text-sage-700 uppercase">Pilar 2</p>
-                    <p class="text-base font-bold text-ink font-display mt-1">Kerangka PRACTICE</p>
-                    <p class="text-xs text-muted mt-1">Panduan fleksibel dari Prepare hingga Empower.</p>
-                  </div>
-                  <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
-                    <p class="text-xs font-bold text-sage-700 uppercase">Pilar 3</p>
-                    <p class="text-base font-bold text-ink font-display mt-1">Ask First, Don't Assume</p>
-                    <p class="text-xs text-muted mt-1">Cultural humility & hormati otonomi pasien disabilitas.</p>
-                  </div>
-                  <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
-                    <p class="text-xs font-bold text-sage-700 uppercase">Pilar 4</p>
-                    <p class="text-base font-bold text-ink font-display mt-1">Refleksi Bias</p>
-                    <p class="text-xs text-muted mt-1">Kesadaran diri adalah kompetensi inti dokter gigi.</p>
-                  </div>
+                <div class="grid grid-cols-4 gap-3 mb-5">
+                  ${pillars.map((p, idx) => {
+                    const isActive = activeSummaryPillar === idx;
+                    return `
+                      <button onclick="activeSummaryPillar = ${isActive ? 'null' : idx}; renderCurrentSlide();"
+                        class="text-left align-top p-4 rounded-2xl border transition cursor-pointer flex flex-col items-start justify-start ${isActive ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-sage-50 border-sage-300 hover:border-sage-500'}">
+                        <p class="text-xs font-bold uppercase tracking-wider ${isActive ? 'text-sage-100' : 'text-sage-700'}">${p.label}</p>
+                        <p class="text-2xl font-extrabold font-display mt-1 ${isActive ? 'text-white' : 'text-ink'}">${p.title}</p>
+                        <p class="text-base mt-1 ${isActive ? 'text-sage-50' : 'text-muted'}">${p.desc}</p>
+                      </button>
+                    `;
+                  }).join('')}
                 </div>
+
+                ${activePillar ? `
+                  <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mb-4 flex items-start gap-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-sm font-bold shrink-0">Detail</span>
+                    <div class="text-base text-ink leading-relaxed">
+                      <p class="font-semibold mb-1">${activePillar.label} — ${activePillar.title}</p>
+                      <p>${activePillar.detail}</p>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="bg-paper border border-line rounded-2xl p-4 mb-4 text-sm text-muted">
+                    Klik salah satu pilar untuk melihat penjelasan lengkapnya.
+                  </div>
+                `}
 
                 <button onclick="summaryExpanded = !summaryExpanded; renderCurrentSlide();" class="px-4 py-2 rounded-xl text-xs font-semibold border border-line bg-paper text-ink hover:bg-sage-50 transition cursor-pointer mb-3">
                   ${summaryExpanded ? '▲ Sembunyikan 7 Poin Lengkap' : '▼ Tampilkan 7 Poin Lengkap'}
@@ -1190,21 +1226,21 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                 <!-- Label atas -->
                 <div class="flex items-center justify-between mb-4">
                   <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 16 · SEBELUM KITA AKHIRI</p>
-                  <span class="text-xs font-medium text-muted">Penutup</span>
+                  <span class="hidden text-xs font-medium text-muted">Penutup</span>
                 </div>
 
                 <!-- Kutipan utama -->
                 <div class="flex-1 flex items-center justify-center">
                   <div class="relative w-full max-w-5xl">
                     <!-- Tanda kutip besar dekoratif -->
-                    <span class="absolute -top-12 -left-4 text-[160px] leading-none font-display font-extrabold text-sage-200 select-none pointer-events-none">“</span>
+                    <span class="absolute -bottom-14 -right-4 text-[160px] leading-none font-[Arial] font-extrabold text-sage-800 select-none pointer-events-none">“</span>
 
-                    <div class="relative bg-ink rounded-3xl px-12 py-14 text-center shadow-sm">
-                      <p class="text-3xl md:text-4xl font-display font-semibold italic leading-[1.5] text-white">
+                    <div class="relative rounded-3xl px-12 py-14 text-center shadow-sm">
+                      <p class="text-4xl md:text-5xl font-display font-extrabold  leading-[1.5] text-sage-500">
                         Komunikasi yang adaptif di kursi gigi bukan tentang berbicara lebih banyak,
                         tetapi tentang membuat pasien merasa
                         <span class="text-sage-300">aman</span>,
-                        <span class="text-sage-300">dipahami</span>, dan
+                        <span class="text-sage-700">dipahami</span>, dan
                         <span class="text-sage-300">dihormati</span>.
                       </p>
                       <div class="mt-6 flex items-center justify-center gap-2">
@@ -1215,22 +1251,19 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                     </div>
 
                     <!-- Tanda kutip penutup -->
-                    <span class="absolute -bottom-14 -right-4 text-[160px] leading-none font-display font-extrabold text-sage-200 select-none pointer-events-none">”</span>
+                    <span class="absolute -bottom-14 -right-4 text-[160px] leading-none font-[Arial] font-extrabold text-sage-800 select-none pointer-events-none">”</span>
                   </div>
                 </div>
 
                 <!-- Tugas ringkas di bawah -->
-                <div class="mt-4 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+                <div class="mt-4 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xl text-muted">
                   <div class="flex flex-wrap items-center gap-3">
                     <span class="font-bold uppercase tracking-wider text-sage-700">Tugas:</span>
                     <span class="inline-flex items-center gap-1.5">
                       <span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>
                       Analisis kasus dengan kerangka PRACTICE
                     </span>
-                    <span class="inline-flex items-center gap-1.5">
-                      <span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>
-                      Refleksi 1 halaman tentang bias pribadi
-                    </span>
+                    
                     <span class="inline-flex items-center gap-1.5">
                       <span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>
                       Baca referensi wajib
