@@ -350,6 +350,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
     // State interaktif per slide
     let loFocusCore = false;
     let activeRealityTab = "1dari3";
+    let slide4CardExpanded = false;
     let selectedDiversityDim = "Semua";
     let activeDiversityCard = 0; // index atau nama dimensi yang diklik saat "Semua" aktif
     let activeBarrierIdx = 0;
@@ -516,7 +517,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
           `;
         }
 
-        case 4: {
+                case 4: {
           const examples = [
             "Anak dengan autisme yang sensitif terhadap suara dan cahaya",
             "Lansia dengan demensia atau gangguan pendengaran",
@@ -524,6 +525,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
             "Pasien dengan fobia dental atau trauma pengalaman sebelumnya",
             "Pasien dari daerah dengan bahasa berbeda dan literasi kesehatan rendah"
           ];
+          const expanded = slide4CardExpanded;
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
@@ -540,20 +542,35 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                     `).join('')}
                   </div>
 
-                  <div class="col-span-2 flex flex-col">
-                    <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5 flex-1 flex flex-col justify-between">
-                      <div>
-                        <p class="hidden text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Pemantik Diskusi Singkat (2 Menit)</p>
-                        <h3 class="text-2xl font-extrabold text-ink font-display mb-2">Pengalaman sebagai Pasien</h3>
-                        <p class="text-lg text-muted leading-relaxed">
-                          Dari pengalaman Anda sendiri duduk di kursi gigi, atau dari pengalaman kerabat dan teman, hal apa yang paling membuat merasa <strong class="text-ink">aman</strong> — atau justru <strong class="text-ink">tidak nyaman</strong>?
-                        </p>
+                  <div class="col-span-2 flex flex-col items-stretch justify-center">
+                    <button onclick="slide4CardExpanded = !slide4CardExpanded; renderCurrentSlide();"
+                      class="text-left w-full rounded-2xl border transition-all duration-300 ease-out cursor-pointer origin-center
+                        ${expanded
+                          ? 'bg-sage-50 border-sage-400 p-5 scale-105 shadow-lg'
+                          : 'bg-sage-50 border-sage-200 p-5 hover:border-sage-400 hover:scale-[1.02] shadow-sm'}">
+                      <div class="flex items-start justify-between gap-2 ${expanded ? 'mb-3' : 'mb-0'}">
+                        <h3 class="text-2xl font-extrabold text-ink font-display leading-tight">
+                          Pengalaman sebagai Pasien
+                        </h3>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-sage-700 mt-1 shrink-0">
+                          ${expanded ? 'Tutup' : 'Klik'}
+                        </span>
                       </div>
-                      <div class="mt-4 pt-3 border-t border-sage-200">
-                        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Inti Pesan</p>
-                        <p class="text-base text-muted font-medium mt-1">Setiap pasien datang membawa pengalaman dan kebutuhan komunikasi yang unik.</p>
-                      </div>
-                    </div>
+
+                      ${expanded ? `
+                        <div class="transition-all duration-300 ease-out">
+                          <p class="text-lg text-muted leading-relaxed">
+                            Dari pengalaman Anda sendiri duduk di kursi gigi, atau dari pengalaman kerabat dan teman, hal apa yang paling membuat merasa <strong class="text-ink">aman</strong> — atau justru <strong class="text-ink">tidak nyaman</strong>?
+                          </p>
+                          <div class="mt-4 pt-3 border-t border-sage-200">
+                            <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Inti Pesan</p>
+                            <p class="text-base text-muted font-medium mt-1">Setiap pasien datang membawa pengalaman dan kebutuhan komunikasi yang unik.</p>
+                          </div>
+                        </div>
+                      ` : `
+                        <p class="text-xs text-sage-700 mt-2 italic">Klik untuk melihat pertanyaan pemantik diskusi</p>
+                      `}
+                    </button>
                   </div>
                 </div>
               </div>
@@ -566,20 +583,20 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
             {
               n: "1",
               d: "Bahasa",
-              short: "Hanya berbahasa daerah; tidak paham istilah medis atau bahasa asing.",
-              example: "Pasien tidak bisa berbahasa Indonesia, hanya bisa berbahasa daerah, atau tidak memahami bahasa asing atau istilah medis.",
-              detail: "Pasien tidak bisa berbahasa Indonesia, hanya bisa berbahasa daerah, atau tidak memahami bahasa asing atau istilah medis seperti 'anestesi' atau 'ekstraksi."
+              short: "Hanya berbahasa daerah; tidak paham bahasa Indonesia atau bahasa asing.",
+              example: "Pasien tidak bisa berbahasa Indonesia, hanya bisa berbahasa daerah, atau tidak memahami bahasa asing.",
+              detail: "Pasien tidak bisa berbahasa Indonesia, hanya bisa berbahasa daerah, atau tidak memahami bahasa asing."
             },
             {
               n: "2",
               d: "Agama & Kepercayaan",
               short: "Puasa Ramadan (jadwal tindakan), pantangan bahan tertentu.",
-              example: "Pasien berpuasa menolak tindakan sebelum berbuka, atau menolak bahan yang mengandung gelatin.",
-              detail: "Pasien berpuasa menolak tindakan sebelum berbuka, atau menolak bahan yang mengandung gelatin karena mengandung babi."
+              example: "Pasien berpuasa menolak tindakan sebelum berbuka, atau referensi dokter gigi sejenis/ berbeda jenis gender.",
+              detail: "Pasien berpuasa menolak tindakan sebelum berbuka, atau preferensi dokter gigi sejenis/ berbeda jenis gender."
             },
             {
               n: "3",
-              d: "Usia",
+              d: "Kognitif",
               short: "Anak prasekolah, lansia dengan demensia, remaja sensitif penampilan.",
               example: "Anak prasekolah belum bisa mengikuti instruksi dengan baik — perlu pendekatan bermain.",
               detail: "Anak prasekolah belum bisa mengikuti instruksi dengan baik — perlu pendekatan bermain. Lansia dengan demensia mungkin lupa penyakit sistemik; remaja kritis bertanya."
@@ -594,16 +611,16 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
             {
               n: "5",
               d: "Literasi Kesehatan",
-              short: "Terpengaruh mitos kedokteran gigi atau disinformasi dari internet.",
+              short: "Terpengaruh mitos kedokteran gigi atau tidak memahami istilah medis.",
               example: "Aspek literasi: gunakan gambar/easy-read, kalimat pendek, dan konfirmasi pemahaman dengan media digital. ",
-              detail: "Pasien percaya mitos komplikasi pencabutan membuat buta atau merusak syaraf mata, skeling membuat gigi goyang atau takut dilakukan etching karena menggunakan syringe."
+              detail: "Pasien percaya mitos komplikasi pencabutan membuat buta atau merusak syaraf mata, skeling membuat gigi goyang atau atau istilah medis seperti 'anestesi' atau 'ekstraksi."
             },
             {
               n: "6",
-              d: "Preferensi Khusus",
+              d: "Phobia/ Kecemasan",
               short: "Preferensi dokter gigi sejenis/berbeda jenis; isu diskriminasi.",
-              example: "Aspek identitas: hormati preferensi pasien dan jaga kerahasiaan informasi pribadi pasien B20. ",
-              detail: "Pasien merasa lebih nyaman dirawat dokter gigi sejenis atau menyukai aspek kelembutan dokter gigi wanita, atau khawatir terhadap diskriminasi (pasien dengan riwayat sistemik B20)."
+              example: "Kecemasan dental, fobia jarum, rasa malu, trauma pengalaman dental sebelumnya. ",
+              detail: "Kecemasan dental, fobia jarum, rasa malu, trauma pengalaman dental sebelumnya."
             }
           ];
 
@@ -657,11 +674,11 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
         case 6: {
           const barriers = [
             { n: "1", title: "Bahasa", desc: "Tidak paham istilah medis gigi, hanya berbahasa daerah, atau bahasa isyarat.", tip: "Gunakan bahasa sederhana, alat bantu visual, atau penerjemah profesional saat dibutuhkan." },
-            { n: "2", title: "Agama", desc: "Norma kontak mata, jarak, sentuhan, ritual keagamaan.", tip: "Tanyakan preferensi pasien secara sopan dan hindari berasumsi dari penampilan luar." },
-            { n: "3", title: "Kognitif", desc: "Literasi kesehatan rendah, disabilitas intelektual, demensia, anak usia dini.", tip: "Gunakan kalimat pendek, satu instruksi dalam satu waktu, dan konfirmasi dengan teach-back." },
+            { n: "2", title: "Agama & Kepercayaan", desc: "Norma kontak mata, jarak, sentuhan, ritual keagamaan.", tip: "Tanyakan preferensi pasien secara sopan dan hindari berasumsi dari penampilan luar." },
+            { n: "3", title: "Kognitif", desc: "Disabilitas intelektual, demensia, anak usia dini.", tip: "Gunakan kalimat pendek, satu instruksi dalam satu waktu, dan konfirmasi dengan teach-back." },
             { n: "4", title: "Disabilitas", desc: "Tuli (tidak dengar di balik masker), tunanetra, sulit bicara saat mulut terbuka.", tip: "Turunkan masker saat berbicara dengan pasien tuli dan sepakati isyarat tangan sebelum tindakan." },
-            { n: "5", title: "Emosional", desc: "Kecemasan dental, fobia jarum, rasa malu, trauma pengalaman dental sebelumnya.", tip: "Validasi rasa takut pasien, jelaskan sebelum menyentuh, dan beri kendali untuk berhenti sejenak." },
-            { n: "6", title: "Sistemik", desc: "Waktu terbatas, tidak ada penerjemah, kursi gigi tidak aksesibel, bias institusional.", tip: "Siapkan alur kerja yang ramah aksesibilitas dan dokumentasikan kebutuhan khusus pasien di rekam medis." }
+            { n: "5", title: "Literasi Kesehatan", desc: "Terpengaruh mitos kedokteran gigi atau tidak memahami istilah medis.", tip: "Aspek literasi: gunakan gambar/easy-read, kalimat pendek, dan konfirmasi pemahaman dengan media digital." },
+            { n: "6", title: "Emosional", desc: "Kecemasan dental, fobia jarum, rasa malu, trauma pengalaman dental sebelumnya.", tip: "Validasi rasa takut pasien, jelaskan sebelum menyentuh, dan beri kendali untuk berhenti sejenak." }
           ];
           const active = barriers[activeBarrierIdx];
           return `
