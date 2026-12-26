@@ -565,39 +565,39 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
           const dims = [
             {
               d: "Bahasa",
-              short: "Hanya berbahasa daerah; tidak paham istilah medis.",
-              example: "Pasien hanya berbahasa daerah, atau tidak memahami istilah medis.",
-              detail: "Aspek bahasa: istilah 'anestesi lokal' atau 'ekstraksi' mungkin tidak dipahami pasien awam — gunakan 'obat bius' atau 'cabut gigi'. Bila perlu, gunakan penerjemah profesional."
+              short: "Hanya berbahasa daerah; tidak paham istilah medis atau bahasa asing.",
+              example: "Pasien tidak bisa berbahasa Indonesia, hanya bisa berbahasa daerah, atau tidak memahami bahasa asing atau istilah medis.",
+              detail: "Pasien tidak bisa berbahasa Indonesia, hanya bisa berbahasa daerah, atau tidak memahami bahasa asing atau istilah medis seperti 'anestesi' atau 'ekstraksi."
             },
             {
               d: "Agama & Kepercayaan",
               short: "Puasa Ramadan (jadwal tindakan), pantangan bahan tertentu.",
               example: "Pasien berpuasa menolak tindakan sebelum berbuka, atau menolak bahan yang mengandung gelatin.",
-              detail: "Aspek agama: jadwalkan tindakan yang sesuai dengan waktu ibadah pasien dan tanyakan apakah ada pantangan bahan tertentu sebelum tindakan."
+              detail: "Pasien berpuasa menolak tindakan sebelum berbuka, atau menolak bahan yang mengandung gelatin karena mengandung babi."
             },
             {
               d: "Usia",
               short: "Anak prasekolah, lansia dengan demensia, remaja sensitif penampilan.",
               example: "Anak prasekolah belum bisa mengikuti instruksi dengan baik — perlu pendekatan bermain.",
-              detail: "Aspek usia: sesuaikan bahasa dan teknik tell-show-do. Lansia dengan demensia mungkin lupa lokasi; remaja sensitif terhadap penampilan gigi."
+              detail: "Anak prasekolah belum bisa mengikuti instruksi dengan baik — perlu pendekatan bermain. Lansia dengan demensia mungkin lupa penyakit sistemik; remaja kritis bertanya."
             },
             {
               d: "Disabilitas",
               short: "Fisik (transfer kursi gigi), sensorik (tuli/ tunanetra), intelektual (autisme).",
-              example: "Pasien tuli tidak bisa membaca gerak bibir di balik masker; pasien kursi roda butuh bantuan transfer.",
-              detail: "Aspek disabilitas: turunkan masker saat bicara/ mengeraskan suara, sepakati isyarat tangan, dan pastikan kursi gigi aksesibel."
+              example: "Aspek disabilitas: turunkan masker saat bicara/ mengeraskan suara, sepakati isyarat tangan, dan pastikan kursi gigi aksesibel. ",
+              detail: "Pasien tuli tidak bisa mendengar baik atau membaca gerak bibir di balik masker; pasien kursi roda butuh bantuan transfer; pasien katarak perlu bimbingan berkumur."
             },
             {
               d: "Literasi Kesehatan",
               short: "Terpengaruh mitos kedokteran gigi atau disinformasi dari internet.",
-              example: "Pasien percaya mitos komplikasi pencabutan atau takut dilakukan etching.",
-              detail: "Aspek literasi: gunakan gambar/easy-read, kalimat pendek, dan konfirmasi pemahaman dengan media digital."
+              example: "Aspek literasi: gunakan gambar/easy-read, kalimat pendek, dan konfirmasi pemahaman dengan media digital. ",
+              detail: "Pasien percaya mitos komplikasi pencabutan membuat buta atau merusak syaraf mata, skeling membuat gigi goyang atau takut dilakukan etching karena menggunakan syringe."
             },
             {
               d: "Preferensi Khusus",
               short: "Preferensi dokter gigi sejenis/berbeda jenis; isu diskriminasi.",
-              example: "Pasien merasa lebih nyaman dirawat dokter gigi sejenis, atau khawatir terhadap diskriminasi.",
-              detail: "Aspek identitas: hormati preferensi pasien dan jaga kerahasiaan informasi pribadi pasien B20."
+              example: "Aspek identitas: hormati preferensi pasien dan jaga kerahasiaan informasi pribadi pasien B20. ",
+              detail: "Pasien merasa lebih nyaman dirawat dokter gigi sejenis atau menyukai aspek kelembutan dokter gigi wanita, atau khawatir terhadap diskriminasi (pasien dengan riwayat sistemik B20)."
             }
           ];
 
@@ -661,12 +661,12 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                   ${dims.map((row, idx) => {
                     const isActive = activeDiversityCard === idx;
                     return `
-                      <button onclick="activeDiversityCard = ${isActive ? 'null' : idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${isActive ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                      <button onclick="activeDiversityCard = ${isActive ? 'null' : idx}; renderCurrentSlide();" class="flex flex-col align-top text-left p-4 rounded-2xl border transition cursor-pointer ${isActive ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                         <div class="flex items-center justify-between mb-1">
-                          <h3 class="text-base font-bold font-display ${isActive ? 'text-white' : 'text-ink'}">${row.d}</h3>
+                          <h3 class="text-xl font-bold font-display ${isActive ? 'text-white' : 'text-ink'}">${row.d}</h3>
                           <span class="hidden text-[10px] ${isActive ? 'text-sage-100' : 'text-muted'}">${isActive ? 'Aktif' : 'Klik'}</span>
                         </div>
-                        <p class="text-sm leading-relaxed ${isActive ? 'text-sage-50' : 'text-muted'}">${row.short}</p>
+                        <p class="text-base leading-[1.5em] ${isActive ? 'text-sage-50' : 'text-paper'}">${row.short}</p>
                       </button>
                     `;
                   }).join('')}
@@ -674,14 +674,14 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
 
                 ${activeCard ? `
                   <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 flex items-start gap-3">
-                    <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-sm font-bold shrink-0">Contoh</span>
-                    <div class="text-sm text-ink leading-relaxed">
-                      <p class="font-semibold mb-1">${activeCard.d} — ${activeCard.example}</p>
+                    <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-base font-bold shrink-0">Contoh</span>
+                    <div class="text-lg text-ink leading-relaxed">
+                      <p class="hidden font-semibold mb-1">${activeCard.d} — ${activeCard.example}</p>
                       <p class="text-muted">${activeCard.detail}</p>
                     </div>
                   </div>
                 ` : `
-                  <div class="bg-paper border border-line rounded-2xl p-4 text-xs text-muted">
+                  <div class="hidden bg-paper border border-line rounded-2xl p-4 text-xs text-muted">
                     Klik salah satu kartu dimensi untuk melihat contoh nyata dalam praktik dan penjelasannya.
                   </div>
                 `}
@@ -703,25 +703,25 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 6 · Identifikasi Masalah</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">6 Hambatan Komunikasi di Kursi Gigi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 6 · Pemecahan Masalah</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Solusi Hambatan Komunikasi di Kursi Gigi</h2>
 
                 <div class="grid grid-cols-3 gap-3 mb-5">
                   ${barriers.map((b, idx) => `
                     <button onclick="activeBarrierIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeBarrierIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                       <div class="flex items-center justify-between mb-1.5">
                         <span class="text-xs font-bold uppercase tracking-wider ${activeBarrierIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Hambatan ${b.n}</span>
-                        <span class="text-xs ${activeBarrierIdx === idx ? 'text-white' : 'text-muted'}">Klik</span>
+                        <span class="hidden text-xs ${activeBarrierIdx === idx ? 'text-white' : 'text-muted'}">Klik</span>
                       </div>
-                      <p class="text-base font-bold font-display">${b.title}</p>
-                      <p class="text-xs mt-1.5 leading-relaxed ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-muted'}">${b.desc}</p>
+                      <p class="text-xl font-bold font-display">${b.title}</p>
+                      <p class="text-base mt-1.5 leading-relaxed ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-paper'}">${b.desc}</p>
                     </button>
                   `).join('')}
                 </div>
 
                 <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 flex items-start gap-3">
-                  <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0">Solusi Cepat</span>
-                  <p class="text-sm text-ink leading-relaxed"><strong class="font-semibold">${active.title}:</strong> ${active.tip}</p>
+                  <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-base font-bold shrink-0">Solusi Cepat</span>
+                  <p class="text-xl text-ink leading-relaxed"><strong class="font-semibold">${active.title}:</strong> ${active.tip}</p>
                 </div>
               </div>
             </div>
