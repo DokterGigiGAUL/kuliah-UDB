@@ -813,14 +813,14 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
 
         case 8: {
           const practice = {
-            P: { word: "Prepare", desc: "Pelajari latar belakang pasien: rekam medis, bahasa, kebutuhan khusus, riwayat kecemasan.", ex: "Sebelum memanggil pasien, cek catatan alergi, kebutuhan kursi roda, atau riwayat fobia jarum.", trans: "Persiapan matang mencegah salah paham di 3 menit pertama." },
+            P: { word: "Prepare", desc: "Pelajari latar belakang pasien: rekam medis, bahasa, kebutuhan khusus, riwayat kecemasan.", ex: "“Apakah Anda memiliki riwayat alergi atau fobia yang perlu saya ketahui?”", trans: "Persiapan matang mencegah salah paham di 3 menit pertama." },
             R: { word: "Respect", desc: "Hormati nilai, keyakinan, otonomi, dan preferensi pasien (mis. preferensi dokter gigi sejenis).", ex: "“Apakah Anda nyaman jika saya periksa dengan posisi kursi sedikit lebih tegak?”", trans: "Otonomi pasien membuat mereka merasa dihormati sebagai manusia." },
-            A: { word: "Ask", desc: "Tanyakan kebutuhan komunikasi pasien secara langsung dan terbuka.", ex: "“Apakah Anda lebih nyaman berbicara dalam bahasa daerah? Perlu saya bicara lebih lambat?”", trans: "Jangan menebak kebutuhan pasien — tanyakan." },
+            A: { word: "Ask", desc: "Tanyakan kebutuhan komunikasi pasien secara langsung dan terbuka.", ex: "“Apakah Anda lebih nyaman berbicara dalam bahasa daerah? Atau saya perlu bicara lebih lambat?”", trans: "Jangan menebak kebutuhan pasien — tanyakan." },
             C: { word: "Clarify", desc: "Gunakan teknik teach-back untuk memastikan pemahaman instruksi.", ex: "“Coba jelaskan kembali apa yang perlu dilakukan di rumah setelah cabut gigi.”", trans: "Hindari pertanyaan tertutup 'Sudah jelas?' yang sering dijawab anggukan." },
-            T: { word: "Translate", desc: "Ubah istilah medis menjadi bahasa awam dan gunakan gambar bila perlu.", ex: "Ganti ‘ekstraksi’ → ‘cabut gigi’, ‘anestesi lokal’ → ‘obat bius setempat’.", trans: "Istilah sederhana meningkatkan kepatuhan pasien secara drastis." },
-            I: { word: "Include", desc: "Libatkan keluarga/pendamping sesuai keinginan pasien — minta izin pasien dulu.", ex: "“Apakah Anda ingin keluarga ikut mendengarkan rencana perawatan hari ini?”", trans: "Pasien tetap menjadi subjek utama percakapan." },
-            C2: { word: "Check", desc: "Periksa ulang kenyamanan dan kejelasan pasien sebelum memulai tindakan.", ex: "“Apakah ada yang belum jelas? Apakah Anda merasa nyaman dengan rencana ini?”", trans: "Validasi akhir membangun rasa aman sebelum alat digunakan." },
-            E: { word: "Empower", desc: "Berikan kendali kepada pasien selama prosedur berlangsung.", ex: "“Anda bisa mengangkat tangan kiri kapan pun ingin berhenti sebentar.”", trans: "Rasa kendali adalah obat paling ampuh untuk kecemasan dental." }
+            T: { word: "Translate", desc: "Ubah istilah medis menjadi bahasa awam dan gunakan gambar bila perlu.", ex: "Ganti ‘ekstraksi’ → ‘cabut gigi’, ‘anestesi lokal’ → ‘obat baal’.", trans: "Istilah sederhana meningkatkan kepatuhan pasien secara drastis." },
+            I: { word: "Include", desc: "Libatkan keluarga/pendamping sesuai keinginan pasien — minta izin pasien dulu.", ex: "“Apakah Anda ingin keluarga ikut mendengarkan diagnosis kondisi yang dialami?”", trans: "Pasien tetap menjadi subjek utama percakapan." },
+            C2: { word: "Check", desc: "Periksa ulang kenyamanan dan kejelasan pasien sebelum memulai tindakan.", ex: "“Apakah Anda merasa nyaman dengan rencana ini? Apakah ada yang belum jelas?”", trans: "Validasi akhir membangun rasa aman sebelum alat digunakan." },
+            E: { word: "Empower", desc: "Berikan kendali kepada pasien selama prosedur berlangsung.", ex: "“Anda bisa mengangkat tangan kiri kapan pun inginuntuk meminta saya berhenti sebentar.”", trans: "Rasa kendali adalah obat paling ampuh untuk kecemasan dental." }
           };
           const keys = [
             { k: "P", label: "P" }, { k: "R", label: "R" }, { k: "A", label: "A" }, { k: "C", label: "C" },
@@ -836,26 +836,26 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                 <div class="grid grid-cols-8 gap-2 mb-6">
                   ${keys.map(item => `
                     <button onclick="activePracticeLetter='${item.k}'; renderCurrentSlide();" class="flex flex-col items-center justify-center py-3 rounded-2xl border font-display transition cursor-pointer ${activePracticeLetter === item.k ? 'bg-sage-600 text-white border-sage-600 shadow-sm scale-[1.03]' : 'bg-paper text-ink border-line hover:border-sage-400'}">
-                      <span class="text-2xl font-extrabold leading-none">${item.label}</span>
-                      <span class="text-[10px] font-medium mt-1 ${activePracticeLetter === item.k ? 'text-sage-100' : 'text-muted'}">${practice[item.k].word}</span>
+                      <span class="text-3xl font-extrabold leading-none">${item.label}</span>
+                      <span class="text-sm font-medium mt-1 ${activePracticeLetter === item.k ? 'text-sage-100' : 'text-muted'}">${practice[item.k].word}</span>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-8">
-                  <div class="flex flex-wrap items-center gap-3 mb-3">
-                    <span class="w-10 h-10 rounded-xl bg-sage-600 text-white font-display font-extrabold text-xl flex items-center justify-center">
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-8">
+                  <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span class="w-16 h-16 rounded-xl bg-sage-600 text-white font-display font-extrabold text-3xl flex items-center justify-center">
                       ${activePracticeLetter === 'C2' ? 'C' : activePracticeLetter}
                     </span>
                     <div>
-                      <h3 class="text-2xl font-bold text-ink font-display">${cur.word}</h3>
-                      <p class="text-xs text-sage-800 font-medium">${cur.trans}</p>
+                      <h3 class="text-3xl font-extrabold text-ink font-display mb-1">${cur.word}</h3>
+                      <p class="text-xl italic text-sage-800 font-medium">${cur.trans}</p>
                     </div>
                   </div>
-                  <p class="text-base text-ink leading-relaxed mb-4">${cur.desc}</p>
+                  <p class="text-xl text-ink leading-relaxed mb-4">${cur.desc}</p>
                   <div class="bg-white border border-sage-200 rounded-2xl p-4">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh Kalimat Konkret</p>
-                    <p class="text-base text-ink font-medium">${cur.ex}</p>
+                    <p class="text-sm font-medium uppercase tracking-wider text-sage-700 mb-1">Contoh</p>
+                    <p class="text-xl font-hand text-ink font-bold">${cur.ex}</p>
                   </div>
                 </div>
               </div>
