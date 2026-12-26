@@ -116,7 +116,7 @@
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.55s cubic-bezier(0.4, 0.0, 0.2, 1);
-      min-height: 120px;
+      min-height: 125px;
     }
     .flip-card.is-open {
       transform: rotateY(180deg);
@@ -719,13 +719,13 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
 
                 <div class="grid grid-cols-3 gap-3 mb-5">
                   ${barriers.map((b, idx) => `
-                    <button onclick="activeBarrierIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeBarrierIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
-                      <div class="flex items-center justify-between mb-1.5">
+                    <button onclick="activeBarrierIdx=${idx}; renderCurrentSlide();" class="flex flex-col align-top text-left p-4 rounded-2xl border transition cursor-pointer ${activeBarrierIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                      <div class="flex items-center justify-between mb-0">
                         <span class="hidden text-xs font-bold uppercase tracking-wider ${activeBarrierIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Hambatan ${b.n}</span>
                         <span class="hidden text-xs ${activeBarrierIdx === idx ? 'text-white' : 'text-muted'}">Klik</span>
                       </div>
                       <p class="text-xl font-bold font-display">${b.title}</p>
-                      <p class="text-base mt-1.5 leading-relaxed ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-paper'}">${b.desc}</p>
+                      <p class="text-base mt-1.5 leading-[1.5] ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-sage-100'}">${b.desc}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -769,7 +769,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                   </div>
                 </div>
 
-                <div class="grid grid-cols-3 gap-3 items-start">
+                <div class="grid grid-cols-3 gap-2 items-start">
                   ${principles.map((p, idx) => {
                     const isFlipped = flippedPrincipleCards.includes(idx);
                     const isActive = activePrincipleIdx === idx;   // highlight hanya pada kartu yang terakhir diklik
@@ -795,8 +795,8 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                               <span class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-sage-100' : 'text-sage-700'}">Pendekatan Adaptif</span>
                               <span class="hidden text-[10px] ${isActive ? 'text-sage-100' : 'text-muted'}">Klik untuk balik</span>
                             </div>
-                            <h3 class="text-xl font-bold font-display leading-snug mb-1.5 ${isActive ? 'text-white' : 'text-ink'}">${p.title}</h3>
-                            <p class="text-base leading-relaxed ${isActive ? 'text-sage-50' : 'text-ink'}">
+                            <h3 class="text-xl font-bold font-display leading-snug mb-1 ${isActive ? 'text-white' : 'text-ink'}">${p.title}</h3>
+                            <p class="text-base leading-[1.5] ${isActive ? 'text-sage-50' : 'text-ink'}">
 
                               ${p.adaptif}
                             </p>
