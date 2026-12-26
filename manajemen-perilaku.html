@@ -116,7 +116,7 @@
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.55s cubic-bezier(0.4, 0.0, 0.2, 1);
-      min-height: 150px;
+      min-height: 120px;
     }
     .flip-card.is-open {
       transform: rotateY(180deg);
@@ -384,6 +384,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
     let behaviorMode = "adaptif";
     let activePrincipleCards = [0]; // kartu indeks yang terbuka (persisten, tidak menutup kartu lain)
     let flippedPrincipleCards = []; // kartu yang sudah diflip ke Adaptif
+    let activePrincipleIdx = 0; // indeks kartu yang terakhir diklik (ter-highlight)
     let activePracticeLetter = "P";
     let activeCultureTab = "high";
     let activeDisabilityTab = "fisik";
@@ -768,34 +769,35 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                   </div>
                 </div>
 
-                <div class="grid grid-cols-3 gap-3">
+                <div class="grid grid-cols-3 gap-3 items-start">
                   ${principles.map((p, idx) => {
                     const isFlipped = flippedPrincipleCards.includes(idx);
-                    const isFirstHighlighted = idx === 0 && !isFlipped;
+                    const isActive = activePrincipleIdx === idx;   // highlight hanya pada kartu yang terakhir diklik
                     return `
                       <div class="flip-scene">
                         <button onclick="togglePrincipleFlip(${idx});"
                           class="flip-card w-full h-full text-left cursor-pointer ${isFlipped ? 'is-open' : ''}">
                           <!-- FRONT: Pendekatan Kaku (awal) -->
-                          <div class="flip-face ${isFirstHighlighted ? 'bg-sage-600 border border-sage-700' : 'bg-paper border border-sage-400'}">
-                            <div class="flex items-center justify-between mb-1.5">
-                              <span class="text-[10px] font-bold uppercase tracking-wider ${isFirstHighlighted ? 'text-sage-100' : 'text-sage-400'}">Pendekatan Kaku</span>
-                              <span class="hidden text-[10px] ${isFirstHighlighted ? 'text-sage-100' : 'text-sage-400'}">Klik untuk flip</span>
+                          <div class="flip-face $${isActive ? 'bg-sage-600 border border-sage-700' : 'bg-paper border border-sage-400'}">
+                            <div class="flex items-center justify-between mb-0.5">
+                              <span class="text-[10px] font-bold uppercase tracking-wider $${isActive ? 'text-sage-100' : 'text-sage-400'}">Pendekatan Kaku</span>
+                              <span class="hidden text-[10px] $${isActive ? 'text-sage-100' : 'text-sage-400'}">Klik untuk flip</span>
                             </div>
-                            <h3 class="text-xl font-bold font-display leading-snug mb-1.5 ${isFirstHighlighted ? 'text-white' : 'text-ink'}">${p.title}</h3>
-                            <p class="text-base leading-relaxed ${isFirstHighlighted ? 'text-sage-50' : 'text-ink'} italic">
+                            <h3 class="text-xl font-bold font-display leading-snug mb-1 $${isActive ? 'text-white' : 'text-ink'}">${p.title}</h3>
+                            <p class="text-base leading-[1.5] $${isActive ? 'text-sage-50' : 'text-muted'} italic">
                               Hindari: ${p.kaku}
                             </p>
                           </div>
 
                           <!-- BACK: Pendekatan Adaptif (setelah flip) -->
-                          <div class="flip-face flip-back bg-sage-100 border border-sage-700">
-                            <div class="flex items-center justify-between mb-1.5">
-                              <span class="text-[10px] font-bold uppercase tracking-wider text-sage-700">Pendekatan Adaptif</span>
-                              <span class="hidden text-[10px] text-muted">Klik untuk balik</span>
+                          <div class="flip-face flip-back ${isActive ? 'bg-sage-600 border border-sage-700' : 'bg-sage-100 border border-sage-700'}">
+                            <div class="flex items-center justify-between mb-0.5">
+                              <span class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-sage-100' : 'text-sage-700'}">Pendekatan Adaptif</span>
+                              <span class="hidden text-[10px] ${isActive ? 'text-sage-100' : 'text-muted'}">Klik untuk balik</span>
                             </div>
-                            <h3 class="text-xl font-bold text-ink font-display leading-snug mb-1.5">${p.title}</h3>
-                            <p class="text-base leading-relaxed text-ink">
+                            <h3 class="text-xl font-bold font-display leading-snug mb-1.5 ${isActive ? 'text-white' : 'text-ink'}">${p.title}</h3>
+                            <p class="text-base leading-relaxed ${isActive ? 'text-sage-50' : 'text-ink'}">
+
                               ${p.adaptif}
                             </p>
                           </div>
@@ -1297,12 +1299,15 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
       `;
     }
 
-        function togglePrincipleFlip(idx) {
+          function togglePrincipleFlip(idx) {
+      // Setiap klik: jadikan kartu ini yang ter-highlight
+      activePrincipleIdx = idx;
+      // Toggle status flip
       const pos = flippedPrincipleCards.indexOf(idx);
       if (pos === -1) {
-        flippedPrincipleCards.push(idx);   // balik ke Adaptif (tetap terbuka)
+        flippedPrincipleCards.push(idx);      // balik ke Adaptif (tetap terbuka)
       } else {
-        flippedPrincipleCards.splice(pos, 1); // balik kembali ke Kaku
+        flippedPrincipleCards.splice(pos, 1);  // balik kembali ke Kaku
       }
       renderCurrentSlide();
     }
