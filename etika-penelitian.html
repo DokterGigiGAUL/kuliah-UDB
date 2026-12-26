@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Etika Penelitian, GCP, Critical Appraisal, EBD, & Proposal Penelitian</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nothing+You+Could+Do&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -70,40 +70,32 @@
     <div id="slideViewport"></div>
   </div>
 
-  <aside id="notesDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white border-l border-line shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
-    <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-sage-50">
-      <div>
-        <h3 class="text-sm font-bold text-ink font-display">Catatan Penyaji (Panduan Dosen)</h3>
-        <p id="notesSlideLabel" class="text-xs text-sage-800 mt-0.5">Slide 1 · 3 menit</p>
-      </div>
-      <button onclick="toggleNotes()" class="p-2 rounded-xl text-muted hover:bg-sage-200/60 hover:text-ink transition cursor-pointer" aria-label="Tutup catatan penyaji">✕</button>
+  <aside id="notesDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[460px] bg-white border-l border-line shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+  <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-sage-50">
+    <div>
+      <h3 class="text-sm font-bold text-ink font-display">Catatan Penyaji</h3>
+      <p id="notesSlideLabel" class="text-xs text-sage-800 mt-0.5">Slide 1 · 3 menit</p>
     </div>
-    <div class="p-6 overflow-y-auto flex-1 space-y-5">
-      <div class="bg-paper border border-line rounded-2xl p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
-        <p id="notesContent" class="text-sm text-ink leading-relaxed"></p>
-      </div>
-      <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Tips Pacing & Alokasi Waktu</p>
-        <p id="notesPacing" class="text-xs text-muted leading-relaxed"></p>
-      </div>
-      <div class="border-t border-line pt-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Sinkronisasi Dua Jendela</p>
-        <p class="text-xs text-muted leading-relaxed mb-2">
-          Buka <code class="px-1 py-0.5 bg-paper border border-line rounded text-ink font-mono">index.html</code> untuk layar Mahasiswa, dan <code class="px-1 py-0.5 bg-paper border border-line rounded text-ink font-mono">index.html?role=presenter</code> di layar kedua.
-        </p>
-        <p id="syncStatusText" class="text-[11px] font-semibold text-sage-700">● Siap disinkronkan via BroadcastChannel + localStorage</p>
-      </div>
-      <div class="border-t border-line pt-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Pintasan Keyboard</p>
-        <ul class="text-xs text-muted space-y-1.5">
-          <li><kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">→</kbd> Pindah slide</li>
-          <li><kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">N</kbd> Buka / tutup Catatan Penyaji</li>
-          <li><kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">Esc</kbd> Tutup panel Catatan Penyaji</li>
-        </ul>
-      </div>
-    </div>
-  </aside>
+    <button onclick="toggleNotes()" class="p-2 rounded-xl text-muted hover:bg-sage-200/60 hover:text-ink transition cursor-pointer" aria-label="Tutup catatan penyaji">✕</button>
+  </div>
+
+  <!-- Tab navigasi -->
+  <div class="px-4 pt-3 pb-2 flex gap-1.5 border-b border-line bg-white">
+    <button onclick="notesTab='narasi'; renderNotesPanel();" id="tabNarasi" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Narasi Lengkap</button>
+    <button onclick="notesTab='ringkas'; renderNotesPanel();" id="tabRingkas" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Ringkasan</button>
+    <button onclick="notesTab='pacing'; renderNotesPanel();" id="tabPacing" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Pacing</button>
+  </div>
+
+  <div class="p-5 overflow-y-auto flex-1">
+    <!-- Isi dirender oleh renderNotesPanel() -->
+    <div id="notesPanelBody"></div>
+  </div>
+
+  <div class="px-5 py-3 border-t border-line bg-paper text-[11px] text-muted">
+    <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">N</kbd> buka/tutup · 
+    <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">1</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">2</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">3</kbd> ganti tab
+  </div>
+</aside>
 
   <div id="notesOverlay" onclick="toggleNotes()" class="fixed inset-0 bg-ink/20 backdrop-blur-[1px] z-40 hidden sm:hidden"></div>
 
@@ -114,55 +106,72 @@
     const slides = [
       { id: 1, title: "Cover Presentasi", session: "Sesi 1", duration: "3 menit", timeRange: "Menit 0–3",
         notes: "Buka sesi dengan menjelaskan bahwa modul ini mengintegrasikan lima kompetensi riset klinis yang saling terkait. Tekankan bahwa capaian akhir adalah proposal penelitian yang etis, ilmiah, dan feasible.",
-        pacing: "3 menit pertama untuk pengantar, kontrak belajar, dan overview kelima topik." },
+        pacing: "3 menit pertama untuk pengantar, kontrak belajar, dan overview kelima topik.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 2, title: "Peta Jalan Materi", session: "Sesi 1", duration: "4 menit", timeRange: "Menit 3–7",
         notes: "Tunjukkan bahwa kelima topik bukan silabus terpisah, melainkan satu alur: etika → standar pelaksanaan → penilaian bukti → keputusan klinis → proposal.",
-        pacing: "Klik tiap kartu satu per satu untuk memperlihatkan keterkaitan; 30–45 detik per kartu." },
+        pacing: "Klik tiap kartu satu per satu untuk memperlihatkan keterkaitan; 30–45 detik per kartu.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 3, title: "Etika Penelitian — Tiga Prinsip Dasar", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 7–15",
         notes: "Tiga prinsip etik umum (Respect for Person, Beneficence, Justice) adalah fondasi regulasi Indonesia. Tekankan Pasal 44 ayat 2 UU 36/2009.",
-        pacing: "Minta mahasiswa menyebut contoh pelanggaran tiap prinsip sebelum membuka detail regulasi." },
+        pacing: "Minta mahasiswa menyebut contoh pelanggaran tiap prinsip sebelum membuka detail regulasi.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 4, title: "Informed Consent — Yang Harus Disampaikan", session: "Sesi 1", duration: "5 menit", timeRange: "Menit 15–20",
         notes: "Fokus pada lima hal yang wajib disampaikan kepada calon subjek sebelum informed consent. Tekankan bahwa kelima poin ini adalah syarat minimal, bukan opsional.",
-        pacing: "Klik tiap kartu judul satu per satu; minta mahasiswa menjelaskan konsekuensi bila satu poin dihilangkan." },
+        pacing: "Klik tiap kartu judul satu per satu; minta mahasiswa menjelaskan konsekuensi bila satu poin dihilangkan.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 5, title: "Informed Consent — Aplikasi Spesifik Kedokteran Gigi", session: "Sesi 1", duration: "5 menit", timeRange: "Menit 20–25",
         notes: "Fokus pada aplikasi spesifik kedokteran gigi: spesimen gigi/darah, subjek anak (TALE), penelitian observasional, dan data rekam medik.",
-        pacing: "Klik tiap kartu judul; gunakan pertanyaan refleksi di akhir slide sebagai pemantik diskusi 2–3 menit." },
+        pacing: "Klik tiap kartu judul; gunakan pertanyaan refleksi di akhir slide sebagai pemantik diskusi 2–3 menit.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 6, title: "GCP — Prinsip Inti", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 25–33",
         notes: "GCP adalah standar internasional, bukan sekadar formalitas. Tekankan lima prinsip inti dan pembaruan ICH E6(R3) 2025 dengan pendekatan berbasis risiko.",
-        pacing: "Klik tiap kartu prinsip; beri contoh konkret pelanggaran GCP di lapangan." },
+        pacing: "Klik tiap kartu prinsip; beri contoh konkret pelanggaran GCP di lapangan.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 7, title: "GCP — Tanggung Jawab Peneliti", session: "Sesi 1", duration: "6 menit", timeRange: "Menit 33–39",
         notes: "Mahasiswa semester 3 belum melakukan uji klinik, tetapi prinsip GCP tetap berlaku untuk penelitian observasional dan skripsi.",
-        pacing: "Hubungkan tiap kewajiban dengan tugas akhir mahasiswa: informed consent, kerahasiaan, persetujuan etik." },
+        pacing: "Hubungkan tiap kewajiban dengan tugas akhir mahasiswa: informed consent, kerahasiaan, persetujuan etik.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 8, title: "Critical Appraisal — Mengapa Penting?", session: "Sesi 1", duration: "6 menit", timeRange: "Menit 39–45",
         notes: "Banyak literatur kedokteran gigi memiliki kekurangan metodologis. Critical appraisal adalah keterampilan yang bisa dilatih.",
-        pacing: "Tunjukkan satu contoh artikel dengan klaim berlebihan, lalu minta mahasiswa menebak kelemahannya." },
+        pacing: "Tunjukkan satu contoh artikel dengan klaim berlebihan, lalu minta mahasiswa menebak kelemahannya.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 9, title: "Critical Appraisal — Tiga Langkah Sistematis", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 45–53",
         notes: "Urutan validitas → signifikansi → aplikabilitas adalah kerangka kerja Qin et al. (2025).",
-        pacing: "Klik tiap langkah; minta mahasiswa menerapkan urutan ini pada satu abstrak jurnal." },
+        pacing: "Klik tiap langkah; minta mahasiswa menerapkan urutan ini pada satu abstrak jurnal.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 10, title: "EBD — Definisi & Tiga Pilar", session: "Sesi 2", duration: "8 menit", timeRange: "Menit 53–61",
         notes: "Definisi ADA menekankan integrasi judicious antara bukti, keahlian klinis, dan preferensi pasien. Tekankan 'yang BUKAN EBD'.",
-        pacing: "Gunakan toggle 'yang BUKAN EBD' untuk mengoreksi miskonsepsi umum." },
+        pacing: "Gunakan toggle 'yang BUKAN EBD' untuk mengoreksi miskonsepsi umum.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 11, title: "EBD — Lima Langkah Proses", session: "Sesi 2", duration: "10 menit", timeRange: "Menit 61–71",
         notes: "Lima langkah ADA 2025: Question, Search, Appraisal, Application, Evaluation. Hierarki bukti menempatkan RCT di puncak.",
-        pacing: "Klik tiap langkah; tanya mahasiswa di langkah mana mereka paling sering melewatkan." },
+        pacing: "Klik tiap langkah; tanya mahasiswa di langkah mana mereka paling sering melewatkan.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 12, title: "EBD dalam Praktik — Contoh Kasus", session: "Sesi 2", duration: "8 menit", timeRange: "Menit 71–79",
         notes: "Kasus karies dentin molar pertama: amalgam vs komposit. Tunjukkan bagaimana PICO memandu seluruh proses.",
-        pacing: "Buka tiap langkah satu per satu; tekankan pesan kunci bahwa EBD tidak menghasilkan jawaban tunggal." },
+        pacing: "Buka tiap langkah satu per satu; tekankan pesan kunci bahwa EBD tidak menghasilkan jawaban tunggal.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 13, title: "Proposal Penelitian — Struktur Minimal", session: "Sesi 2", duration: "8 menit", timeRange: "Menit 79–87",
         notes: "Sembilan komponen wajib proposal. Tekankan metodologi dan aspek etik sebagai bagian yang paling sering direview komite etik.",
-        pacing: "Minta mahasiswa menandai komponen yang paling sulit mereka tulis." },
+        pacing: "Minta mahasiswa menandai komponen yang paling sulit mereka tulis.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 14, title: "Proposal Penelitian — Item Etik Wajib", session: "Sesi 2", duration: "8 menit", timeRange: "Menit 87–95",
         notes: "Sepuluh item etik wajib berdasarkan pedoman BRIN. Kesalahan umum: menulis 'akan dilakukan informed consent' tanpa detail.",
-        pacing: "Bahas kesalahan umum di akhir; minta mahasiswa memperbaiki contoh kalimat." },
+        pacing: "Bahas kesalahan umum di akhir; minta mahasiswa memperbaiki contoh kalimat.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 15, title: "Integrasi Kelima Topik — Studi Kasus", session: "Sesi 2", duration: "8 menit", timeRange: "Menit 95–103",
         notes: "Studi kasus gel fluorida pada anak 6–8 tahun menunjukkan bagaimana kelima topik bekerja bersama.",
-        pacing: "Klik tiap topik; minta mahasiswa menjawab pertanyaan pemandu sebelum membuka detail." },
+        pacing: "Klik tiap topik; minta mahasiswa menjawab pertanyaan pemandu sebelum membuka detail.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 16, title: "Ringkasan dan Pesan Kunci", session: "Sesi 2", duration: "5 menit", timeRange: "Menit 103–108",
         notes: "Lima pesan kunci. Tugas lanjutan: draf proposal mini 1–2 halaman.",
-        pacing: "Minta mahasiswa menyebut satu hal yang paling ingin mereka terapkan." },
+        pacing: "Minta mahasiswa menyebut satu hal yang paling ingin mereka terapkan.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 17, title: "Referensi Utama", session: "Sesi 2", duration: "2 menit", timeRange: "Menit 108–110",
         notes: "Tujuh referensi utama. Arahkan mahasiswa membaca ICH E6(R3) dan pedoman BRIN sebelum pertemuan berikutnya.",
-        pacing: "Sesi selesai. Ingatkan tenggat tugas proposal mini." }
+        pacing: "Sesi selesai. Ingatkan tenggat tugas proposal mini.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` }
     ];
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -174,6 +183,7 @@
     let currentSlideIndex = 0;
     let lastSyncTs = 0;
     let notesOpen = false;
+    let notesTab = 'narasi'; // 'narasi' | 'ringkas' | 'pacing'
 
     // State interaktif
     let activeRoadmapIdx = 0;
@@ -981,6 +991,7 @@
       if (notesSlideLabel) notesSlideLabel.textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
       if (notesContent) notesContent.textContent = s.notes;
       if (notesPacing) notesPacing.textContent = `${s.timeRange} — ${s.pacing}`;
+      renderNotesPanel();
     }
 
     function nextSlide() {
@@ -1039,7 +1050,51 @@
         overlay.classList.add('hidden');
       }
     }
+function renderNotesPanel() {
+  const s = slides[currentSlideIndex];
+  const body = document.getElementById('notesPanelBody');
+  if (!body) return;
 
+  // Update tab aktif
+  const tabs = { narasi: 'tabNarasi', ringkas: 'tabRingkas', pacing: 'tabPacing' };
+  Object.entries(tabs).forEach(([key, id]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (key === notesTab) {
+      el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-sage-600 text-white shadow-sm';
+    } else {
+      el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-paper text-muted hover:text-ink border border-line';
+    }
+  });
+
+  if (notesTab === 'narasi') {
+    body.innerHTML = `
+      <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-3">Narasi Lengkap — Slide ${s.id}</p>
+        <p class="text-[15px] text-ink leading-[1.75] whitespace-pre-line">${s.narasi || '<em class="text-muted">Narasi belum diisi untuk slide ini.</em>'}</p>
+      </div>
+    `;
+  } else if (notesTab === 'ringkas') {
+    body.innerHTML = `
+      <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
+        <p class="text-sm text-ink leading-relaxed">${s.notes}</p>
+      </div>
+      <div class="bg-white border border-line rounded-2xl p-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
+        <p class="text-xs text-muted leading-relaxed">Gunakan ringkasan ini sebagai pengingat cepat saat presentasi berjalan.</p>
+      </div>
+    `;
+  } else {
+    body.innerHTML = `
+      <div class="bg-white border border-line rounded-2xl p-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
+        <p class="text-sm font-semibold text-ink mb-1">${s.timeRange} · ${s.duration}</p>
+        <p class="text-xs text-muted leading-relaxed">${s.pacing}</p>
+      </div>
+    `;
+  }
+}
     // Shortcut Keyboard
     document.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
@@ -1047,6 +1102,10 @@
       if (e.key === 'ArrowLeft') prevSlide();
       if (isPresenterMode && (e.key === 'n' || e.key === 'N')) toggleNotes();
       if (isPresenterMode && e.key === 'Escape' && notesOpen) toggleNotes();
+      if (notesOpen && (e.key === '1' || e.key === '2' || e.key === '3')) {
+  notesTab = e.key === '1' ? 'narasi' : e.key === '2' ? 'ringkas' : 'pacing';
+  renderNotesPanel();
+}
     });
 
     if (isPresenterMode) {
