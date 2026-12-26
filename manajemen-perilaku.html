@@ -383,6 +383,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
     let activeBarrierIdx = 0;
     let behaviorMode = "adaptif";
     let activePrincipleCards = [0]; // kartu indeks yang terbuka (persisten, tidak menutup kartu lain)
+    let flippedPrincipleCards = []; // kartu yang sudah diflip ke Adaptif
     let activePracticeLetter = "P";
     let activeCultureTab = "high";
     let activeDisabilityTab = "fisik";
@@ -737,7 +738,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
           `;
         }
 
-                case 7: {
+                  case 7: {
           const principles = [
             { title: "Person-Centered Care", adaptif: "Pasien sebagai mitra; libatkan dalam keputusan (mis. pilih urutan perawatan).", kaku: "Dokter menentukan semua urutan tindakan tanpa berdiskusi." },
             { title: "Empati & Validasi", adaptif: "'Saya mengerti ini tidak nyaman, kita akan lakukan perlahan.'", kaku: "'Tidak apa-apa kok, sebentar lagi selesai, jangan tegang.'" },
@@ -755,44 +756,47 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                   <div>
                     <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 7 · Landasan Perilaku</p>
                     <h2 class="text-5xl font-extrabold text-ink font-display">Prinsip Manajemen Perilaku Pasien</h2>
+                    <p class="text-lg text-muted mt-2">Semua kartu awalnya menampilkan <strong class="text-ink">Pendekatan Kaku</strong>. Klik kartu untuk membalik dan melihat <strong class="text-sage-700">Pendekatan Adaptif</strong>.</p>
                   </div>
                   <div class="inline-flex bg-paper border border-line rounded-xl p-1">
-                    <button onclick="behaviorMode='kaku'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${behaviorMode === 'kaku' ? 'bg-ink text-white shadow-sm' : 'text-muted hover:text-ink'}">
-                      Pendekatan Kaku
+                    <button onclick="flippedPrincipleCards = []; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-ink text-white shadow-sm">
+                      Reset ke Kaku
                     </button>
-                    <button onclick="behaviorMode='adaptif'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${behaviorMode === 'adaptif' ? 'bg-sage-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">
-                      Pendekatan Adaptif
+                    <button onclick="flippedPrincipleCards = [0,1,2,3,4,5,6,7]; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-sage-600 text-white shadow-sm">
+                      Buka Semua Adaptif
                     </button>
                   </div>
                 </div>
 
                 <div class="grid grid-cols-3 gap-3">
                   ${principles.map((p, idx) => {
-                    const isOpen = activePrincipleCards.includes(idx);
-                    const isAdaptif = behaviorMode === 'adaptif';
+                    const isFlipped = flippedPrincipleCards.includes(idx);
+                    const isFirstHighlighted = idx === 0 && !isFlipped;
                     return `
                       <div class="flip-scene">
-                        <button onclick="togglePrincipleCard(${idx});"
-                          class="flip-card w-full h-full text-left cursor-pointer ${isOpen ? 'is-open' : ''}">
-                          <!-- FACE: judul kartu -->
-                          <div class="flip-face bg-paper border border-line hover:border-sage-400 transition-colors">
+                        <button onclick="togglePrincipleFlip(${idx});"
+                          class="flip-card w-full h-full text-left cursor-pointer ${isFlipped ? 'is-open' : ''}">
+                          <!-- FRONT: Pendekatan Kaku (awal) -->
+                          <div class="flip-face ${isFirstHighlighted ? 'bg-sage-600 border border-sage-700' : 'bg-ink border border-ink'}">
                             <div class="flex items-center justify-between mb-1.5">
-                              <span class="text-[10px] font-bold uppercase tracking-wider text-sage-700">Prinsip ${idx + 1}</span>
-                              <span class="text-[10px] text-muted">Klik</span>
+                              <span class="text-[10px] font-bold uppercase tracking-wider ${isFirstHighlighted ? 'text-sage-100' : 'text-sage-300'}">Pendekatan Kaku</span>
+                              <span class="text-[10px] ${isFirstHighlighted ? 'text-sage-100' : 'text-sage-300'}">Klik untuk flip</span>
                             </div>
-                            <h3 class="text-base font-bold text-ink font-display leading-snug">${p.title}</h3>
-                            <p class="text-[11px] text-muted mt-1.5 italic">Klik untuk membuka penjelasan</p>
+                            <h3 class="text-sm font-bold font-display leading-snug mb-1.5 ${isFirstHighlighted ? 'text-white' : 'text-white'}">${p.title}</h3>
+                            <p class="text-xs leading-relaxed ${isFirstHighlighted ? 'text-sage-50' : 'text-sage-100'} italic">
+                              Hindari: ${p.kaku}
+                            </p>
                           </div>
 
-                          <!-- BACK: penjelasan -->
-                          <div class="flip-face flip-back ${isAdaptif ? 'bg-sage-600 border border-sage-700' : 'bg-ink border border-ink'}">
+                          <!-- BACK: Pendekatan Adaptif (setelah flip) -->
+                          <div class="flip-face flip-back bg-paper border border-sage-400">
                             <div class="flex items-center justify-between mb-1.5">
-                              <span class="text-[10px] font-bold uppercase tracking-wider ${isAdaptif ? 'text-sage-100' : 'text-sage-300'}">${isAdaptif ? 'Pendekatan Adaptif' : 'Hindari'}</span>
-                              <span class="text-[10px] ${isAdaptif ? 'text-sage-200' : 'text-sage-300'}">Tutup</span>
+                              <span class="text-[10px] font-bold uppercase tracking-wider text-sage-700">Pendekatan Adaptif</span>
+                              <span class="text-[10px] text-muted">Klik untuk balik</span>
                             </div>
-                            <h3 class="text-sm font-bold text-white font-display leading-snug mb-1.5">${p.title}</h3>
-                            <p class="text-xs leading-relaxed ${isAdaptif ? 'text-sage-50' : 'text-sage-100 italic'}">
-                              ${isAdaptif ? p.adaptif : 'Hindari: ' + p.kaku}
+                            <h3 class="text-sm font-bold text-ink font-display leading-snug mb-1.5">${p.title}</h3>
+                            <p class="text-xs leading-relaxed text-ink">
+                              ${p.adaptif}
                             </p>
                           </div>
                         </button>
@@ -1496,6 +1500,16 @@ function renderNotesPanel() {
       }
     }
 
+        function togglePrincipleCard(idx) {
+      const pos = activePrincipleCards.indexOf(idx);
+      if (pos === -1) {
+        activePrincipleCards.push(idx);   // buka kartu
+      } else {
+        activePrincipleCards.splice(pos, 1); // tutup kartu
+      }
+      renderCurrentSlide();
+    }
+    
     function resetRoleplayTimer() {
       if (roleplayTimerInterval) {
         clearInterval(roleplayTimerInterval);
