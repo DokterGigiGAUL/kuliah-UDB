@@ -436,9 +436,9 @@
               <div>
                 <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
                   <div>
-                    <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 2 · Target Sesi</p>
-                    <h2 class="text-4xl font-extrabold text-ink font-display">Capaian Pembelajaran</h2>
-                    <p class="text-base text-muted mt-1">Setelah sesi ini, mahasiswa mampu:</p>
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 2 · Target Sesi</p>
+                    <h2 class="text-5xl font-extrabold text-ink font-display">Capaian Pembelajaran</h2>
+                    <p class="text-xl text-muted mt-2">Setelah sesi ini, mahasiswa mampu:</p>
                   </div>
                   <button onclick="loFocusCore = !loFocusCore; renderCurrentSlide();" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${loFocusCore ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-800 border-sage-200 hover:bg-sage-100'}">
                     ${loFocusCore ? '✓ Menampilkan Fokus Inti (3 & 5)' : 'Sorot Poin Inti (3 & 5)'}
@@ -451,11 +451,11 @@
                     const highlighted = loFocusCore && item.core;
                     return `
                       <div class="flex items-start gap-4 p-4 rounded-2xl border transition-all duration-200 ${highlighted ? 'bg-sage-50 border-sage-500 shadow-sm' : dimmed ? 'bg-paper border-line opacity-45' : 'bg-white border-line hover:border-sage-300'}">
-                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-base font-bold shrink-0 ${item.core ? 'bg-sage-600 text-white' : 'bg-sage-100 text-sage-800'}">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xl font-bold shrink-0 ${item.core ? 'bg-sage-100 text-sage-800' : 'bg-sage-600 text-white'}">
                           ${item.n}
                         </div>
                         <div class="flex-1 flex flex-wrap items-center justify-between gap-2">
-                          <p class="text-base text-ink font-medium leading-snug">${item.text}</p>
+                          <p class="text-xl text-ink font-medium leading-snug">${item.text}</p>
                           ${item.core ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sage-200/70 text-sage-800">${item.tag}</span>` : ''}
                         </div>
                       </div>
@@ -478,8 +478,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 3 · Urgensi Klinis (Bagian 1)</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Mengapa Ini Penting: Realitas di Kursi Gigi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 3 · Urgensi Klinis (Bagian 1)</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Mengapa Ini Penting: Realitas di Kursi Gigi</h2>
                 
                 <div class="grid grid-cols-4 gap-3 mb-5">
                   ${tabs.map(t => `
@@ -511,8 +511,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 4 · Urgensi Klinis (Bagian 2)</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Mengapa Ini Penting: Keberagaman Pasien Gigi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 4 · Urgensi Klinis (Bagian 2)</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Mengapa Ini Penting: Keberagaman Pasien Gigi</h2>
 
                 <div class="grid grid-cols-5 gap-5">
                   <div class="col-span-3 space-y-2.5">
@@ -560,8 +560,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 5 · Kerangka Konsep</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Keberagaman Pasien di Kedokteran Gigi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 5 · Kerangka Konsep</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Keberagaman Pasien di Kedokteran Gigi</h2>
 
                 <div class="flex flex-wrap gap-1.5 mb-5">
                   ${diversityFilterList.map((f, idx) => `
@@ -607,8 +607,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 6 · Identifikasi Masalah</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">6 Hambatan Komunikasi di Kursi Gigi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 6 · Identifikasi Masalah</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">6 Hambatan Komunikasi di Kursi Gigi</h2>
 
                 <div class="grid grid-cols-3 gap-3 mb-5">
                   ${barriers.map((b, idx) => `
@@ -648,15 +648,15 @@
               <div>
                 <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
                   <div>
-                    <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 7 · Landasan Perilaku</p>
-                    <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Prinsip Manajemen Perilaku Pasien</h2>
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 7 · Landasan Perilaku</p>
+                    <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Prinsip Manajemen Perilaku Pasien</h2>
                   </div>
                   <div class="inline-flex bg-paper border border-line rounded-xl p-1">
-                    <button onclick="behaviorMode='adaptif'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${behaviorMode === 'adaptif' ? 'bg-sage-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">
-                      Pendekatan Adaptif
-                    </button>
                     <button onclick="behaviorMode='kaku'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${behaviorMode === 'kaku' ? 'bg-ink text-white shadow-sm' : 'text-muted hover:text-ink'}">
                       Pendekatan Kaku
+                    </button>
+                    <button onclick="behaviorMode='adaptif'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${behaviorMode === 'adaptif' ? 'bg-sage-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">
+                      Pendekatan Adaptif
                     </button>
                   </div>
                 </div>
@@ -695,8 +695,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 8 · Kerangka Inti</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Strategi Komunikasi Adaptif: PRACTICE</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 8 · Kerangka Inti</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Strategi Komunikasi Adaptif: PRACTICE</h2>
 
                 <div class="grid grid-cols-8 gap-2 mb-6">
                   ${keys.map(item => `
@@ -732,8 +732,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 9 · Penutup Sesi 1</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Komunikasi Lintas Budaya di Kedokteran Gigi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 9 · Penutup Sesi 1</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Komunikasi Lintas Budaya di Kedokteran Gigi</h2>
 
                 <div class="grid grid-cols-5 gap-5">
                   <div class="col-span-3 space-y-2.5">
@@ -791,8 +791,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 10 · Awal Sesi 2 (Menit 50–58)</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Komunikasi dengan Pasien Disabilitas</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 10 · Awal Sesi 2 (Menit 50–58)</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Komunikasi dengan Pasien Disabilitas</h2>
 
                 <div class="flex flex-wrap gap-2 mb-5">
                   ${tabs.map(t => `
@@ -829,8 +829,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 11 · De-Eskalasi & Simulasi</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Manajemen Perilaku dalam Situasi Sulit</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 11 · De-Eskalasi & Simulasi</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Manajemen Perilaku dalam Situasi Sulit</h2>
 
                 <div class="grid grid-cols-5 gap-5">
                   <div class="col-span-3 space-y-2">
@@ -869,8 +869,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 12 · Diskusi Kelompok (5 Menit)</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Studi Kasus 1: Hambatan Bahasa & Budaya</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 12 · Diskusi Kelompok (5 Menit)</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Studi Kasus 1: Hambatan Bahasa & Budaya</h2>
 
                 <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5 mb-5">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Kasus</p>
@@ -912,8 +912,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 13 · Analisis Trauma-Informed Care</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Studi Kasus 2: Pasien dengan Disabilitas & Stigma</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 13 · Analisis Trauma-Informed Care</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Studi Kasus 2: Pasien dengan Disabilitas & Stigma</h2>
 
                 <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5 mb-5">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Kasus</p>
@@ -955,8 +955,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 14 · Kesadaran Diri</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Refleksi Diri & Bias untuk Mahasiswa Semester 1</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 14 · Kesadaran Diri</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Refleksi Diri & Bias untuk Mahasiswa Semester 1</h2>
 
                 <div class="grid grid-cols-2 gap-5">
                   <div class="space-y-3">
@@ -1002,8 +1002,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 15 · Intisari</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Rangkuman</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 15 · Intisari</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Rangkuman</h2>
 
                 <div class="grid grid-cols-4 gap-3 mb-6">
                   <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
@@ -1051,8 +1051,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 16 · Tindak Lanjut</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Penutup & Tugas</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 16 · Tindak Lanjut</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Penutup & Tugas</h2>
 
                 <div class="space-y-3 mb-8 max-w-4xl">
                   <div class="flex items-start gap-3 p-4 rounded-2xl bg-paper border border-line">
@@ -1091,8 +1091,8 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 17 · Daftar Pustaka</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Referensi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 17 · Daftar Pustaka</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Referensi</h2>
 
                 <ul class="space-y-2.5 max-w-4xl">
                   ${refs.map(r => `
@@ -1144,7 +1144,7 @@
 
       return `
         <div class="mt-6 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
-          <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-base font-semibold border border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+          <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
             ← <span class="hidden sm:inline">Sebelumnya</span>
           </button>
 
@@ -1157,7 +1157,7 @@
             </span>
           </div>
 
-          <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-base font-semibold bg-ink text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+          <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-ink text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
             <span class="hidden sm:inline">Selanjutnya</span> →
           </button>
         </div>
