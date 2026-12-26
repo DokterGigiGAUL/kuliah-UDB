@@ -564,52 +564,40 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                 case 5: {
           const dims = [
             {
-              d: "Budaya & Etnis",
-              short: "Pandangan tentang sakit gigi, pantangan pasca-tindakan, tabu membuka mulut.",
-              example: "Pasien menolak membuka mulut lebar karena norma kesopanan budaya, atau menolak bahan tertentu karena keyakinan adat.",
-              detail: "Aspek budaya: dalam beberapa budaya, membuka mulut di depan orang lain dianggap tidak sopan. Pasien bisa tampak 'tidak kooperatif' padahal sedang menahan diri. Tanyakan preferensi dan jelaskan langkah dengan hati-hati."
-            },
-            {
               d: "Bahasa",
-              short: "Hanya berbahasa daerah; tidak paham istilah 'anestesi lokal', 'ekstraksi'.",
+              short: "Hanya berbahasa daerah; tidak paham istilah medis.",
               example: "Pasien hanya berbahasa daerah, atau tidak memahami istilah medis.",
               detail: "Aspek bahasa: istilah 'anestesi lokal' atau 'ekstraksi' mungkin tidak dipahami pasien awam — gunakan 'obat bius' atau 'cabut gigi'. Bila perlu, gunakan penerjemah profesional."
             },
             {
               d: "Agama & Kepercayaan",
-              short: "Puasa Ramadan (jadwal tindakan), pantangan bahan tertentu, ritual.",
-              example: "Pasien berpuasa meminta tindakan setelah berbuka, atau menolak bahan yang mengandung gelatin.",
-              detail: "Aspek agama: jadwalkan tindakan yang sesuai dengan ibadah pasien dan tanyakan apakah ada pantangan bahan atau ritual sebelum tindakan."
+              short: "Puasa Ramadan (jadwal tindakan), pantangan bahan tertentu.",
+              example: "Pasien berpuasa menolak tindakan sebelum berbuka, atau menolak bahan yang mengandung gelatin.",
+              detail: "Aspek agama: jadwalkan tindakan yang sesuai dengan waktu ibadah pasien dan tanyakan apakah ada pantangan bahan tertentu sebelum tindakan."
             },
             {
               d: "Usia",
               short: "Anak prasekolah, lansia dengan demensia, remaja sensitif penampilan.",
-              example: "Anak prasekolah belum bisa diminta 'buka mulut, ya' — perlu pendekatan bermain.",
+              example: "Anak prasekolah belum bisa mengikuti instruksi dengan baik — perlu pendekatan bermain.",
               detail: "Aspek usia: sesuaikan bahasa dan teknik tell-show-do. Lansia dengan demensia mungkin lupa lokasi; remaja sensitif terhadap penampilan gigi."
             },
             {
               d: "Disabilitas",
-              short: "Fisik (transfer kursi gigi), sensorik (tuli/tunanetra), intelektual (autisme).",
+              short: "Fisik (transfer kursi gigi), sensorik (tuli/ tunanetra), intelektual (autisme).",
               example: "Pasien tuli tidak bisa membaca gerak bibir di balik masker; pasien kursi roda butuh bantuan transfer.",
-              detail: "Aspek disabilitas: turunkan masker saat bicara, sepakati isyarat tangan, dan pastikan kursi gigi aksesibel."
+              detail: "Aspek disabilitas: turunkan masker saat bicara/ mengeraskan suara, sepakati isyarat tangan, dan pastikan kursi gigi aksesibel."
             },
             {
               d: "Literasi Kesehatan",
-              short: "Tidak paham pentingnya menyikat gigi & instruksi pasca-ekstraksi.",
-              example: "Pasien tidak paham instruksi pasca-ekstraksi sehingga berisiko komplikasi.",
-              detail: "Aspek literasi: gunakan gambar/easy-read, kalimat pendek, dan konfirmasi pemahaman dengan teach-back."
+              short: "Terpengaruh mitos kedokteran gigi atau disinformasi dari internet.",
+              example: "Pasien percaya mitos komplikasi pencabutan atau takut dilakukan etching.",
+              detail: "Aspek literasi: gunakan gambar/easy-read, kalimat pendek, dan konfirmasi pemahaman dengan media digital."
             },
             {
-              d: "Status Sosial-Ekonomi",
-              short: "Menunda perawatan → kondisi memburuk; persepsi 'ke dokter gigi hanya kalau sakit'.",
-              example: "Pasien datang hanya ketika sudah tidak tahan sakit sehingga perawatan lebih kompleks.",
-              detail: "Aspek sosial-ekonomi: pertimbangkan rencana perawatan bertahap dan jelaskan manfaat pencegahan."
-            },
-            {
-              d: "Orientasi & Identitas",
-              short: "Preferensi dokter gigi sejenis/berbeda jenis; isu privasi & diskriminasi.",
-              example: "Pasien merasa lebih nyaman dirawat dokter gigi sejenis, atau khawatir terhadap privasi.",
-              detail: "Aspek identitas: hormati preferensi pasien dan jaga kerahasiaan informasi pribadi."
+              d: "Preferensi Khusus",
+              short: "Preferensi dokter gigi sejenis/berbeda jenis; isu diskriminasi.",
+              example: "Pasien merasa lebih nyaman dirawat dokter gigi sejenis, atau khawatir terhadap diskriminasi.",
+              detail: "Aspek identitas: hormati preferensi pasien dan jaga kerahasiaan informasi pribadi pasien B20."
             }
           ];
 
@@ -687,7 +675,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                 ${activeCard ? `
                   <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 flex items-start gap-3">
                     <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-sm font-bold shrink-0">Contoh</span>
-                    <div class="text-base text-ink leading-relaxed">
+                    <div class="text-sm text-ink leading-relaxed">
                       <p class="font-semibold mb-1">${activeCard.d} — ${activeCard.example}</p>
                       <p class="text-muted">${activeCard.detail}</p>
                     </div>
