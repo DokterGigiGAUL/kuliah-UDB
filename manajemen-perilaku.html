@@ -1182,33 +1182,62 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
           `;
         }
 
-        case 16:
+                case 16:
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 16 · Tindak Lanjut</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Penutup & Tugas</h2>
+              <div class="flex flex-col h-full">
 
-                <div class="space-y-3 mb-8 max-w-4xl">
-                  <div class="flex items-start gap-3 p-4 rounded-2xl bg-paper border border-line">
-                    <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-                    <p class="text-base text-ink leading-relaxed">Analisis satu kasus nyata (observasi, pengalaman pribadi sebagai pasien, atau berita) yang melibatkan hambatan komunikasi akibat keberagaman pasien di kedokteran gigi — gunakan kerangka <strong class="text-sage-800">PRACTICE</strong>.</p>
-                  </div>
-                  <div class="flex items-start gap-3 p-4 rounded-2xl bg-paper border border-line">
-                    <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                    <p class="text-base text-ink leading-relaxed">Tulis refleksi 1 halaman tentang pengalaman Anda sebagai pasien gigi dan bias pribadi yang Anda sadari.</p>
-                  </div>
-                  <div class="flex items-start gap-3 p-4 rounded-2xl bg-paper border border-line">
-                    <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-                    <p class="text-base text-ink leading-relaxed">Baca referensi wajib (lihat slide berikut).</p>
+                <!-- Label atas -->
+                <div class="flex items-center justify-between mb-4">
+                  <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 16 · SEBELUM KITA AKHIRI</p>
+                  <span class="text-xs font-medium text-muted">Penutup</span>
+                </div>
+
+                <!-- Kutipan utama -->
+                <div class="flex-1 flex items-center justify-center">
+                  <div class="relative w-full max-w-5xl">
+                    <!-- Tanda kutip besar dekoratif -->
+                    <span class="absolute -top-12 -left-4 text-[160px] leading-none font-display font-extrabold text-sage-200 select-none pointer-events-none">“</span>
+
+                    <div class="relative bg-ink rounded-3xl px-12 py-14 text-center shadow-sm">
+                      <p class="text-3xl md:text-4xl font-display font-semibold italic leading-[1.5] text-white">
+                        Komunikasi yang adaptif di kursi gigi bukan tentang berbicara lebih banyak,
+                        tetapi tentang membuat pasien merasa
+                        <span class="text-sage-300">aman</span>,
+                        <span class="text-sage-300">dipahami</span>, dan
+                        <span class="text-sage-300">dihormati</span>.
+                      </p>
+                      <div class="mt-6 flex items-center justify-center gap-2">
+                        <span class="w-8 h-0.5 bg-sage-400"></span>
+                        <span class="text-sage-300 text-sm font-medium tracking-wider uppercase">Prinsip Inti</span>
+                        <span class="w-8 h-0.5 bg-sage-400"></span>
+                      </div>
+                    </div>
+
+                    <!-- Tanda kutip penutup -->
+                    <span class="absolute -bottom-14 -right-4 text-[160px] leading-none font-display font-extrabold text-sage-200 select-none pointer-events-none">”</span>
                   </div>
                 </div>
 
-                <div class="bg-ink text-white rounded-3xl p-10 text-center">
-                  <p class="text-2xl font-medium italic leading-relaxed font-display max-w-3xl mx-auto">
-                    “Komunikasi yang adaptif di kursi gigi bukan tentang berbicara lebih banyak, tetapi tentang membuat pasien merasa <span class="text-sage-300">aman, dipahami, dan dihormati</span>.”
-                  </p>
+                <!-- Tugas ringkas di bawah -->
+                <div class="mt-4 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="font-bold uppercase tracking-wider text-sage-700">Tugas:</span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>
+                      Analisis kasus dengan kerangka PRACTICE
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>
+                      Refleksi 1 halaman tentang bias pribadi
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>
+                      Baca referensi wajib
+                    </span>
+                  </div>
                 </div>
+
               </div>
             </div>
           `;
