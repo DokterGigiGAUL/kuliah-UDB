@@ -777,13 +777,13 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                         <button onclick="togglePrincipleFlip(${idx});"
                           class="flip-card w-full h-full text-left cursor-pointer ${isFlipped ? 'is-open' : ''}">
                           <!-- FRONT: Pendekatan Kaku (awal) -->
-                          <div class="flip-face ${isFirstHighlighted ? 'bg-sage-600 border border-sage-700' : 'bg-ink border border-ink'}">
+                          <div class="flip-face ${isFirstHighlighted ? 'bg-sage-600 border border-sage-700' : 'bg-paper border border-sage-4500'}">
                             <div class="flex items-center justify-between mb-1.5">
                               <span class="text-[10px] font-bold uppercase tracking-wider ${isFirstHighlighted ? 'text-sage-100' : 'text-sage-300'}">Pendekatan Kaku</span>
-                              <span class="text-[10px] ${isFirstHighlighted ? 'text-sage-100' : 'text-sage-300'}">Klik untuk flip</span>
+                              <span class="hidden text-[10px] ${isFirstHighlighted ? 'text-sage-100' : 'text-sage-300'}">Klik untuk flip</span>
                             </div>
-                            <h3 class="text-sm font-bold font-display leading-snug mb-1.5 ${isFirstHighlighted ? 'text-white' : 'text-white'}">${p.title}</h3>
-                            <p class="text-xs leading-relaxed ${isFirstHighlighted ? 'text-sage-50' : 'text-sage-100'} italic">
+                            <h3 class="text-xl font-bold font-display leading-snug mb-1.5 ${isFirstHighlighted ? 'text-white' : 'text-ink'}">${p.title}</h3>
+                            <p class="text-base leading-relaxed ${isFirstHighlighted ? 'text-sage-50' : 'text-ink'} italic">
                               Hindari: ${p.kaku}
                             </p>
                           </div>
@@ -792,10 +792,10 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                           <div class="flip-face flip-back bg-paper border border-sage-400">
                             <div class="flex items-center justify-between mb-1.5">
                               <span class="text-[10px] font-bold uppercase tracking-wider text-sage-700">Pendekatan Adaptif</span>
-                              <span class="text-[10px] text-muted">Klik untuk balik</span>
+                              <span class="hidden text-[10px] text-muted">Klik untuk balik</span>
                             </div>
-                            <h3 class="text-sm font-bold text-ink font-display leading-snug mb-1.5">${p.title}</h3>
-                            <p class="text-xs leading-relaxed text-ink">
+                            <h3 class="text-xl font-bold text-ink font-display leading-snug mb-1.5">${p.title}</h3>
+                            <p class="text-base leading-relaxed text-ink">
                               ${p.adaptif}
                             </p>
                           </div>
@@ -1297,6 +1297,16 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
       `;
     }
 
+        function togglePrincipleFlip(idx) {
+      const pos = flippedPrincipleCards.indexOf(idx);
+      if (pos === -1) {
+        flippedPrincipleCards.push(idx);   // balik ke Adaptif (tetap terbuka)
+      } else {
+        flippedPrincipleCards.splice(pos, 1); // balik kembali ke Kaku
+      }
+      renderCurrentSlide();
+    }
+    
     // ==============================
     // NAVIGASI & SINKRONISASI DUA JENDELA
     // ==============================
