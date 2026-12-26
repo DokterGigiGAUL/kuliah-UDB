@@ -676,7 +676,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                       <button onclick="activeDiversityCard = ${isActive ? 'null' : idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${isActive ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                         <div class="flex items-center justify-between mb-1">
                           <h3 class="text-base font-bold font-display ${isActive ? 'text-white' : 'text-ink'}">${row.d}</h3>
-                          <span class="text-[10px] ${isActive ? 'text-sage-100' : 'text-muted'}">${isActive ? 'Aktif' : 'Klik'}</span>
+                          <span class="hidden text-[10px] ${isActive ? 'text-sage-100' : 'text-muted'}">${isActive ? 'Aktif' : 'Klik'}</span>
                         </div>
                         <p class="text-sm leading-relaxed ${isActive ? 'text-sage-50' : 'text-muted'}">${row.short}</p>
                       </button>
