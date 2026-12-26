@@ -381,6 +381,9 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
     let selectedDiversityDim = "Semua";
     let activeDiversityCard = 0; // index atau nama dimensi yang diklik saat "Semua" aktif
     let activeBarrierIdx = 0;
+    let activeDeescalationStep = 0;   // langkah 1–7 yang ter-highlight (index 0–6)
+let slide11Mode = 'langkah';      // 'langkah' | 'roleplay'
+let slide11AllShown = false;      // toggle "tampilkan semua"
     let behaviorMode = "adaptif";
     let activePrincipleCards = [0]; // kartu indeks yang terbuka (persisten, tidak menutup kartu lain)
     let flippedPrincipleCards = []; // kartu yang sudah diflip ke Adaptif
@@ -952,55 +955,130 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
           `;
         }
 
-        case 11: {
+                case 11: {
           const steps = [
-            "Kenali pemicu — nyeri, takut jarum, suara bor, kebingungan, pelanggaran budaya, trauma sebelumnya.",
-            "De-escalation verbal — nada tenang, validasi ('Saya mengerti ini menakutkan'), beri pilihan, jaga jarak aman.",
-            "Libatkan pendamping sebagai cultural broker — minta izin pasien terlebih dahulu.",
-            "Sesuaikan lingkungan — privasi, kurangi stimulus (lampu, suara), beri selimut jika kedinginan.",
-            "Gunakan tell-show-do — jelaskan, tunjukkan alat di luar mulut, baru lakukan.",
-            "Dokumentasikan & rujuk — catat perilaku, pertimbangkan konsultasi psikiatri/layanan sosial.",
-            "Jangan berdebat — hindari konfrontasi; jika pasien menolak, hormati dan tawarkan jadwal ulang."
+            {
+              title: "Kenali pemicu",
+              desc: "Nyeri, takut jarum, suara bor, kebingungan, pelanggaran budaya, trauma sebelumnya.",
+              detail: "Sebelum menganggap pasien 'sulit', gali dulu: apakah ada nyeri? Apakah pasien takut jarum? Apakah suara bor mengingatkannya pada pengalaman traumatis? Apakah ada alasan budaya atau agama?",
+              example: "“Apakah ada sesuatu yang membuat Anda tidak nyaman hari ini — misalnya suara bor, atau jarum?”"
+            },
+            {
+              title: "De-escalation verbal",
+              desc: "Nada tenang, validasi ('Saya mengerti ini menakutkan'), beri pilihan, jaga jarak aman.",
+              detail: "Nada suara tenang, validasi emosi, beri pilihan. Jaga jarak aman — jangan mendekat terlalu cepat.",
+              example: "“Saya mengerti ini menakutkan. Kita bisa berhenti kapan pun Anda mau. Mau kita istirahat dulu, atau lanjut perlahan?”"
+            },
+            {
+              title: "Libatkan pendamping",
+              desc: "Cultural broker — minta izin pasien terlebih dahulu.",
+              detail: "Pendamping bisa membantu menjelaskan budaya atau preferensi pasien, tetapi pasien tetap menjadi subjek utama. Minta izin sebelum berbicara dengan pendamping.",
+              example: "“Apakah Anda ingin [nama pendamping] ikut mendengarkan penjelasan saya?”"
+            },
+            {
+              title: "Sesuaikan lingkungan",
+              desc: "Privasi, kurangi stimulus (lampu, suara), beri selimut jika kedinginan.",
+              detail: "Lingkungan yang nyaman mengurangi kecemasan. Matikan lampu yang terlalu terang, kurangi suara, beri selimut jika pasien kedinginan.",
+              example: "“Saya akan redupkan lampu sedikit dan matikan bor dulu supaya Anda lebih nyaman.”"
+            },
+            {
+              title: "Gunakan tell-show-do",
+              desc: "Jelaskan, tunjukkan alat di luar mulut, baru lakukan.",
+              detail: "Untuk pasien cemas, tunjukkan alat sebelum digunakan — nyalakan di luar mulut dulu agar pasien tahu suaranya.",
+              example: "“Ini alat untuk membersihkan karang gigi, suaranya seperti ini [nyalakan di luar mulut]. Sekarang saya akan pakai di dalam mulut, ya.”"
+            },
+            {
+              title: "Dokumentasikan & rujuk",
+              desc: "Catat perilaku, pertimbangkan konsultasi psikiatri/layanan sosial.",
+              detail: "Jika pasien memiliki fobia dental berat atau trauma berat, pertimbangkan rujukan ke psikolog atau psikiater. Catat perilaku secara objektif — bukan label seperti 'tidak kooperatif'.",
+              example: "Catat: “Pasien menolak membuka mulut saat suara bor dinyalakan; menenangkan diri setelah de-eskalasi verbal.”"
+            },
+            {
+              title: "Jangan berdebat",
+              desc: "Hindari konfrontasi; jika pasien menolak, hormati dan tawarkan jadwal ulang.",
+              detail: "Memaksa pasien hanya akan memperburuk trauma. Jika pasien menolak, hormati keputusan mereka dan tawarkan jadwal ulang.",
+              example: "“Saya menghormati keputusan Anda. Kita bisa jadwalkan ulang kapan pun Anda siap, ya.”"
+            }
           ];
+
+          const activeStep = steps[activeDeescalationStep] || steps[0];
+
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 11 · De-Eskalasi & Simulasi</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Manajemen Perilaku dalam Situasi Sulit</h2>
-
-                <div class="grid grid-cols-5 gap-5">
-                  <div class="col-span-3 space-y-2">
-                    ${steps.map((s, i) => `
-                      <div class="flex items-start gap-3 px-3.5 py-2.5 rounded-xl bg-paper border border-line text-sm text-ink">
-                        <span class="w-5 h-5 rounded-full bg-sage-200 text-sage-800 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-                        <span>${s}</span>
-                      </div>
-                    `).join('')}
+                <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                  <div>
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 11 · De-Eskalasi & Simulasi</p>
+                    <h2 class="text-5xl font-extrabold text-ink font-display">Manajemen Perilaku dalam Situasi Sulit</h2>
                   </div>
-
-                  <div class="col-span-2 bg-sage-50 border border-sage-200 rounded-3xl p-6 flex flex-col justify-between">
-                    <div>
-                      <span class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-200 text-sage-800 mb-3">Aktivitas Role-Play</span>
-                      <h3 class="text-lg font-bold text-ink font-display">Skenario 3 Menit</h3>
-                      <p class="text-xs text-muted mt-2 leading-relaxed">
-                        1 mahasiswa berperan sebagai <strong class="text-ink">pasien</strong> yang menolak membuka mulut sambil marah. 1 mahasiswa berperan sebagai <strong class="text-ink">dokter gigi</strong> yang melakukan de-eskalasi.
-                      </p>
-                    </div>
-                    <div class="my-6 text-center bg-white border border-sage-200 rounded-2xl py-4">
-                      <p id="roleplayTimerDisplay" class="font-mono text-4xl font-extrabold text-ink tracking-tight">${formatTime(roleplayTimerSec)}</p>
-                      <div class="flex items-center justify-center gap-2 mt-3">
-                        <button id="rpToggleBtn" onclick="toggleRoleplayTimer()" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-sage-600 text-white hover:bg-sage-700 transition cursor-pointer">Mulai 3'</button>
-                        <button onclick="resetRoleplayTimer()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-line text-muted hover:bg-paper transition cursor-pointer">Reset</button>
-                      </div>
-                    </div>
-                    <p class="text-[11px] text-muted text-center">Setelah selesai, lakukan debrief singkat di kelas.</p>
+                  <div class="inline-flex bg-paper border border-line rounded-xl p-1">
+                    <button onclick="slide11Mode='langkah'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${slide11Mode === 'langkah' ? 'bg-sage-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">7 Langkah</button>
+                    <button onclick="slide11Mode='roleplay'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${slide11Mode === 'roleplay' ? 'bg-sage-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">Role-Play</button>
                   </div>
                 </div>
+
+                ${slide11Mode === 'langkah' ? `
+                  <div class="grid grid-cols-5 gap-5">
+                    <div class="col-span-3 space-y-2">
+                      ${steps.map((s, i) => {
+                        const isActive = activeDeescalationStep === i;
+                        return `
+                          <button onclick="activeDeescalationStep=${i}; renderCurrentSlide();"
+                            class="text-left w-full flex items-start gap-3 px-3.5 py-2.5 rounded-xl border transition cursor-pointer ${isActive ? 'bg-sage-600 border-sage-600 text-white shadow-sm' : 'bg-paper border-line text-ink hover:border-sage-400'}">
+                            <span class="w-7 h-7 rounded-full text-base font-bold flex items-center justify-center shrink-0 mt-0.5 ${isActive ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${i + 1}</span>
+                            <span class="text-base leading-snug">
+                              <strong class="${isActive ? 'text-white' : 'text-ink'}">${s.title}</strong>
+                              <span class="${isActive ? 'text-sage-100' : 'text-muted'}"> — ${s.desc}</span>
+                            </span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    <div class="col-span-2 bg-sage-50 border border-sage-300 rounded-3xl p-6 flex flex-col">
+                      <span class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-200 text-sage-800 mb-3 w-fit">Langkah ${activeDeescalationStep + 1}</span>
+                      <h3 class="text-xl font-bold text-ink font-display mb-2">${activeStep.title}</h3>
+                      <p class="text-sm text-muted leading-relaxed mb-4">${activeStep.detail}</p>
+                      <div class="bg-white border border-sage-200 rounded-2xl p-4 mt-auto">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh Kalimat Konkret</p>
+                        <p class="text-base text-ink font-medium leading-relaxed">${activeStep.example}</p>
+                      </div>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="grid grid-cols-5 gap-5">
+                    <div class="col-span-3 space-y-2">
+                      ${steps.map((s, i) => `
+                        <div class="flex items-start gap-3 px-3.5 py-2.5 rounded-xl bg-paper border border-line text-base text-ink">
+                          <span class="w-7 h-7 rounded-full bg-sage-200 text-sage-800 text-base font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                          <span><strong>${s.title}</strong> — ${s.desc}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+
+                    <div class="col-span-2 bg-sage-50 border border-sage-200 rounded-3xl p-6 flex flex-col justify-between">
+                      <div>
+                        <span class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-200 text-sage-800 mb-3">Aktivitas Role-Play</span>
+                        <h3 class="text-lg font-bold text-ink font-display">Skenario 3 Menit</h3>
+                        <p class="text-xs text-muted mt-2 leading-relaxed">
+                          1 mahasiswa berperan sebagai <strong class="text-ink">pasien</strong> yang menolak membuka mulut sambil marah. 1 mahasiswa berperan sebagai <strong class="text-ink">dokter gigi</strong> yang melakukan de-eskalasi.
+                        </p>
+                      </div>
+                      <div class="my-6 text-center bg-white border border-sage-200 rounded-2xl py-4">
+                        <p id="roleplayTimerDisplay" class="font-mono text-4xl font-extrabold text-ink tracking-tight">${formatTime(roleplayTimerSec)}</p>
+                        <div class="flex items-center justify-center gap-2 mt-3">
+                          <button id="rpToggleBtn" onclick="toggleRoleplayTimer()" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-sage-600 text-white hover:bg-sage-700 transition cursor-pointer">Mulai 3'</button>
+                          <button onclick="resetRoleplayTimer()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-line text-muted hover:bg-paper transition cursor-pointer">Reset</button>
+                        </div>
+                      </div>
+                      <p class="text-[11px] text-muted text-center">Setelah selesai, lakukan debrief singkat di kelas.</p>
+                    </div>
+                  </div>
+                `}
               </div>
             </div>
           `;
         }
-
         case 12:
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
