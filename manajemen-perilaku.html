@@ -1087,45 +1087,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
             </div>
           `;
 
-        case 14:
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 14 · Kesadaran Diri</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Refleksi Diri & Bias untuk Mahasiswa Semester 1</h2>
-
-                <div class="grid grid-cols-2 gap-5">
-                  <div class="space-y-3">
-                    <div class="bg-paper border border-line rounded-2xl p-5">
-                      <h3 class="text-sm font-bold text-ink font-display mb-3">Pertanyaan Refleksi:</h3>
-                      <ul class="space-y-2 text-sm text-ink">
-                        <li>• Pengalaman menjadi pasien gigi: apa yang membuat saya merasa aman atau tidak aman?</li>
-                        <li>• Bias apa yang saya miliki terhadap kelompok tertentu (disabilitas, lansia, anak, pasien dari daerah tertentu)?</li>
-                        <li>• Bagaimana bias saya memengaruhi cara saya berkomunikasi?</li>
-                        <li>• Kapan saya terakhir kali salah menilai perilaku seseorang?</li>
-                        <li>• Apa yang bisa saya lakukan berbeda mulai besok?</li>
-                      </ul>
-                    </div>
-                    <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
-                      <h3 class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Alat Bantu</h3>
-                      <p class="text-xs text-ink">Jurnal refleksi · Cultural competence self-assessment · Umpan balik dari teman sebaya & dosen · Diskusi kelompok & mentoring</p>
-                    </div>
-                  </div>
-
-                  <div class="bg-white border border-line rounded-2xl p-5 flex flex-col">
-                    <label for="reflectionInput" class="text-sm font-bold text-ink font-display mb-1">Catatan Refleksi Cepat (Lokal & Anonim)</label>
-                    <p class="text-xs text-muted mb-3">Tulisan ini hanya tersimpan sementara di layar browser Anda dan tidak dikirim ke mana pun.</p>
-                    <textarea id="reflectionInput" oninput="savedReflection = this.value;" placeholder="Tuliskan satu bias atau pengalaman yang ingin Anda refleksikan hari ini..." class="flex-1 min-h-[170px] w-full rounded-xl border border-line bg-paper p-3.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage-500 resize-none">${savedReflection}</textarea>
-                    <div class="mt-3 flex justify-end">
-                      <button onclick="savedReflection=''; document.getElementById('reflectionInput').value='';" class="text-xs font-medium text-muted hover:text-ink transition cursor-pointer">Bersihkan catatan</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-
-                case 15: {
+                case 14: {
           const points = [
             "Keberagaman pasien di kedokteran gigi mencakup bahasa, agama, emosional, disabilitas, literasi kesehatan, dan kognitif — dan dimensi ini beririsan.",
             "Hambatan komunikasi di kursi gigi dapat bersifat individual maupun sistemik — kecemasan dental adalah hambatan emosional yang khas.",
@@ -1169,14 +1131,14 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 15 · Intisari</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-6">Rangkuman</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Rangkuman</h2>
 
                 <div class="grid grid-cols-4 gap-3 mb-5">
                   ${pillars.map((p, idx) => {
                     const isActive = activeSummaryPillar === idx;
                     return `
                       <button onclick="activeSummaryPillar = ${isActive ? 'null' : idx}; renderCurrentSlide();"
-                        class="text-left align-top p-4 rounded-2xl border transition cursor-pointer flex flex-col items-start justify-start ${isActive ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-sage-50 border-sage-300 hover:border-sage-500'}">
+                        class="text-left align-top p-4 rounded-2xl border transition cursor-pointer flex flex-col items-start justify-start ${isActive ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper border-sage-300 hover:border-sage-500'}">
                         <p class="text-xs font-bold uppercase tracking-wider ${isActive ? 'text-sage-100' : 'text-sage-700'}">${p.label}</p>
                         <p class="text-2xl font-extrabold font-display mt-1 ${isActive ? 'text-white' : 'text-ink'}">${p.title}</p>
                         <p class="text-base mt-1 ${isActive ? 'text-sage-50' : 'text-muted'}">${p.desc}</p>
@@ -1186,15 +1148,15 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                 </div>
 
                 ${activePillar ? `
-                  <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mb-4 flex items-start gap-3">
-                    <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-sm font-bold shrink-0">Detail</span>
-                    <div class="text-base text-ink leading-relaxed">
-                      <p class="font-semibold mb-1">${activePillar.label} — ${activePillar.title}</p>
-                      <p>${activePillar.detail}</p>
+                  <div class="bg-sage-50 border border-sage-500 rounded-2xl p-4 mb-4 flex items-start gap-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-base font-bold shrink-0">Detail</span>
+                    <div class="text-xl text-ink leading-relaxed">
+                      <p class="text-2xl font-extrabold mb-1">${activePillar.label} — ${activePillar.title}</p>
+                      <p class="text-muted">${activePillar.detail}</p>
                     </div>
                   </div>
                 ` : `
-                  <div class="bg-paper border border-line rounded-2xl p-4 mb-4 text-sm text-muted">
+                  <div class="hidden bg-paper border border-line rounded-2xl p-4 mb-4 text-sm text-muted">
                     Klik salah satu pilar untuk melihat penjelasan lengkapnya.
                   </div>
                 `}
@@ -1218,7 +1180,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
           `;
         }
 
-                case 16:
+                case 15:
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div class="flex flex-col h-full">
@@ -1275,7 +1237,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
             </div>
           `;
 
-        case 17: {
+        case 16: {
           const refs = [
             "Betancourt, J. R., et al. (2016). Cultural Competence in Health Care. Springer.",
             "Campinha-Bacote, J. (2019). The Process of Cultural Competence in the Delivery of Healthcare Services. Transcultural C.A.R.E. Associates.",
@@ -1303,6 +1265,44 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
             </div>
           `;
         }
+          
+        case 17:
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 14 · Kesadaran Diri</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Refleksi Diri & Bias untuk Mahasiswa Semester 1</h2>
+
+                <div class="grid grid-cols-2 gap-5">
+                  <div class="space-y-3">
+                    <div class="bg-paper border border-line rounded-2xl p-5">
+                      <h3 class="text-sm font-bold text-ink font-display mb-3">Pertanyaan Refleksi:</h3>
+                      <ul class="space-y-2 text-sm text-ink">
+                        <li>• Pengalaman menjadi pasien gigi: apa yang membuat saya merasa aman atau tidak aman?</li>
+                        <li>• Bias apa yang saya miliki terhadap kelompok tertentu (disabilitas, lansia, anak, pasien dari daerah tertentu)?</li>
+                        <li>• Bagaimana bias saya memengaruhi cara saya berkomunikasi?</li>
+                        <li>• Kapan saya terakhir kali salah menilai perilaku seseorang?</li>
+                        <li>• Apa yang bisa saya lakukan berbeda mulai besok?</li>
+                      </ul>
+                    </div>
+                    <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
+                      <h3 class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Alat Bantu</h3>
+                      <p class="text-xs text-ink">Jurnal refleksi · Cultural competence self-assessment · Umpan balik dari teman sebaya & dosen · Diskusi kelompok & mentoring</p>
+                    </div>
+                  </div>
+
+                  <div class="bg-white border border-line rounded-2xl p-5 flex flex-col">
+                    <label for="reflectionInput" class="text-sm font-bold text-ink font-display mb-1">Catatan Refleksi Cepat (Lokal & Anonim)</label>
+                    <p class="text-xs text-muted mb-3">Tulisan ini hanya tersimpan sementara di layar browser Anda dan tidak dikirim ke mana pun.</p>
+                    <textarea id="reflectionInput" oninput="savedReflection = this.value;" placeholder="Tuliskan satu bias atau pengalaman yang ingin Anda refleksikan hari ini..." class="flex-1 min-h-[170px] w-full rounded-xl border border-line bg-paper p-3.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-sage-500 resize-none">${savedReflection}</textarea>
+                    <div class="mt-3 flex justify-end">
+                      <button onclick="savedReflection=''; document.getElementById('reflectionInput').value='';" class="text-xs font-medium text-muted hover:text-ink transition cursor-pointer">Bersihkan catatan</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
       }
     }
 
