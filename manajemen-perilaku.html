@@ -107,6 +107,33 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #CFD6CF; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #9FB0A2; }
+
+        /* ===== Flip Card 3D (Slide 7) ===== */
+    .flip-scene {
+      perspective: 1200px;
+    }
+    .flip-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.0, 0.2, 1);
+      min-height: 150px;
+    }
+    .flip-card.is-open {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      display: flex;
+      flex-direction: column;
+      padding: 0.9rem 1rem;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
   </style>
 </head>
 <body>
@@ -355,6 +382,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
     let activeDiversityCard = 0; // index atau nama dimensi yang diklik saat "Semua" aktif
     let activeBarrierIdx = 0;
     let behaviorMode = "adaptif";
+    let activePrincipleCards = [0]; // kartu indeks yang terbuka (persisten, tidak menutup kartu lain)
     let activePracticeLetter = "P";
     let activeCultureTab = "high";
     let activeDisabilityTab = "fisik";
@@ -542,7 +570,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                     `).join('')}
                   </div>
 
-                  <div class="col-span-2 flex flex-col items-stretch justify-center">
+                  <div class="col-span-2 flex flex-col items-stretch justify-start">
                     <button onclick="slide4CardExpanded = !slide4CardExpanded; renderCurrentSlide();"
                       class="text-left w-full rounded-2xl border transition-all duration-300 ease-out cursor-pointer origin-center
                         ${expanded
@@ -552,7 +580,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                         <h3 class="text-2xl font-extrabold text-ink font-display leading-tight">
                           Pengalaman sebagai Pasien
                         </h3>
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-sage-700 mt-1 shrink-0">
+                        <span class="hidden text-[10px] font-semibold uppercase tracking-wider text-sage-700 mt-1 shrink-0">
                           ${expanded ? 'Tutup' : 'Klik'}
                         </span>
                       </div>
@@ -568,7 +596,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                           </div>
                         </div>
                       ` : `
-                        <p class="text-xs text-sage-700 mt-2 italic">Klik untuk melihat pertanyaan pemantik diskusi</p>
+                        <p class="hidden text-xs text-sage-700 mt-2 italic">Klik untuk melihat pertanyaan pemantik diskusi</p>
                       `}
                     </button>
                   </div>
@@ -709,7 +737,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
           `;
         }
 
-        case 7: {
+                case 7: {
           const principles = [
             { title: "Person-Centered Care", adaptif: "Pasien sebagai mitra; libatkan dalam keputusan (mis. pilih urutan perawatan).", kaku: "Dokter menentukan semua urutan tindakan tanpa berdiskusi." },
             { title: "Empati & Validasi", adaptif: "'Saya mengerti ini tidak nyaman, kita akan lakukan perlahan.'", kaku: "'Tidak apa-apa kok, sebentar lagi selesai, jangan tegang.'" },
@@ -723,10 +751,10 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+                <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
                   <div>
                     <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 7 · Landasan Perilaku</p>
-                    <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Prinsip Manajemen Perilaku Pasien</h2>
+                    <h2 class="text-5xl font-extrabold text-ink font-display">Prinsip Manajemen Perilaku Pasien</h2>
                   </div>
                   <div class="inline-flex bg-paper border border-line rounded-xl p-1">
                     <button onclick="behaviorMode='kaku'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${behaviorMode === 'kaku' ? 'bg-ink text-white shadow-sm' : 'text-muted hover:text-ink'}">
@@ -738,15 +766,39 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                   </div>
                 </div>
 
-                <div class="grid grid-cols-4 gap-3">
-                  ${principles.map(p => `
-                    <div class="rounded-2xl border p-4 transition ${behaviorMode === 'adaptif' ? 'bg-white border-sage-200' : 'bg-paper border-line'}">
-                      <h3 class="text-sm font-bold text-ink font-display mb-2">${p.title}</h3>
-                      <p class="text-xs leading-relaxed ${behaviorMode === 'adaptif' ? 'text-sage-800' : 'text-muted italic'}">
-                        ${behaviorMode === 'adaptif' ? p.adaptif : 'Hindari: ' + p.kaku}
-                      </p>
-                    </div>
-                  `).join('')}
+                <div class="grid grid-cols-3 gap-3">
+                  ${principles.map((p, idx) => {
+                    const isOpen = activePrincipleCards.includes(idx);
+                    const isAdaptif = behaviorMode === 'adaptif';
+                    return `
+                      <div class="flip-scene">
+                        <button onclick="togglePrincipleCard(${idx});"
+                          class="flip-card w-full h-full text-left cursor-pointer ${isOpen ? 'is-open' : ''}">
+                          <!-- FACE: judul kartu -->
+                          <div class="flip-face bg-paper border border-line hover:border-sage-400 transition-colors">
+                            <div class="flex items-center justify-between mb-1.5">
+                              <span class="text-[10px] font-bold uppercase tracking-wider text-sage-700">Prinsip ${idx + 1}</span>
+                              <span class="text-[10px] text-muted">Klik</span>
+                            </div>
+                            <h3 class="text-base font-bold text-ink font-display leading-snug">${p.title}</h3>
+                            <p class="text-[11px] text-muted mt-1.5 italic">Klik untuk membuka penjelasan</p>
+                          </div>
+
+                          <!-- BACK: penjelasan -->
+                          <div class="flip-face flip-back ${isAdaptif ? 'bg-sage-600 border border-sage-700' : 'bg-ink border border-ink'}">
+                            <div class="flex items-center justify-between mb-1.5">
+                              <span class="text-[10px] font-bold uppercase tracking-wider ${isAdaptif ? 'text-sage-100' : 'text-sage-300'}">${isAdaptif ? 'Pendekatan Adaptif' : 'Hindari'}</span>
+                              <span class="text-[10px] ${isAdaptif ? 'text-sage-200' : 'text-sage-300'}">Tutup</span>
+                            </div>
+                            <h3 class="text-sm font-bold text-white font-display leading-snug mb-1.5">${p.title}</h3>
+                            <p class="text-xs leading-relaxed ${isAdaptif ? 'text-sage-50' : 'text-sage-100 italic'}">
+                              ${isAdaptif ? p.adaptif : 'Hindari: ' + p.kaku}
+                            </p>
+                          </div>
+                        </button>
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
               </div>
             </div>
