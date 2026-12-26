@@ -209,7 +209,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
         timeRange: "Menit 12–20",
         notes: "Dimensi saling beririsan (interseksionalitas). Tugas: melatih kepekaan mengenali dimensi yang aktif pada pasien.",
         pacing: "Gunakan filter dimensi di atas tabel untuk mencontohkan irisan (misalnya Lansia + Bahasa daerah + Literasi kesehatan rendah).",
-        narasi: `Mari kita bedah tabel ini satu per satu, karena setiap dimensi memiliki manifestasi yang khas di kedokteran gigi. Mulai dari budaya: dalam beberapa budaya, membuka mulut di depan orang lain — apalagi orang asing — dianggap tidak sopan. Pasien seperti ini mungkin datang dengan mulut tertutup rapat dan tampak "tidak kooperatif", padahal sebenarnya sedang berjuang melawan norma budayanya. Ada juga pasien yang percaya bahwa sakit gigi bisa diobati dengan ramuan tradisional, sehingga datang ke dokter gigi sudah dalam kondisi terlanjur parah. Dimensi bahasa: istilah "anestesi lokal" atau "ekstraksi" mungkin tidak dipahami pasien awam — gunakan "obat bius" atau "cabut gigi". Dimensi agama: pasien yang berpuasa mungkin meminta tindakan setelah berbuka, atau menolak bahan yang mengandung gelatin. Dimensi usia: anak prasekolah belum bisa diminta "buka mulut, ya" — perlu pendekatan bermain. Lansia dengan demensia mungkin lupa di mana mereka berada. Dimensi disabilitas: pasien dengan disabilitas fisik mungkin memerlukan bantuan transfer ke kursi gigi; pasien tuli perlu komunikasi visual; pasien autisme mungkin sensitif terhadap suara bor dan cahaya lampu. Dimensi literasi: pasien yang tidak paham instruksi pasca-ekstraksi bisa mengalami komplikasi. Dimensi sosial-ekonomi: banyak pasien datang hanya ketika sudah tidak tahan sakit, sehingga perawatan menjadi lebih kompleks. Dimensi identitas: sebagian pasien merasa lebih nyaman dengan dokter gigi sejenis, dan ini harus dihormati. Perhatikan bahwa dimensi-dimensi ini saling beririsan — seorang lansia dengan disabilitas pendengaran, literasi rendah, dan berasal dari daerah dengan bahasa berbeda menghadapi hambatan berlapis. Inilah yang disebut interseksionalitas. Tugas kita bukan menghafal tabel ini, tetapi melatih kepekaan untuk mengenali dimensi mana yang sedang aktif pada pasien di depan kita.`
+        narasi: `Mari kita bedah tabel ini satu per satu, karena setiap dimensi memiliki manifestasi yang khas di kedokteran gigi. Mulai dari  bahasa: istilah "anestesi lokal" atau "ekstraksi" mungkin tidak dipahami pasien awam — gunakan "obat bius" atau "cabut gigi". Dimensi agama: pasien yang berpuasa mungkin meminta tindakan setelah berbuka, atau menolak bahan yang mengandung gelatin. Dimensi usia: anak prasekolah belum bisa diminta "buka mulut, ya" — perlu pendekatan bermain. Lansia dengan demensia mungkin lupa penyakit sistemik yang sedang diderita atau kendala bahasa. Dimensi disabilitas: pasien dengan disabilitas fisik mungkin memerlukan bantuan transfer ke kursi gigi; pasien tuli perlu komunikasi visual; pasien autisme mungkin sensitif terhadap suara bor dan cahaya lampu. Dimensi literasi: pasien yang mempercayai mitos mungkin menolak tindakan. Dimensi sosial-ekonomi: banyak pasien datang hanya ketika sudah tidak tahan sakit, sehingga perawatan menjadi lebih kompleks. Dimensi identitas: sebagian pasien merasa lebih nyaman dengan dokter gigi sejenis, dan ini harus dihormati. Perhatikan bahwa dimensi-dimensi ini saling beririsan — seorang lansia dengan disabilitas pendengaran, literasi rendah, dan berasal dari daerah dengan bahasa berbeda menghadapi hambatan berlapis. Inilah yang disebut interseksionalitas. Tugas kita bukan menghafal tabel ini, tetapi melatih kepekaan untuk mengenali dimensi mana yang sedang aktif pada pasien di depan kita.`
       },
       {
         id: 6,
@@ -564,36 +564,42 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                 case 5: {
           const dims = [
             {
+              n: "1",
               d: "Bahasa",
               short: "Hanya berbahasa daerah; tidak paham istilah medis atau bahasa asing.",
               example: "Pasien tidak bisa berbahasa Indonesia, hanya bisa berbahasa daerah, atau tidak memahami bahasa asing atau istilah medis.",
               detail: "Pasien tidak bisa berbahasa Indonesia, hanya bisa berbahasa daerah, atau tidak memahami bahasa asing atau istilah medis seperti 'anestesi' atau 'ekstraksi."
             },
             {
+              n: "2",
               d: "Agama & Kepercayaan",
               short: "Puasa Ramadan (jadwal tindakan), pantangan bahan tertentu.",
               example: "Pasien berpuasa menolak tindakan sebelum berbuka, atau menolak bahan yang mengandung gelatin.",
               detail: "Pasien berpuasa menolak tindakan sebelum berbuka, atau menolak bahan yang mengandung gelatin karena mengandung babi."
             },
             {
+              n: "3",
               d: "Usia",
               short: "Anak prasekolah, lansia dengan demensia, remaja sensitif penampilan.",
               example: "Anak prasekolah belum bisa mengikuti instruksi dengan baik — perlu pendekatan bermain.",
               detail: "Anak prasekolah belum bisa mengikuti instruksi dengan baik — perlu pendekatan bermain. Lansia dengan demensia mungkin lupa penyakit sistemik; remaja kritis bertanya."
             },
             {
+              n: "4",
               d: "Disabilitas",
               short: "Fisik (transfer kursi gigi), sensorik (tuli/ tunanetra), intelektual (autisme).",
               example: "Aspek disabilitas: turunkan masker saat bicara/ mengeraskan suara, sepakati isyarat tangan, dan pastikan kursi gigi aksesibel. ",
               detail: "Pasien tuli tidak bisa mendengar baik atau membaca gerak bibir di balik masker; pasien kursi roda butuh bantuan transfer; pasien katarak perlu bimbingan berkumur."
             },
             {
+              n: "5",
               d: "Literasi Kesehatan",
               short: "Terpengaruh mitos kedokteran gigi atau disinformasi dari internet.",
               example: "Aspek literasi: gunakan gambar/easy-read, kalimat pendek, dan konfirmasi pemahaman dengan media digital. ",
               detail: "Pasien percaya mitos komplikasi pencabutan membuat buta atau merusak syaraf mata, skeling membuat gigi goyang atau takut dilakukan etching karena menggunakan syringe."
             },
             {
+              n: "6",
               d: "Preferensi Khusus",
               short: "Preferensi dokter gigi sejenis/berbeda jenis; isu diskriminasi.",
               example: "Aspek identitas: hormati preferensi pasien dan jaga kerahasiaan informasi pribadi pasien B20. ",
@@ -647,7 +653,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 5 · Kerangka Konsep</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-6">Keberagaman Pasien di Kedokteran Gigi</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Keberagaman Pasien di Kedokteran Gigi</h2>
 
                 <div class="hidden flex flex-wrap gap-1.5 mb-4">
                   ${diversityFilterList.map((f, idx) => `
@@ -663,6 +669,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                     return `
                       <button onclick="activeDiversityCard = ${isActive ? 'null' : idx}; renderCurrentSlide();" class="flex flex-col align-top text-left p-4 rounded-2xl border transition cursor-pointer ${isActive ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                         <div class="flex items-center justify-between mb-1">
+                          <span class="text-xs font-bold uppercase tracking-wider ${activeBarrierIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Hambatan ${f.n}</span>
                           <h3 class="text-xl font-bold font-display ${isActive ? 'text-white' : 'text-ink'}">${row.d}</h3>
                           <span class="hidden text-[10px] ${isActive ? 'text-sage-100' : 'text-muted'}">${isActive ? 'Aktif' : 'Klik'}</span>
                         </div>
@@ -675,9 +682,9 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                 ${activeCard ? `
                   <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 flex items-start gap-3">
                     <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-base font-bold shrink-0">Contoh</span>
-                    <div class="text-lg text-ink leading-relaxed">
+                    <div class="text-xl text-ink leading-relaxed">
                       <p class="hidden font-semibold mb-1">${activeCard.d} — ${activeCard.example}</p>
-                      <p class="text-muted">${activeCard.detail}</p>
+                      <p class="text-ink">${activeCard.detail}</p>
                     </div>
                   </div>
                 ` : `
@@ -710,11 +717,11 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                   ${barriers.map((b, idx) => `
                     <button onclick="activeBarrierIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeBarrierIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                       <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-xs font-bold uppercase tracking-wider ${activeBarrierIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Hambatan ${b.n}</span>
+                        <span class="hidden text-xs font-bold uppercase tracking-wider ${activeBarrierIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Hambatan ${b.n}</span>
                         <span class="hidden text-xs ${activeBarrierIdx === idx ? 'text-white' : 'text-muted'}">Klik</span>
                       </div>
                       <p class="text-xl font-bold font-display">${b.title}</p>
-                      <p class="text-base mt-1.5 leading-relaxed ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-paper'}">${b.desc}</p>
+                      <p class="text-base mt-1.5 leading-relaxed ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-muted'}">${b.desc}</p>
                     </button>
                   `).join('')}
                 </div>
