@@ -7,11 +7,9 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nothing+You+Could+Do&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nothing+You+Could+Do&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -126,42 +124,32 @@
   </div>
 
   <!-- Drawer / Panel Catatan Penyaji (di luar kanvas, fixed ke viewport) -->
-  <aside id="notesDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white border-l border-line shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
-    <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-sage-50">
-      <div>
-        <h3 class="text-sm font-bold text-ink font-display">Catatan Penyaji (Panduan Dosen)</h3>
-        <p id="notesSlideLabel" class="text-xs text-sage-800 mt-0.5">Slide 1 · 3 menit</p>
-      </div>
-      <button onclick="toggleNotes()" class="p-2 rounded-xl text-muted hover:bg-sage-200/60 hover:text-ink transition cursor-pointer" aria-label="Tutup catatan penyaji">
-        ✕
-      </button>
+  <aside id="notesDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[460px] bg-white border-l border-line shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+  <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-sage-50">
+    <div>
+      <h3 class="text-sm font-bold text-ink font-display">Catatan Penyaji</h3>
+      <p id="notesSlideLabel" class="text-xs text-sage-800 mt-0.5">Slide 1 · 3 menit</p>
     </div>
-    <div class="p-6 overflow-y-auto flex-1 space-y-5">
-      <div class="bg-paper border border-line rounded-2xl p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
-        <p id="notesContent" class="text-sm text-ink leading-relaxed"></p>
-      </div>
-      <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Tips Pacing & Alokasi Waktu</p>
-        <p id="notesPacing" class="text-xs text-muted leading-relaxed"></p>
-      </div>
-      <div class="border-t border-line pt-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Sinkronisasi Dua Jendela</p>
-        <p class="text-xs text-muted leading-relaxed mb-2">
-          Buka <code class="px-1 py-0.5 bg-paper border border-line rounded text-ink font-mono">index.html</code> untuk layar Mahasiswa (share screen Zoom), dan <code class="px-1 py-0.5 bg-paper border border-line rounded text-ink font-mono">index.html?role=presenter</code> di layar kedua/iPad.
-        </p>
-        <p id="syncStatusText" class="text-[11px] font-semibold text-sage-700">● Siap disinkronkan via BroadcastChannel + localStorage</p>
-      </div>
-      <div class="border-t border-line pt-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Pintasan Keyboard</p>
-        <ul class="text-xs text-muted space-y-1.5">
-          <li><kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">→</kbd> Pindah slide sebelumnya / berikutnya</li>
-          <li><kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">N</kbd> Buka / tutup Catatan Penyaji</li>
-          <li><kbd class="px-1.5 py-0.5 bg-paper border border-line rounded text-ink font-mono">Esc</kbd> Tutup panel Catatan Penyaji</li>
-        </ul>
-      </div>
-    </div>
-  </aside>
+    <button onclick="toggleNotes()" class="p-2 rounded-xl text-muted hover:bg-sage-200/60 hover:text-ink transition cursor-pointer" aria-label="Tutup catatan penyaji">✕</button>
+  </div>
+
+  <!-- Tab navigasi -->
+  <div class="px-4 pt-3 pb-2 flex gap-1.5 border-b border-line bg-white">
+    <button onclick="notesTab='narasi'; renderNotesPanel();" id="tabNarasi" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Narasi Lengkap</button>
+    <button onclick="notesTab='ringkas'; renderNotesPanel();" id="tabRingkas" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Ringkasan</button>
+    <button onclick="notesTab='pacing'; renderNotesPanel();" id="tabPacing" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Pacing</button>
+  </div>
+
+  <div class="p-5 overflow-y-auto flex-1">
+    <!-- Isi dirender oleh renderNotesPanel() -->
+    <div id="notesPanelBody"></div>
+  </div>
+
+  <div class="px-5 py-3 border-t border-line bg-paper text-[11px] text-muted">
+    <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">N</kbd> buka/tutup · 
+    <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">1</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">2</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">3</kbd> ganti tab
+  </div>
+</aside>
 
   <!-- Overlay lembut untuk drawer di layar kecil -->
   <div id="notesOverlay" onclick="toggleNotes()" class="fixed inset-0 bg-ink/20 backdrop-blur-[1px] z-40 hidden sm:hidden"></div>
@@ -178,7 +166,8 @@
         duration: "3 menit",
         timeRange: "Menit 0–3",
         notes: "Sapa mahasiswa dengan hangat. Jelaskan tujuan pertemuan 2×50 menit hari ini: membekali mereka dengan kepekaan keberagaman pasien dan keterampilan komunikasi adaptif sebelum nanti masuk ke praktik klinik.",
-        pacing: "Gunakan 3 menit pertama untuk pengantar singkat, perkenalan dosen/penyaji, dan kesepakatan bahwa kelas ini adalah ruang aman untuk berdiskusi."
+        pacing: "Gunakan 3 menit pertama untuk pengantar singkat, perkenalan dosen/penyaji, dan kesepakatan bahwa kelas ini adalah ruang aman untuk berdiskusi.",
+        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.`
       },
       {
         id: 2,
@@ -187,7 +176,8 @@
         duration: "3 menit",
         timeRange: "Menit 3–6",
         notes: "Tekankan poin 3 (kompetensi inti yang dipraktikkan di klinik) dan poin 5 (refleksi bias). Penilaian sesi mencakup analisis kasus dan kejujuran refleksi.",
-        pacing: "Tunjukkan fokus pada poin 3 dan 5 dengan mengklik tombol sorotan agar mahasiswa tahu target utama sesi ini."
+        pacing: "Tunjukkan fokus pada poin 3 dan 5 dengan mengklik tombol sorotan agar mahasiswa tahu target utama sesi ini.",
+        narasi: 'Mari kita lihat capaian pembelajaran ini bersama-sama. Ada lima poin, dan saya ingin Anda memberi perhatian khusus pada poin ketiga dan kelima. Poin ketiga — menerapkan strategi komunikasi adaptif — adalah kompetensi inti yang akan Anda praktikkan langsung di klinik nanti. Ini bukan sekadar teori yang perlu dihafal untuk ujian, tetapi keterampilan yang akan dinilai oleh dosen pembimbing klinik Anda. Poin kelima — refleksi bias pribadi — mungkin terasa tidak biasa untuk mata kuliah semester satu, tetapi justru inilah yang membedakan tenaga kesehatan yang baik dari yang biasa. Sebagai mahasiswa semester satu, Anda belum memiliki banyak pengalaman klinis, dan itu wajar. Yang penting adalah Anda mulai melatih kepekaan sejak sekarang. Penilaian sesi ini akan mencakup kemampuan analisis kasus dan kejujuran refleksi Anda, bukan sekadar hafalan.'
       },
       {
         id: 3,
@@ -196,7 +186,8 @@
         duration: "3 menit",
         timeRange: "Menit 6–9",
         notes: "Kedokteran gigi adalah cabang dengan tingkat kecemasan pasien tertinggi. Gunakan angka 1 dari 3 sebagai pemantik sebelum masuk ke ragam kelompok pasien di slide berikutnya.",
-        pacing: "Klik tab satu per satu sambil melempar pertanyaan cepat: 'Siapa di sini yang pernah merasa tegang saat mendengar suara bor gigi?'"
+        pacing: "Klik tab satu per satu sambil melempar pertanyaan cepat: 'Siapa di sini yang pernah merasa tegang saat mendengar suara bor gigi?'",
+        narasi: `Izinkan saya memberi konteks mengapa topik ini sangat relevan untuk Anda sebagai calon dokter gigi. Kedokteran gigi adalah salah satu cabang kedokteran dengan tingkat kecemasan pasien tertinggi. Berbeda dari konsultasi umum di mana pasien bisa duduk dan berbicara dengan nyaman, di kursi gigi pasien berbaring, mulut terbuka, tidak bisa berbicara dengan jelas, dan mendengar suara bor yang menakutkan. Bayangkan bagaimana rasanya bagi pasien yang sudah cemas, lalu ditambah lagi tidak bisa memahami bahasa yang digunakan dokter gigi, atau merasa tidak nyaman karena dokter gigi berbeda jenis kelamin, atau tidak paham mengapa harus ada prosedur tertentu. Di sinilah komunikasi adaptif menjadi penyelamat. Sebagai mahasiswa semester satu, Anda mungkin belum pernah duduk di kursi gigi sebagai operator, tetapi Anda pasti pernah menjadi pasien. Coba ingat kembali pengalaman Anda sendiri — apa yang membuat Anda merasa aman atau tidak aman? Itulah titik awal kita. Keberagaman pasien bukan hambatan; ketidakmampuan kita beradaptasi adalah hambatan yang sesungguhnya.`
       },
       {
         id: 4,
@@ -205,7 +196,10 @@
         duration: "3 menit",
         timeRange: "Menit 9–12",
         notes: "Gunakan pengalaman mahasiswa sebagai pasien gigi sebagai titik masuk diskusi singkat sebelum masuk ke kerangka konsep di slide berikutnya.",
-        pacing: "Beri waktu 1–2 menit bagi 1–2 mahasiswa menjawab pemantik diskusi singkat."
+        pacing: "Beri waktu 1–2 menit bagi 1–2 mahasiswa menjawab pemantik diskusi singkat.",
+        narasi: `Mari kita lihat keberagaman pasien yang akan Anda hadapi di kursi gigi. Saya akan menyebutkan beberapa contoh yang sangat konkret. Pertama, anak dengan autisme. Anak seperti ini bisa sangat sensitif terhadap suara bor dan cahaya lampu. Ketika Anda menyalakan lampu sorot atau bor, ia bisa menutup telinga, menangis, atau menolak membuka mulut — bukan karena "nakal", tetapi karena sistem sarafnya memang memproses stimulus secara berbeda. Kedua, lansia dengan demensia atau gangguan pendengaran. Anda mungkin harus mengulang instruksi berkali-kali, atau mendapati pasien lupa di mana ia berada. Ketiga, pasien dengan disabilitas fisik yang memerlukan bantuan transfer ke kursi gigi — kursi roda mungkin tidak bisa masuk ke ruang perawatan, atau pasien memerlukan bantuan untuk berpindah. Keempat, pasien dengan fobia dental atau trauma pengalaman sebelumnya. Mungkin ia pernah dipaksa membuka mulut, pernah merasakan sakit hebat, atau pernah mengalami pelecehan di kursi gigi. Kelima, pasien dari daerah dengan bahasa berbeda dan literasi kesehatan rendah — ia mungkin tidak paham istilah "anestesi lokal" atau tidak bisa membaca instruksi pasca-tindakan.
+
+Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat kembali pengalaman Anda sendiri duduk di kursi gigi, atau pengalaman kerabat dan teman Anda. Hal apa yang paling membuat Anda merasa aman — atau justru tidak nyaman? Mungkin dokter gigi yang menjelaskan dengan sabar? Perawat yang tersenyum? Atau sebaliknya, suara bor yang tiba-tiba menyala tanpa peringatan? Saya beri waktu satu sampai dua menit bagi satu atau dua mahasiswa untuk berbagi. [Beri waktu mahasiswa menjawab.] Terima kasih. Inti pesan dari slide ini adalah: setiap pasien datang membawa pengalaman dan kebutuhan komunikasi yang unik. Tidak ada satu pendekatan yang cocok untuk semua pasien. Keberagaman pasien gigi bukan hambatan — ketidakmampuan kita beradaptasi adalah hambatan yang sesungguhnya.`
       },
       {
         id: 5,
@@ -214,7 +208,8 @@
         duration: "8 menit",
         timeRange: "Menit 12–20",
         notes: "Dimensi saling beririsan (interseksionalitas). Tugas: melatih kepekaan mengenali dimensi yang aktif pada pasien.",
-        pacing: "Gunakan filter dimensi di atas tabel untuk mencontohkan irisan (misalnya Lansia + Bahasa daerah + Literasi kesehatan rendah)."
+        pacing: "Gunakan filter dimensi di atas tabel untuk mencontohkan irisan (misalnya Lansia + Bahasa daerah + Literasi kesehatan rendah).",
+        narasi: `Mari kita bedah tabel ini satu per satu, karena setiap dimensi memiliki manifestasi yang khas di kedokteran gigi. Mulai dari budaya: dalam beberapa budaya, membuka mulut di depan orang lain — apalagi orang asing — dianggap tidak sopan. Pasien seperti ini mungkin datang dengan mulut tertutup rapat dan tampak "tidak kooperatif", padahal sebenarnya sedang berjuang melawan norma budayanya. Ada juga pasien yang percaya bahwa sakit gigi bisa diobati dengan ramuan tradisional, sehingga datang ke dokter gigi sudah dalam kondisi terlanjur parah. Dimensi bahasa: istilah "anestesi lokal" atau "ekstraksi" mungkin tidak dipahami pasien awam — gunakan "obat bius" atau "cabut gigi". Dimensi agama: pasien yang berpuasa mungkin meminta tindakan setelah berbuka, atau menolak bahan yang mengandung gelatin. Dimensi usia: anak prasekolah belum bisa diminta "buka mulut, ya" — perlu pendekatan bermain. Lansia dengan demensia mungkin lupa di mana mereka berada. Dimensi disabilitas: pasien dengan disabilitas fisik mungkin memerlukan bantuan transfer ke kursi gigi; pasien tuli perlu komunikasi visual; pasien autisme mungkin sensitif terhadap suara bor dan cahaya lampu. Dimensi literasi: pasien yang tidak paham instruksi pasca-ekstraksi bisa mengalami komplikasi. Dimensi sosial-ekonomi: banyak pasien datang hanya ketika sudah tidak tahan sakit, sehingga perawatan menjadi lebih kompleks. Dimensi identitas: sebagian pasien merasa lebih nyaman dengan dokter gigi sejenis, dan ini harus dihormati. Perhatikan bahwa dimensi-dimensi ini saling beririsan — seorang lansia dengan disabilitas pendengaran, literasi rendah, dan berasal dari daerah dengan bahasa berbeda menghadapi hambatan berlapis. Inilah yang disebut interseksionalitas. Tugas kita bukan menghafal tabel ini, tetapi melatih kepekaan untuk mengenali dimensi mana yang sedang aktif pada pasien di depan kita.`
       },
       {
         id: 6,
@@ -223,7 +218,8 @@
         duration: "6 menit",
         timeRange: "Menit 20–26",
         notes: "Hambatan sensorik khas kedokteran gigi: masker menutupi gerak bibir. Turunkan masker saat berbicara. Pasien dengan mulut terbuka tidak bisa menjawab verbal.",
-        pacing: "Ajak mahasiswa menebak contoh klinis di tiap kartu sebelum Anda mengklik untuk membuka detailnya."
+        pacing: "Ajak mahasiswa menebak contoh klinis di tiap kartu sebelum Anda mengklik untuk membuka detailnya.",
+        narasi: `Setiap hambatan ini memiliki wajah yang sangat konkret di kedokteran gigi. Hambatan bahasa: bayangkan Anda mengatakan "kami akan melakukan scaling" kepada pasien yang tidak tahu apa itu scaling — ia mungkin mengangguk tapi tidak paham sama sekali. Gunakan kata "pembersihan karang gigi". Hambatan budaya: dalam beberapa budaya, kontak mata langsung dengan orang yang lebih tua dianggap tidak sopan, sehingga pasien lansia mungkin menunduk dan tampak "tidak fokus" — padahal itu bentuk penghormatan. Hambatan kognitif: pasien dengan literasi rendah mungkin tidak paham instruksi tertulis pasca-tindakan; gunakan gambar, bukan tulisan. Hambatan sensorik: ini sangat khas kedokteran gigi — ketika Anda memakai masker, pasien dengan gangguan pendengaran tidak bisa membaca gerak bibir Anda. Solusinya: turunkan masker saat berbicara, bicara lebih jelas, gunakan tulisan atau bahasa isyarat. Pasien dengan mulut terbuka juga tidak bisa berbicara — jangan tanyakan sesuatu yang membutuhkan jawaban verbal saat mulut pasien terbuka. Hambatan emosional: kecemasan dental adalah hambatan terbesar di kedokteran gigi. Pasien yang cemas mungkin menolak membuka mulut, menangis, atau marah — ini bukan "nakal", tetapi respons terhadap ketakutan. Hambatan sistemik: klinik yang tidak memiliki penerjemah, kursi gigi yang tidak bisa diturunkan untuk pasien kursi roda, atau jadwal yang terlalu padat sehingga tidak ada waktu untuk membangun kepercayaan. Perlu diingat, hambatan sistemik sering luput disadari — ini bukan kesalahan individu tenaga kesehatan semata, tetapi perlu solusi di tingkat institusi.`
       },
       {
         id: 7,
@@ -232,7 +228,8 @@
         duration: "8 menit",
         timeRange: "Menit 26–34",
         notes: "Manajemen perilaku bukan 'mengontrol' pasien, melainkan menciptakan kondisi agar pasien berpartisipasi optimal.",
-        pacing: "Gunakan toggle perbandingan 'Pendekatan Kaku vs Adaptif' untuk memperjelas pergeseran pola pikir dari otoriter ke kolaboratif."
+        pacing: "Gunakan toggle perbandingan 'Pendekatan Kaku vs Adaptif' untuk memperjelas pergeseran pola pikir dari otoriter ke kolaboratif.",
+        narasi: `Prinsip-prinsip ini adalah jantung dari manajemen perilaku di kedokteran gigi. Mari kita bahas yang paling relevan untuk Anda sebagai mahasiswa semester satu. Pertama, person-centered care: pasien bukan objek yang pasif, tetapi mitra. Misalnya, ketika merencanakan perawatan, tanyakan "Mana yang ingin Anda tangani lebih dulu — gigi yang sakit atau yang berlubang?" Ini memberi pasien rasa kendali. Kedua, empati dan validasi: kalimat sederhana seperti "Saya tahu suara bor itu tidak nyaman, kita akan berhenti kapan pun Anda mau" sangat menenangkan. Ketiga, komunikasi terapeutik: sebelum menyentuh pasien, perkenalkan diri, jelaskan apa yang akan dilakukan, dan minta izin. Keempat, tell-show-do — ini teknik yang akan Anda gunakan sepanjang karier. Untuk anak: "Ini namanya cermin, saya lihat gigimu pakai ini, ya" (tell), tunjukkan cermin di punggung tangan anak (show), baru masukkan ke mulut (do). Untuk pasien cemas: jelaskan prosedur, tunjukkan alatnya, baru lakukan. Kelima, de-escalation: jika pasien marah atau agitasi, jangan berdebat. Turunkan nada suara, validasi emosinya, tawarkan pilihan, dan jaga jarak aman. Keenam, trauma-informed care: banyak pasien memiliki pengalaman traumatis di kursi gigi — mungkin pernah dipaksa, pernah merasakan sakit hebat, atau pernah mengalami pelecehan. Selalu minta izin sebelum menyentuh, jelaskan setiap langkah, dan beri kendali kepada pasien untuk menghentikan tindakan. Ketujuh, shared decision-making: libatkan pasien dalam keputusan klinis. Kedelapan, positive reinforcement: apresiasi perilaku kooperatif, terutama pada anak dan pasien cemas. Ingat, manajemen perilaku bukan berarti "mengontrol" pasien, melainkan menciptakan kondisi yang memungkinkan pasien berpartisipasi optimal.`
       },
       {
         id: 8,
@@ -241,7 +238,8 @@
         duration: "10 menit",
         timeRange: "Menit 34–44",
         notes: "Slide inti. Jelaskan setiap elemen dengan contoh kalimat konkret. Kerangka fleksibel, bukan checklist kaku.",
-        pacing: "Berikan waktu lebih di sini (10 menit). Klik setiap huruf P-R-A-C-T-I-C-E secara berurutan dan minta 1–2 mahasiswa membacakan contoh kalimatnya."
+        pacing: "Berikan waktu lebih di sini (10 menit). Klik setiap huruf P-R-A-C-T-I-C-E secara berurutan dan minta 1–2 mahasiswa membacakan contoh kalimatnya.",
+        narasi: `Ini adalah slide inti dari seluruh materi, jadi saya akan menjelaskan setiap elemen dengan contoh konkret di kedokteran gigi. Prepare: sebelum pasien datang, baca rekam medisnya. Apakah ia anak dengan autisme? Apakah ia lansia dengan gangguan pendengaran? Apakah ia pernah mengalami trauma dental? Informasi ini menentukan pendekatan Anda. Respect: hormati preferensi pasien. Jika pasien perempuan merasa lebih nyaman dirawat dokter gigi perempuan, hormati itu — jangan tersinggung. Ask: tanyakan langsung. "Apakah Anda lebih nyaman jika saya jelaskan dalam bahasa daerah?" atau "Apakah Anda perlu saya bicara lebih lambat?" Clarify: gunakan teach-back. Setelah menjelaskan instruksi pasca-ekstraksi, minta pasien mengulang: "Coba ceritakan kembali apa yang harus Anda lakukan besok." Jika salah, ulangi dengan cara berbeda. Translate: ini sangat penting di kedokteran gigi. Jangan gunakan jargon. "Kami akan melakukan ekstraksi" → "Kami akan cabut gigi yang sakit ini." "Scaling" → "Pembersihan karang gigi." Untuk instruksi pasca-tindakan, gunakan gambar — pasien dengan literasi rendah lebih paham gambar daripada tulisan. Include: libatkan pendamping, tetapi minta izin pasien dulu. Jangan bicara kepada pendamping seolah pasien tidak ada. Check: evaluasi pemahaman dan kenyamanan. Empower: beri pasien kendali. Kalimat "Anda bisa mengangkat tangan kapan pun ingin berhenti" adalah kalimat sakti di kursi gigi — ini memberi rasa aman dan mengurangi kecemasan. Kerangka PRACTICE ini fleksibel, bukan checklist kaku. Anda akan menggunakannya secara intuitif setelah terbiasa.`
       },
       {
         id: 9,
@@ -250,7 +248,8 @@
         duration: "6 menit",
         timeRange: "Menit 44–50",
         notes: "High-context: pasien mungkin tampak 'kooperatif' padahal tidak setuju. Tanyakan dengan cara berbeda: 'Apakah ada yang ingin Anda tanyakan?'",
-        pacing: "Penutup Sesi 1 (Menit 50). Pastikan mahasiswa memahami perbedaan cultural competence vs cultural humility sebelum masuk ke Sesi 2."
+        pacing: "Penutup Sesi 1 (Menit 50). Pastikan mahasiswa memahami perbedaan cultural competence vs cultural humility sebelum masuk ke Sesi 2.",
+        narasi: `Komunikasi lintas budaya di kedokteran gigi memiliki nuansa tersendiri. Pertama, high-context vs low-context. Dalam budaya high-context, orang cenderung tidak menolak secara langsung — mereka mungkin diam, mengangguk, atau menghindar. Pasien seperti ini mungkin tampak "kooperatif" padahal sebenarnya tidak setuju. Jangan puas dengan anggukan; tanyakan dengan cara berbeda: "Apakah ada yang ingin Anda tanyakan?" atau "Apakah ada kekhawatiran?" Kedua, non-verbal. Di beberapa budaya, kontak mata langsung dengan orang yang lebih tua dianggap tidak sopan. Pasien lansia mungkin menunduk sepanjang konsultasi — itu bukan tanda tidak fokus, tetapi bentuk penghormatan. Jarak fisik juga berbeda: sebagian pasien merasa tidak nyaman jika dokter gigi terlalu dekat, tetapi di kedokteran gigi kita memang harus dekat. Solusinya: jelaskan mengapa kita perlu dekat, minta izin sebelum mendekat. Ketiga, hindari stereotip. Jangan berasumsi "pasien dari daerah X pasti takut jarum" atau "pasien lansia pasti tidak paham". Setiap pasien adalah individu. Keempat, penerjemah profesional. Untuk informed consent tindakan bedah, jangan gunakan anak atau keluarga sebagai penerjemah — ada isu privasi, akurasi, dan beban emosional. Anak yang menerjemahkan untuk orang tuanya tentang risiko tindakan bedah adalah beban yang tidak adil. Kelima, hormati tabu dan ritual. Tanyakan: "Apakah ada pantangan makanan setelah cabut gigi menurut kepercayaan Anda?" atau "Apakah Anda perlu berdoa sebelum tindakan?" Keenam, cultural humility. Ini konsep yang sangat penting: bukan berarti Anda harus tahu segalanya tentang semua budaya, tetapi Anda sadar bahwa pengetahuan Anda terbatas dan bersedia belajar dari pasien. Kalimat "Saya tidak tahu segalanya tentang budaya Anda — tolong bantu saya memahami" adalah kalimat yang membangun kepercayaan.`
       },
       {
         id: 10,
@@ -259,7 +258,8 @@
         duration: "8 menit",
         timeRange: "Menit 50–58",
         notes: "Kesalahan umum: berbicara kepada pendamping, bukan kepada pasien; atau bicara terlalu cepat pada pasien disabilitas intelektual.",
-        pacing: "Pembuka Sesi 2. Jelajahi setiap tab kategori disabilitas secara bergantian dan tekankan prinsip 'Ask first, don't assume'."
+        pacing: "Pembuka Sesi 2. Jelajahi setiap tab kategori disabilitas secara bergantian dan tekankan prinsip 'Ask first, don't assume'.",
+        narasi: `Mari kita bahas komunikasi dengan pasien disabilitas di konteks kedokteran gigi. Disabilitas fisik: pasien kursi roda mungkin memerlukan bantuan transfer ke kursi gigi. Tanyakan: "Bagaimana cara Anda biasanya berpindah ke kursi? Apakah Anda perlu bantuan saya, atau ada pendamping yang membantu?" Jangan langsung mengangkat pasien — itu melanggar otonomi dan bisa berbahaya. Pastikan kursi gigi bisa diturunkan dan ada ruang untuk kursi roda. Disabilitas sensorik: pasien tuli adalah tantangan khusus di kedokteran gigi karena masker menutupi mulut Anda. Solusinya: turunkan masker saat berbicara, bicara menghadap pasien, gunakan tulisan atau papan tulis, dan gunakan isyarat tangan yang disepakati — misalnya tangan terbuka berarti "buka mulut", tangan mengepal berarti "berhenti". Untuk pasien tunanetra: perkenalkan diri, jelaskan setiap langkah secara verbal, minta izin sebelum menyentuh, dan jelaskan suara bor sebelum menyalakan: "Sekarang saya akan menyalakan alat ini, suaranya seperti ini, tidak akan menyentuh gigi Anda dulu." Disabilitas intelektual: gunakan bahasa sederhana, kalimat pendek, visual aids. Untuk pasien autisme, sensitivitas terhadap suara dan cahaya bisa sangat tinggi — pertimbangkan untuk mengurangi stimulus, gunakan earplug, atau matikan lampu yang tidak perlu. Tell-show-do yang dimodifikasi: tunjukkan alat, biarkan pasien memegangnya, baru gunakan. Beri waktu lebih lama — jangan terburu-burui. Disabilitas mental: hindari stigma, bangun kepercayaan, libatkan support system. Prinsip umum: ask first, don't assume. Penyandang disabilitas adalah ahli tentang kebutuhan mereka sendiri. Jangan berasumsi apa yang mereka butuhkan — tanyakan.`
       },
       {
         id: 11,
@@ -268,7 +268,8 @@
         duration: "10 menit",
         timeRange: "Menit 58–68",
         notes: "Role-play: 1 pasien menolak diambil darah/membuka mulut sambil marah, 1 dokter gigi. 3 menit, lalu debrief.",
-        pacing: "Jalankan widget Timer Role-Play 3 menit langsung dari slide ini, lalu sisakan 4 menit untuk debrief pengalaman bersama."
+        pacing: "Jalankan widget Timer Role-Play 3 menit langsung dari slide ini, lalu sisakan 4 menit untuk debrief pengalaman bersama.",
+        narasi: `Situasi sulit di kursi gigi sangat umum — pasien menangis, menolak membuka mulut, marah, atau panik. Mari kita bahas strateginya. Pertama, kenali pemicu. Sebelum menganggap pasien "sulit", gali dulu: apakah ada nyeri? Apakah pasien takut jarum? Apakah suara bor mengingatkannya pada pengalaman traumatis? Apakah ada alasan budaya atau agama? Kedua, de-escalation verbal. Nada suara tenang, validasi emosi, beri pilihan. Misalnya: "Saya mengerti ini menakutkan. Kita bisa berhenti kapan pun Anda mau. Mau kita istirahat dulu, atau lanjut perlahan?" Jaga jarak aman — jangan mendekat terlalu cepat. Ketiga, libatkan pendamping sebagai cultural broker, tetapi minta izin pasien terlebih dahulu. Keempat, sesuaikan lingkungan: matikan lampu yang terlalu terang, kurangi suara, beri selimut jika pasien kedinginan. Lingkungan yang nyaman mengurangi kecemasan. Kelima, gunakan tell-show-do. Untuk pasien cemas, tunjukkan alat sebelum digunakan: "Ini alat untuk membersihkan karang gigi, suaranya seperti ini" — nyalakan di luar mulut dulu. Keenam, dokumentasikan dan rujuk jika diperlukan. Jika pasien memiliki fobia dental berat, pertimbangkan rujukan ke psikolog atau psikiater. Ketujuh, jangan berdebat. Jika pasien menolak, hormati keputusan mereka dan tawarkan jadwal ulang. Memaksa pasien hanya akan memperburuk trauma. Ingat: keselamatan tetap prioritas, tetapi pendekatan tetap menghormati martabat pasien.`
       },
       {
         id: 12,
@@ -277,7 +278,8 @@
         duration: "8 menit",
         timeRange: "Menit 68–76",
         notes: "Diskusi kelompok 5 menit. Kunci: hambatan bahasa, usia, emosi, literasi, sistemik. Langkah pertama: Prepare — cari penerjemah. Cucu remaja bukan penerjemah ideal (privasi, akurasi, beban emosional).",
-        pacing: "Buka pertanyaan dan opsi respons secara bertahap setelah mahasiswa menyampaikan pendapat."
+        pacing: "Buka pertanyaan dan opsi respons secara bertahap setelah mahasiswa menyampaikan pendapat.",
+        narasi: `Mari kita diskusikan kasus ini dalam kelompok kecil. Saya beri waktu lima menit, lalu kita bahas bersama. Sambil menunggu, saya beri petunjuk: perhatikan dimensi keberagaman yang aktif, dan gunakan kerangka PRACTICE sebagai panduan. [Setelah diskusi] Baik, mari kita bahas. Hambatan yang muncul: bahasa (pasien hanya berbahasa daerah, dokter menggunakan istilah medis), usia (lansia), emosi (cemas), literasi kesehatan (mungkin rendah), dan sistemik (tidak ada penerjemah). Langkah pertama: Prepare — cari penerjemah atau juru bahasa, bisa dari staf yang menguasai bahasa daerah, atau gunakan penerjemah profesional. Jangan langsung melakukan tindakan. Respect — hormati bahwa pasien menunduk mungkin bentuk penghormatan budaya. Ask — tanyakan preferensi bahasa: "Apakah Anda lebih nyaman jika saya jelaskan dalam bahasa daerah?" Clarify — gunakan teach-back: "Coba jelaskan kembali apa yang perlu dilakukan setelah cabut gigi." Translate — ganti istilah medis dengan bahasa awam: "cabut gigi" bukan "ekstraksi", "obat bius" bukan "anestesi lokal". Include — libatkan cucu dengan izin pasien, tetapi jangan jadikan cucu penerjemah utama untuk informed consent. Kapan penerjemah profesional diperlukan? Untuk keputusan klinis penting seperti informed consent tindakan bedah, penjelasan risiko dan komplikasi, dan instruksi pasca-tindakan yang kompleks. Mengapa cucu remaja bukan pilihan ideal? Ada isu privasi (pasien mungkin tidak nyaman membicarakan kondisi medis di depan cucunya), akurasi (remaja mungkin tidak menguasai istilah medis), dan beban emosional (anak tidak seharusnya menanggung beban menerjemahkan informasi medis penting).`
       },
       {
         id: 13,
@@ -286,7 +288,8 @@
         duration: "8 menit",
         timeRange: "Menit 76–84",
         notes: "Label 'tidak kooperatif' adalah bias. Terapkan trauma-informed care: minta izin, jelaskan langkah, beri kendali, ciptakan rasa aman. Jangan bicara tentang pasien di depannya.",
-        pacing: "Fokuskan diskusi pada dampak pelabelan di rekam medis dan bagaimana mengubahnya menjadi catatan objektif yang berpusat pada pasien."
+        pacing: "Fokuskan diskusi pada dampak pelabelan di rekam medis dan bagaimana mengubahnya menjadi catatan objektif yang berpusat pada pasien.",
+        narasi: `Kasus ini sangat relevan di kedokteran gigi karena pasien disabilitas intelektual sering mengalami perlakuan yang tidak sensitif. Mari kita bahas. Apa yang salah dari pendekatan sebelumnya? Label "tidak kooperatif" adalah bias dan mengabaikan akar masalah — pasien mengalami trauma karena dipaksa dan dipegang kepalanya dengan kuat. Ini adalah pelanggaran otonomi dan martabat. Menerapkan trauma-informed care: minta izin sebelum setiap tindakan, jelaskan setiap langkah dengan bahasa sederhana, beri kendali (misalnya "Angkat tangan kalau mau berhenti"), ciptakan rasa aman. Jangan langsung mendekat atau menyentuh. Mulai dengan percakapan ringan, tunjukkan alat, biarkan pasien memegangnya. Menyesuaikan komunikasi: kalimat pendek, visual aids (gambar kursi gigi, gambar sikat gigi), easy-read, beri waktu lebih lama. Gunakan tell-show-do yang dimodifikasi: tunjukkan cermin, biarkan pasien memegangnya, baru gunakan di mulut. Untuk pasien autisme, sensitivitas suara dan cahaya bisa sangat tinggi — pertimbangkan earplug, redupkan lampu, atau gunakan pendekatan bertahap. Melibatkan pendamping secara etis: minta izin pasien sebelum berbicara dengan pendamping. Jangan bicara tentang pasien di depannya seolah tidak ada. Tanyakan kepada pasien: "Apakah Anda ingin pendamping Anda ikut mendengarkan penjelasan saya?" Jika pasien setuju, libatkan pendamping sebagai support system, bukan sebagai pengganti pasien. Ingat: penyandang disabilitas adalah ahli tentang kebutuhan mereka sendiri.`
       },
       {
         id: 14,
@@ -295,7 +298,8 @@
         duration: "6 menit",
         timeRange: "Menit 84–90",
         notes: "Tulis satu bias yang disadari di kertas kecil (anonim), kumpulkan, tidak perlu dibacakan. Menyadari bias adalah langkah pertama, bukan tanda kelemahan. Cultural competence adalah proses seumur hidup.",
-        pacing: "Berikan keheningan 2–3 menit agar mahasiswa benar-benar menulis refleksi mereka (di kertas anonim atau kotak refleksi lokal di layar)."
+        pacing: "Berikan keheningan 2–3 menit agar mahasiswa benar-benar menulis refleksi mereka (di kertas anonim atau kotak refleksi lokal di layar).",
+        narasi: `Ini slide yang paling personal. Sebagai mahasiswa semester satu, Anda mungkin belum memiliki pengalaman klinis, tetapi Anda memiliki pengalaman menjadi pasien. Coba ingat kembali pengalaman Anda di kursi gigi — apa yang membuat Anda merasa aman? Apakah dokter gigi yang menjelaskan dengan sabar? Apakah perawat yang tersenyum? Atau sebaliknya, apa yang membuat Anda tidak nyaman? Pengalaman ini adalah bahan refleksi yang berharga. Sekarang, tentang bias. Setiap orang memiliki bias — itu manusiawi. Yang penting adalah menyadarinya. Mungkin Anda memiliki bias bahwa pasien lansia pasti tidak paham teknologi, atau pasien dari daerah tertentu pasti takut jarum, atau pasien disabilitas pasti sulit dirawat. Bias ini memengaruhi cara Anda berkomunikasi — mungkin Anda bicara lebih lambat dari yang diperlukan, atau terlalu cepat karena menganggap pasien tidak paham. Saya minta Anda menuliskan satu bias yang Anda sadari di kertas kecil, anonim, lalu kumpulkan. Tidak perlu dibacakan. Menyadari bias adalah langkah pertama, bukan tanda kelemahan. Refleksi rutin — misalnya setelah setiap interaksi dengan pasien — akan meningkatkan kesadaran budaya Anda. Ingat, cultural competence adalah proses seumur hidup, bukan sertifikat yang bisa didapat dalam satu kuliah.`
       },
       {
         id: 15,
@@ -303,8 +307,9 @@
         session: "Sesi 2 (50–100')",
         duration: "4 menit",
         timeRange: "Menit 90–94",
-        notes: "Tanyakan: 'Satu hal apa yang paling ingin Anda terapkan besok?' Kumpulkan jawaban via mentimeter/kertas.",
-        pacing: "Tinjau 4 pilar utama secara cepat; buka rincian 7 poin inti hanya jika ada pertanyaan klarifikasi dari mahasiswa."
+        notes: "Tanyakan: 'Satu hal apa yang paling ingin Anda terapkan besok?' Ketik jawaban di mentimeter, screenshot dan kumpulkan dalam file format PDF.",
+        pacing: "Tinjau 4 pilar utama secara cepat; buka rincian 7 poin inti hanya jika ada pertanyaan klarifikasi dari mahasiswa.",
+        narasi: `Mari kita rangkum sesi ini. Tujuh poin kunci, dan saya ingin Anda mengingat terutama poin ketiga dan keempat. Poin ketiga: manajemen perilaku adaptif di kedokteran gigi berlandaskan person-centered care, empati, tell-show-do, dan de-escalation. Ini adalah keterampilan yang akan Anda gunakan setiap hari di klinik. Poin keempat: kerangka PRACTICE adalah panduan sistematis yang bisa Anda terapkan pada setiap pasien — dari Prepare hingga Empower. Sebelum kita tutup, saya ingin bertanya: satu hal apa yang paling ingin Anda terapkan besok? Silakan tulis di mentimeter. [Kumpulkan jawaban] Terima kasih. Ini akan membantu Anda mengingat materi dan berkomitmen pada tindakan.`
       },
       {
         id: 16,
@@ -313,7 +318,8 @@
         duration: "4 menit",
         timeRange: "Menit 94–98",
         notes: "Pastikan batas waktu pengumpulan tugas analisis kasus dan refleksi 1 halaman sudah jelas disampaikan kepada mahasiswa.",
-        pacing: "Bacakan kutipan penutup dengan tenang sebagai penegas pesan utama perkuliahan."
+        pacing: "Bacakan kutipan penutup dengan tenang sebagai penegas pesan utama perkuliahan.",
+        narasi: `Izinkan saya memberi konteks mengapa topik ini sangat relevan untuk Anda sebagai calon dokter gigi. Kedokteran gigi adalah salah satu cabang kedokteran dengan tingkat kecemasan pasien tertinggi. Berbeda dari konsultasi umum di mana pasien bisa duduk dan berbicara dengan nyaman, di kursi gigi pasien berbaring, mulut terbuka, tidak bisa berbicara dengan jelas, dan mendengar suara bor yang menakutkan. Bayangkan bagaimana rasanya bagi pasien yang sudah cemas, lalu ditambah lagi tidak bisa memahami bahasa yang digunakan dokter gigi, atau merasa tidak nyaman karena dokter gigi berbeda jenis kelamin, atau tidak paham mengapa harus ada prosedur tertentu. Di sinilah komunikasi adaptif menjadi penyelamat. Sebagai mahasiswa semester satu, Anda mungkin belum pernah duduk di kursi gigi sebagai operator, tetapi Anda pasti pernah menjadi pasien. Coba ingat kembali pengalaman Anda sendiri — apa yang membuat Anda merasa aman atau tidak aman? Itulah titik awal kita. Keberagaman pasien bukan hambatan; ketidakmampuan kita beradaptasi adalah hambatan yang sesungguhnya.`
       },
       {
         id: 17,
@@ -322,7 +328,8 @@
         duration: "2 menit",
         timeRange: "Menit 98–100",
         notes: "Bacaan wajib: Tervalon & Murray-García (1998) untuk cultural humility; Wright (2016) untuk manajemen perilaku anak. Sesuaikan dengan silabus.",
-        pacing: "Sesi selesai di menit 100. Arahkan mahasiswa pada bacaan wajib untuk persiapan pertemuan berikutnya."
+        pacing: "Sesi selesai di menit 100. Arahkan mahasiswa pada bacaan wajib untuk persiapan pertemuan berikutnya.",
+        narasi: `Izinkan saya memberi konteks mengapa topik ini sangat relevan untuk Anda sebagai calon dokter gigi. Kedokteran gigi adalah salah satu cabang kedokteran dengan tingkat kecemasan pasien tertinggi. Berbeda dari konsultasi umum di mana pasien bisa duduk dan berbicara dengan nyaman, di kursi gigi pasien berbaring, mulut terbuka, tidak bisa berbicara dengan jelas, dan mendengar suara bor yang menakutkan. Bayangkan bagaimana rasanya bagi pasien yang sudah cemas, lalu ditambah lagi tidak bisa memahami bahasa yang digunakan dokter gigi, atau merasa tidak nyaman karena dokter gigi berbeda jenis kelamin, atau tidak paham mengapa harus ada prosedur tertentu. Di sinilah komunikasi adaptif menjadi penyelamat. Sebagai mahasiswa semester satu, Anda mungkin belum pernah duduk di kursi gigi sebagai operator, tetapi Anda pasti pernah menjadi pasien. Coba ingat kembali pengalaman Anda sendiri — apa yang membuat Anda merasa aman atau tidak aman? Itulah titik awal kita. Keberagaman pasien bukan hambatan; ketidakmampuan kita beradaptasi adalah hambatan yang sesungguhnya.`
       }
     ];
 
@@ -336,6 +343,7 @@
     let currentSlideIndex = 0;
     let lastSyncTs = 0;
     let notesOpen = false;
+    let notesTab = 'narasi'; // 'narasi' | 'ringkas' | 'pacing'
     let roleplayTimerSec = 180;
     let roleplayTimerInterval = null;
 
@@ -1230,6 +1238,7 @@
       if (notesSlideLabel) notesSlideLabel.textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
       if (notesContent) notesContent.textContent = s.notes;
       if (notesPacing) notesPacing.textContent = `${s.timeRange} — ${s.pacing}`;
+      renderNotesPanel();
     }
 
     function nextSlide() {
@@ -1288,7 +1297,51 @@
         overlay.classList.add('hidden');
       }
     }
+function renderNotesPanel() {
+  const s = slides[currentSlideIndex];
+  const body = document.getElementById('notesPanelBody');
+  if (!body) return;
 
+  // Update tab aktif
+  const tabs = { narasi: 'tabNarasi', ringkas: 'tabRingkas', pacing: 'tabPacing' };
+  Object.entries(tabs).forEach(([key, id]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (key === notesTab) {
+      el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-sage-600 text-white shadow-sm';
+    } else {
+      el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-paper text-muted hover:text-ink border border-line';
+    }
+  });
+
+  if (notesTab === 'narasi') {
+    body.innerHTML = `
+      <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-3">Narasi Lengkap — Slide ${s.id}</p>
+        <p class="text-[15px] text-ink leading-[1.75] whitespace-pre-line">${s.narasi || '<em class="text-muted">Narasi belum diisi untuk slide ini.</em>'}</p>
+      </div>
+    `;
+  } else if (notesTab === 'ringkas') {
+    body.innerHTML = `
+      <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
+        <p class="text-sm text-ink leading-relaxed">${s.notes}</p>
+      </div>
+      <div class="bg-white border border-line rounded-2xl p-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
+        <p class="text-xs text-muted leading-relaxed">Gunakan ringkasan ini sebagai pengingat cepat saat presentasi berjalan.</p>
+      </div>
+    `;
+  } else {
+    body.innerHTML = `
+      <div class="bg-white border border-line rounded-2xl p-4">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
+        <p class="text-sm font-semibold text-ink mb-1">${s.timeRange} · ${s.duration}</p>
+        <p class="text-xs text-muted leading-relaxed">${s.pacing}</p>
+      </div>
+    `;
+  }
+}
     // ==============================
     // TIMER ROLE-PLAY 3 MENIT
     // ==============================
@@ -1341,6 +1394,10 @@
       if (e.key === 'ArrowLeft') prevSlide();
       if (isPresenterMode && (e.key === 'n' || e.key === 'N')) toggleNotes();
       if (isPresenterMode && e.key === 'Escape' && notesOpen) toggleNotes();
+      if (notesOpen && (e.key === '1' || e.key === '2' || e.key === '3')) {
+  notesTab = e.key === '1' ? 'narasi' : e.key === '2' ? 'ringkas' : 'pacing';
+  renderNotesPanel();
+}
     });
 
     // Inisialisasi Mode Presenter vs Mahasiswa
