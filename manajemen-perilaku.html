@@ -608,7 +608,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
           ];
 
          const activeCard = dims[activeDiversityCard] || dims[0];
-          const labelPrefix = "Dimensi"; // ganti "Hambatan" jika ingin sama persis dengan slide 6
+          const labelPrefix = "Hambatan"; // ganti "Hambatan" jika ingin sama persis dengan slide 6
 
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
@@ -616,7 +616,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 5 · Kerangka Konsep</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Keberagaman Pasien di Kedokteran Gigi</h2>
 
-                <div class="grid grid-cols-4 gap-3 mb-5">
+                <div class="grid grid-cols-3 gap-3 mb-5">
                   ${dims.map((row, idx) => {
                     const isActive = activeDiversityCard === idx;
                     return `
@@ -630,10 +630,10 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                             ${isActive ? 'Aktif' : 'Klik'}
                           </span>
                         </div>
-                        <h3 class="text-xl font-bold font-display leading-snug mb-1 ${isActive ? 'text-white' : 'text-paper'}">
+                        <h3 class="text-xl font-bold font-display leading-snug mb-1 ${isActive ? 'text-white' : 'text-ink'}">
                           ${row.d}
                         </h3>
-                        <p class="text-base leading-relaxed m-0 ${isActive ? 'text-sage-50' : 'text-muted'}">
+                        <p class="text-base leading-relaxed m-0 ${isActive ? 'text-sage-50' : 'text-paper'}">
                           ${row.short}
                         </p>
                       </button>
@@ -657,9 +657,9 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
         case 6: {
           const barriers = [
             { n: "1", title: "Bahasa", desc: "Tidak paham istilah medis gigi, hanya berbahasa daerah, atau bahasa isyarat.", tip: "Gunakan bahasa sederhana, alat bantu visual, atau penerjemah profesional saat dibutuhkan." },
-            { n: "2", title: "Budaya", desc: "Norma kontak mata, jarak, sentuhan, tabu membuka mulut, pandangan tentang sakit.", tip: "Tanyakan preferensi pasien secara sopan dan hindari berasumsi dari penampilan luar." },
+            { n: "2", title: "Agama", desc: "Norma kontak mata, jarak, sentuhan, ritual keagamaan.", tip: "Tanyakan preferensi pasien secara sopan dan hindari berasumsi dari penampilan luar." },
             { n: "3", title: "Kognitif", desc: "Literasi kesehatan rendah, disabilitas intelektual, demensia, anak usia dini.", tip: "Gunakan kalimat pendek, satu instruksi dalam satu waktu, dan konfirmasi dengan teach-back." },
-            { n: "4", title: "Sensorik", desc: "Tuli (tidak dengar di balik masker), tunanetra, sulit bicara saat mulut terbuka.", tip: "Turunkan masker saat berbicara dengan pasien tuli dan sepakati isyarat tangan sebelum tindakan." },
+            { n: "4", title: "Disabilitas", desc: "Tuli (tidak dengar di balik masker), tunanetra, sulit bicara saat mulut terbuka.", tip: "Turunkan masker saat berbicara dengan pasien tuli dan sepakati isyarat tangan sebelum tindakan." },
             { n: "5", title: "Emosional", desc: "Kecemasan dental, fobia jarum, rasa malu, trauma pengalaman dental sebelumnya.", tip: "Validasi rasa takut pasien, jelaskan sebelum menyentuh, dan beri kendali untuk berhenti sejenak." },
             { n: "6", title: "Sistemik", desc: "Waktu terbatas, tidak ada penerjemah, kursi gigi tidak aksesibel, bias institusional.", tip: "Siapkan alur kerja yang ramah aksesibilitas dan dokumentasikan kebutuhan khusus pasien di rekam medis." }
           ];
@@ -678,7 +678,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
                         <span class="hidden text-xs ${activeBarrierIdx === idx ? 'text-white' : 'text-muted'}">Klik</span>
                       </div>
                       <p class="text-xl font-bold font-display">${b.title}</p>
-                      <p class="text-base mt-1.5 leading-relaxed ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-muted'}">${b.desc}</p>
+                      <p class="text-base mt-1.5 leading-relaxed ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-paper'}">${b.desc}</p>
                     </button>
                   `).join('')}
                 </div>
